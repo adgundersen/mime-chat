@@ -14,5 +14,11 @@ export default defineComponent({
   components: {
     HelloWorld,
   },
+  async mounted(){
+      await import("../../crate/pkg").then(async module => {
+          const result =  await module.add(1, 2);
+          console.log('testing rust', result)
+      })
+  }
 });
 </script>
