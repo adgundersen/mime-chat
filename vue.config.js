@@ -16,6 +16,11 @@ module.exports = {
   },
   pluginOptions: {
     electronBuilder: {
+      builderOptions: {
+        // TODO electron-builder config https://www.electron.build/configuration/configuration
+        appId: "com.crimata.messenger",
+        name: "CrimataMessenger"
+      },
       preload: "src/preload.ts"
     }
   }
