@@ -1,6 +1,6 @@
 <template>
     Hello from vue home view
-    <!-- <UIindex /> -->
+    <UIindex />
 
 </template>
 
