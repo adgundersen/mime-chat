@@ -4,4 +4,17 @@ declare module "*.vue" {
   export default component;
 }
 
-declare module "animejs/lib/anime.es.js";
+// declare module "anime-js" {
+//   import * as anime from "animejs/lib/anime.es.js";
+//   function anime(): void;
+//   export = anime;
+// }
+
+interface Message {
+  content: string;
+  signature: string;
+  outgoing: boolean;
+  modifier: string;
+  imgURL: string;
+  id: string;
+}
