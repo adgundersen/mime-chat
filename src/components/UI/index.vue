@@ -84,7 +84,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, inject, ref, onMounted } from "vue";
+import { defineComponent, inject, onMounted } from "vue";
 // import MessageItem from './UIDetails/messageItem.vue';
 import Messages from "./UIDetails/messages";
  export default defineComponent({
@@ -100,12 +100,12 @@ import Messages from "./UIDetails/messages";
            x: null,
            y: null
        }
-       const renderMsg = (i: number) => {
+       function renderMsg(i: number): void {
          setTimeout(() => {
            renderArr.push(messages[i]);
          }, 2000);
        }
-       const runAnim = () => {
+       function runAnim(): void {
          for (let i = 0; i < messages.length; i++) {
              renderMsg(i);
          }
