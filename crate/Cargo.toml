@@ -11,3 +11,12 @@ crate-type = ["cdylib"]
 
 [dependencies]
 wasm-bindgen = "0.2.63"
+
+[dependencies.web-sys]
+version = "0.3.4"
+features = [
+  'console',
+  'AudioContext',
+  'AudioNode',
+  'MediaStream'
+]
