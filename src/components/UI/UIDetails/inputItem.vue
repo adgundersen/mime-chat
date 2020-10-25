@@ -10,7 +10,7 @@
   </foreignObject>
 </template>
 
-<script>
+<script lang="ts">
 import useKeyDownHandler from "@/composables/keyDownHandler/useKeyDownHandler";
 import { defineComponent, onUnmounted } from "vue";
 export default defineComponent({
