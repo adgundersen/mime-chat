@@ -72,10 +72,11 @@ import { defineComponent, computed, onMounted, ref, reactive } from 'vue';
       const contentTag = ref(`content${msgID.value}`);
       let bubble: any;
       let content: any;
+      console.log(props)
 
       const textFill = computed(() => {
         switch (props.item.modifier) {
-          case "ai":
+          case "ai" || "sf":
             return "#fff";
           default:
             return "#000";
