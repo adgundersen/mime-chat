@@ -1,8 +1,14 @@
 import { ref, onMounted } from "vue";
-interface Ref {
-  value: string;
+interface Ref<A> {
+  value: A;
 }
-export default function useMessageItemAnims({ mr, tr }: { mr: Ref; tr: Ref }) {
+export default function useMessageItemAnims({
+  mr,
+  tr
+}: {
+  mr: Ref<string>;
+  tr: Ref<string>;
+}) {
   const signatureTranslate = ref("");
   let messageRect: SVGSVGElement & SVGRectElement;
   let messageText: SVGSVGElement & SVGTextElement;

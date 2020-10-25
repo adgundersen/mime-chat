@@ -74,8 +74,8 @@ export default defineComponent({
     const { textFill, bubbleFill, startingOffset } = useMessageItemComp(props.item.modifier);
     const { textWrap } = useTextWrap();
     const { drawMessage, signatureTranslate } = useMessageItemAnims({
-        mr: messageRect,
-        tr: messageText
+      mr: messageRect,
+      tr: messageText
     })
 
     // wraps message text before render
