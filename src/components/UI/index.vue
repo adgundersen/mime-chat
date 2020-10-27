@@ -40,6 +40,7 @@
       <g
         v-for="(item, index) in renderArr"
         :key="index"
+        class="message"
         id="cards"
         transform="translate(0, 0)"
       >
