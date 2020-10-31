@@ -22,10 +22,7 @@ export default function useUIindexAnims() {
     }
   });
 
-  function getSVGElHeight(el: SVGGElement) {
-    const cardHeight = el.getBBox().height;
-    return cardHeight;
-  }
+  const getSVGElHeight = (el: SVGGElement) => el.getBBox().height;
 
   function calculateAllCardsHeight() {
     const cards = document.querySelectorAll(".test");
