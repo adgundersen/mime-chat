@@ -1,6 +1,13 @@
-import { inject, onMounted, ref } from "vue";
+import { inject, onMounted } from "vue";
+import AnimeFunc from "@/types/animejs/index";
+import { MessageAnimeFunc } from '@/types/message/index';
 export default function useUIindexAnims() {
-  const anime: any = inject("animejs");
+
+  // imports animejs safely
+  let anime: AnimeFunc;
+  const animeInject: AnimeFunc | undefined = inject("animejs");
+  if (animeInject) anime = animeInject;
+
   const msgOffset = {
     x: 0,
     y: 0
@@ -17,32 +24,27 @@ export default function useUIindexAnims() {
 
   onMounted(() => {
     messenger = document.getElementById("messenger");
-    if (messenger) {
-      winW = messenger.clientWidth;
-    }
+    if (messenger) winW = messenger.clientWidth;
   });
 
-  const getSVGElHeight = (el: SVGGElement) => el.getBBox().height;
-
-  function calculateAllCardsHeight() {
-    const cards = document.querySelectorAll(".test");
-    if (cards.length) {
-      renderList = cards;
-      for (const card of cards) {
-        const el = card as SVGGElement;
-        const height = getSVGElHeight(el);
-        totalHeight += height;
+  function calculateAllMessageHeight(): void {
+    const messages = document.querySelectorAll(".test");
+    if (messages.length) {
+      renderList = messages;
+      for (const message of messages) {
+        const el = message as SVGGElement;
+        totalHeight += el.getBBox().height;
       }
       scrollAnim = totalHeight > 500 ? true : false;
     }
   }
 
-  async function beforeEnter(el: SVGGElement) {
+  function beforeEnter(el: SVGGElement): void {
     modifier = el.className.baseVal.substring(0, 2);
-    if (!scrollAnim) calculateAllCardsHeight();
+    if (!scrollAnim) calculateAllMessageHeight();
   }
 
-  function scrollOffset(l: NodeList, height: number) {
+  function scrollOffset(l: NodeList, height: number): void {
     for (const card of l) {
       const c = card.parentNode as HTMLElement;
       anime({
@@ -50,14 +52,13 @@ export default function useUIindexAnims() {
         transform: `translate(0 ${height})`,
         easing: "easeInOutQuad",
         duration: 500,
-      })
+      });
     }
   }
 
-  function scrollAnimate(el: SVGGElement) {
+  const scrollAnimate: MessageAnimeFunc = (el, transform) => {
     anime({
-      targets: el,
-      transform: `translate(${msgOffset.x} ${msgOffset.y})`,
+      targets: el, transform: transform.initialTranslate,
       easing: "easeInOutQuad",
       duration: 500,
       begin: function() {
@@ -66,25 +67,23 @@ export default function useUIindexAnims() {
       complete: function() {
         anime({
           targets: el,
-          transform: `translate(${msgOffset.x} ${msgOffset.y + 5})`,
+          transform: transform.finalTranslate,
           offset: 1000
         });
       }
     });
   }
 
-  function stackAnimate(el: SVGGElement) {
-    const translateUp = `translate(${msgOffset.x} ${msgOffset.y})`;
-    const translateDown = `translate(${msgOffset.x} ${msgOffset.y + 5})`;
+  const stackAnimate: MessageAnimeFunc = (el, transform) => {
     anime({
       targets: el,
-      transform: translateUp,
+      transform: transform.initialTranslate,
       easing: "easeInOutQuad",
       duration: 1000,
       complete: function() {
         anime({
           targets: el,
-          transform: translateDown,
+          transform: transform.finalTranslate,
           easing: "easeInOutQuad",
           duration: 500,
           offset: 1000
@@ -93,11 +92,15 @@ export default function useUIindexAnims() {
     });
   }
 
-  function addMessage(el: SVGGElement) {
-    scrollAnim ? scrollAnimate(el) : stackAnimate(el)
+  function addMessage(el: SVGGElement): void {
+    const transform = {
+      initialTranslate: `translate(${msgOffset.x} ${msgOffset.y})`,
+      finalTranslate: `translate(${msgOffset.x} ${msgOffset.y + 5})`
+    }
+    scrollAnim ? scrollAnimate(el, transform) : stackAnimate(el, transform)
   }
 
-  function setXoffset(messageWidth: number) {
+  function setXoffset(messageWidth: number): void {
     const paddingLeft = 40;
     switch (modifier) {
       case "sf":
@@ -111,7 +114,7 @@ export default function useUIindexAnims() {
     }
   }
 
-  function setYoffset(messageHeight: number) {
+  function setYoffset(messageHeight: number): void {
     if (prevCardH === 0) {
       msgOffset.y += messageHeight;
     } else {
@@ -120,7 +123,7 @@ export default function useUIindexAnims() {
     prevCardH = messageHeight;
   }
 
-  function calculateMessageOffsets(msg: any) {
+  function calculateMessageOffsets(msg: HTMLElement): void {
     const msgRect = msg.getBoundingClientRect();
     if (scrollAnim) {
       // update scroll
@@ -130,10 +133,9 @@ export default function useUIindexAnims() {
     setYoffset(msgRect.height)
   }
 
-
-  async function enter(el: SVGGElement) {
+  async function enter(el: SVGGElement): Promise<void> {
     msg = await document.getElementById(el.id);
-    calculateMessageOffsets(msg)
+    if (msg) calculateMessageOffsets(msg);
     addMessage(el);
   }
 

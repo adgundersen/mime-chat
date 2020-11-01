@@ -75,7 +75,7 @@ export default defineComponent({
     const { textWrap } = useTextWrap();
     const { drawMessage, signatureTranslate } = useMessageItemAnims({
       mr: messageRect,
-      tr: messageText
+      tr: messageText,
     })
 
     // wraps message text before render

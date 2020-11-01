@@ -24,9 +24,9 @@ export default function useMessageItemComp(m: string) {
   const startingOffset = computed(() => {
     switch (m) {
       case "sf":
-        return "translate(10, 600)";
+        return "translate(115, 600)";
       case "ai":
-        return "translate(135, 600)";
+        return "translate(200, 600)";
       default:
         return "translate(20, 600)";
     }

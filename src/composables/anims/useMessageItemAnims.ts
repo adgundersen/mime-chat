@@ -4,7 +4,7 @@ interface Ref<A> {
 }
 export default function useMessageItemAnims({
   mr,
-  tr
+  tr,
 }: {
   mr: Ref<string>;
   tr: Ref<string>;
@@ -13,7 +13,7 @@ export default function useMessageItemAnims({
   let messageRect: SVGSVGElement & SVGRectElement;
   let messageText: SVGSVGElement & SVGTextElement;
 
-  onMounted(() => {
+  onMounted(async () => {
     messageRect = (mr.value as unknown) as SVGSVGElement & SVGRectElement;
     messageText = (tr.value as unknown) as SVGSVGElement & SVGTextElement;
   });
@@ -44,6 +44,6 @@ export default function useMessageItemAnims({
 
   return {
     drawMessage,
-    signatureTranslate
+    signatureTranslate,
   };
 }
