@@ -8,26 +8,26 @@ import * as path from "path";
 import { SpeechRecorder } from "speech-recorder";
 import WebSocket from "ws";
 
-const ws = new WebSocket("ws://localhost:8080");
-ws.on("open", function open() {
-  ws.send("hello fro client");
-});
-ws.on("message", (message: any) => {
-  console.log("received message", message);
-});
-
-const recorder = new SpeechRecorder();
-
-recorder.start({
-  onAudio: (audio: object, speech: boolean) => {
-    if (speech) {
-      console.log(audio);
-      ws.send(audio);
-    }
-    console.log("recording");
-    // writeStream.write(audio);
-  }
-});
+// const ws = new WebSocket("ws://localhost:8080");
+// ws.on("open", function open() {
+//   ws.send("hello fro client");
+// });
+// ws.on("message", (message: any) => {
+//   console.log("received message", message);
+// });
+//
+// const recorder = new SpeechRecorder();
+//
+// recorder.start({
+//   onAudio: (audio: object, speech: boolean) => {
+//     if (speech) {
+//       console.log(audio);
+//       ws.send(audio);
+//     }
+//     console.log("recording");
+//     // writeStream.write(audio);
+//   }
+// });
 
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.

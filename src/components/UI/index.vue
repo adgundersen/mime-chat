@@ -4,6 +4,7 @@
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
+    @click="renderMessage"
   >
     <defs>
       <linearGradient
@@ -37,24 +38,24 @@
       </clipPath>
     </defs>
     <g id="cardsDiv">
-        <g
-            v-for="(item, index) in renderArr"
-            :key="index"
-            id="cards"
-            transform="translate(0, 0)"
+      <g
+        v-for="(item, index) in renderArr"
+        :key="index"
+        :id="index"
+        class="test"
+        transform="translate(0, 0)"
+      >
+        <transition
+          appear
+          v-on:before-appear="beforeEnter"
+          v-on:appear="enter"
         >
-            <transition
-                appear
-                v-on:before-appear="beforeEnter"
-                v-on:appear="enter"
-                v-on:appear-cancelled="leave"
-            >
-                <MessageItem
-                    :item="item"
-                    :key="index"
-                />
-            </transition>
-        </g>
+          <MessageItem
+            :item="item"
+            :key="index"
+          />
+        </transition>
+      </g>
     </g>
     <g id="titlebar" transform="translate(0, 0)">
       <g data-name="Group 73" transform="translate(20 20)">
@@ -83,118 +84,37 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, inject, onMounted, reactive } from "vue";
- import MessageItem from './UIDetails/messageItem.vue';
- import Messages from "./UIDetails/messages";
- export default defineComponent({
-   name: 'UIindex',
-   components: { MessageItem },
-   setup() {
+import { defineComponent, ref, reactive } from "vue";
+import MessageItem from './UIDetails/messageItem.vue';
+import InputItem from "./UIDetails/inputItem.vue";
+import Messages from "./UIDetails/messages";
+import useUIindexAnims from "@/composables/anims/useUIindexAnims";
+export default defineComponent({
+  name: 'UIindex',
+  components: { MessageItem },
+  setup() {
+    const renderArr: Message[] = reactive([])
+    const messages = Messages;
+    const count = ref(0);
 
-      interface ProtectedRef {
-        readonly el: SVGElement | HTMLElement;
-        reference: any;
-        height: number | null;
-      }
-       const anime: object | any = inject('animejs');
-       const timeline: typeof anime = anime.timeline({ loop: true });
-       const renderArr: Message[] = reactive([])
-       const messages = Messages;
-       const msgOffset = {
-           x: 0 ,
-           y: 0
-       }
-       let messenger: any;
-       let winW: number;
-       let modifier: string;
-       let msg: any;
-       let cardsDiv: any;
-       let prevCardH = 0;
+    const { beforeEnter, enter } = useUIindexAnims();
 
-       function renderMsg(i: number): void {
-         setTimeout(() => {
-           renderArr.push(messages[i]);
-         }, 2000);
-       }
+    const renderMessage = () => {
+        if (count.value < messages.length) {
+          renderArr.push(messages[count.value])
+          count.value++;
+          return;
+        }
+    }
 
-       function runAnim(): void {
-         for (let i = 0; i < messages.length; i++) {
-             renderMsg(i);
-         }
-       }
-
-       async function beforeEnter(el: any) {
-           modifier = el.className.baseVal.substring(0, 2);
-       }
-
-       async function enter(el: any, done: any) {
-           const paddingLeft = 40;
-           msg = await document.getElementById(el.id);
-           const rect = msg.getBoundingClientRect();
-           const msgW = rect.width;
-           const msgH = rect.height;
-           cardsDiv = await document.getElementById("cardsDiv");
-           const cdBox = cardsDiv.getBBox();
-
-           if (prevCardH === 0) {
-             msgOffset.y += cdBox.height;
-           } else if (prevCardH > msgH) {
-             // cardsDiv is offset by 17.5
-             msgOffset.y += prevCardH + msgH / 2 + 17.5;
-           } else {
-             msgOffset.y += cdBox.height - 20;
-           }
-           prevCardH = msgH;
-
-           switch (modifier) {
-             case "sf":
-               msgOffset.x = winW - msgW;
-               break;
-             case "ai":
-               msgOffset.x = (winW - msgW) / 2;
-               break;
-             default:
-               msgOffset.x = paddingLeft;
-           }
-
-           const translateUp = `translate(${msgOffset.x} ${msgOffset.y})`;
-           const translateDown = `translate(${msgOffset.x} ${msgOffset.y + 5})`;
-           timeline
-             .add({
-               targets: el,
-               transform: translateUp,
-               easing: "easeInOutQuad",
-               duration: 1000
-             })
-             .add({
-               targets: el,
-               transform: translateDown,
-               easing: "easeInOutQuad",
-               duration: 500,
-               offset: 1000
-             });
-           done();
-       }
-
-       function leave() {
-
-       }
-
-       onMounted(() => {
-           messenger = document.getElementById('messenger');
-           winW = messenger.clientWidth;
-           runAnim();
-       });
-       return {
-           // timeline,
-           renderArr,
-           msgOffset,
-           beforeEnter,
-           enter,
-           leave
-       }
-   },
- });
+    return {
+        renderMessage,
+        renderArr,
+        beforeEnter,
+        enter,
+    }
+  },
+});
 </script>
 
 <style lang="scss" scoped>

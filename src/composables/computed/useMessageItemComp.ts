@@ -1,17 +1,17 @@
 import { computed } from "vue";
-
-export default function useMessageItemComp(modifier: string): string {
+// takes in message modifier as param
+export default function useMessageItemComp(m: string) {
   const textFill = computed(() => {
-    switch (modifier) {
-      case "ai":
-        return "#fff";
-      default:
+    switch (m) {
+      case "fr":
         return "#000";
+      default:
+        return "#fff";
     }
   });
 
   const bubbleFill = computed(() => {
-    switch (modifier) {
+    switch (m) {
       case "sf":
         return "#61b4f4";
       case "ai":
@@ -22,15 +22,16 @@ export default function useMessageItemComp(modifier: string): string {
   });
 
   const startingOffset = computed(() => {
-    switch (modifier) {
+    switch (m) {
       case "sf":
-        return "translate(10, 600)";
+        return "translate(115, 600)";
       case "ai":
-        return "translate(135, 600)";
+        return "translate(200, 600)";
       default:
         return "translate(20, 600)";
     }
   });
+
   return {
     textFill,
     bubbleFill,
