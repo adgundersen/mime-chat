@@ -49,6 +49,7 @@
           appear
           v-on:before-appear="beforeEnter"
           v-on:appear="enter"
+          v-on:after-enter="afterEnter"
         >
           <MessageItem
             :item="item"
@@ -97,7 +98,7 @@ export default defineComponent({
     const messages = Messages;
     const count = ref(0);
 
-    const { beforeEnter, enter } = useUIindexAnims();
+    const { beforeEnter, enter, afterEnter } = useUIindexAnims();
 
     const renderMessage = () => {
         if (count.value < messages.length) {
@@ -112,6 +113,7 @@ export default defineComponent({
         renderArr,
         beforeEnter,
         enter,
+        afterEnter
     }
   },
 });

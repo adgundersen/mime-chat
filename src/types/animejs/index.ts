@@ -1,6 +1,7 @@
 interface AnimeFuncParams {
     targets: HTMLElement | SVGGElement | SVGElement;
-    transform: string;
+    translateY?: number;
+    transform?: string;
     easing?: string;
     duration?: number;
     offset?: number;
