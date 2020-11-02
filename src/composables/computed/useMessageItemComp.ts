@@ -22,13 +22,24 @@ export default function useMessageItemComp(m: string) {
   });
 
   const startingOffset = computed(() => {
-    switch (m) {
-      case "sf":
-        return "translate(115, 600)";
-      case "ai":
-        return "translate(200, 600)";
-      default:
-        return "translate(20, 600)";
+    const cardsDiv = document.getElementById('cardsDiv')
+    if (cardsDiv) {
+      const rect = cardsDiv.getBoundingClientRect();
+      const sfX = 115;
+      const aiX = 200;
+      const dX = 20;
+      let Y = 600;
+      if (rect.height > 500) {
+        Y = rect.height + 75;
+      }
+      switch (m) {
+        case "sf":
+          return `translate(${sfX} ${Y})`;
+        case "ai":
+          return `translate(${aiX} ${Y})`;
+        default:
+          return `translate(${dX} ${Y})`;
+      }
     }
   });
 

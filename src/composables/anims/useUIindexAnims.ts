@@ -16,32 +16,19 @@ export default function useUIindexAnims() {
   let modifier: string;
   let msg: HTMLElement | null;
   let prevCardH = 0;
-  let totalHeight = 0;
   let messenger: HTMLElement | null;
   let renderList: NodeList;
   let scrollAnim = false;
   let scroll = 0;
+  const messagePadding = 10;
 
   onMounted(() => {
     messenger = document.getElementById("messenger");
     if (messenger) winW = messenger.clientWidth;
   });
 
-  function calculateAllMessageHeight(): void {
-    const messages = document.querySelectorAll(".test");
-    if (messages.length) {
-      renderList = messages;
-      for (const message of messages) {
-        const el = message as SVGGElement;
-        totalHeight += el.getBBox().height;
-      }
-      scrollAnim = totalHeight > 500 ? true : false;
-    }
-  }
-
   function beforeEnter(el: SVGGElement): void {
     modifier = el.className.baseVal.substring(0, 2);
-    if (!scrollAnim) calculateAllMessageHeight();
   }
 
   function scrollOffset(l: NodeList, height: number): void {
@@ -56,7 +43,13 @@ export default function useUIindexAnims() {
     }
   }
 
+  function setRenderList(): void {
+    const messages = document.querySelectorAll(".test");
+    if (messages.length) renderList = messages;
+  }
+
   const scrollAnimate: MessageAnimeFunc = (el, transform) => {
+    setRenderList();
     anime({
       targets: el, transform: transform.initialTranslate,
       easing: "easeInOutQuad",
@@ -97,7 +90,7 @@ export default function useUIindexAnims() {
       initialTranslate: `translate(${msgOffset.x} ${msgOffset.y})`,
       finalTranslate: `translate(${msgOffset.x} ${msgOffset.y + 5})`
     }
-    scrollAnim ? scrollAnimate(el, transform) : stackAnimate(el, transform)
+    scrollAnim ? scrollAnimate(el, transform) : stackAnimate(el, transform);
   }
 
   function setXoffset(messageWidth: number): void {
@@ -116,33 +109,39 @@ export default function useUIindexAnims() {
 
   function setYoffset(messageHeight: number): void {
     if (prevCardH === 0) {
-      msgOffset.y += messageHeight;
+      msgOffset.y = 40;
     } else {
-      msgOffset.y += prevCardH + messageHeight / 2 + 17.5;
+      msgOffset.y += prevCardH + messagePadding;
     }
     prevCardH = messageHeight;
+    scrollAnim = msgOffset.y > 450 ? true : false;
   }
 
   function calculateMessageOffsets(msg: HTMLElement): void {
     const msgRect = msg.getBoundingClientRect();
-    if (scrollAnim) {
-      // update scroll
-      scroll -= msgRect.height + msgRect.height / 2;
-    }
     setXoffset(msgRect.width)
     setYoffset(msgRect.height)
   }
 
-  async function enter(el: SVGGElement): Promise<void> {
-    msg = await document.getElementById(el.id);
+  function enter(el: SVGGElement): void {
+    console.log(window.getComputedStyle(el).transform)
+    msg = document.getElementById(el.id);
+  }
+
+  const afterEnter = (el: SVGGElement) => {
     if (msg) calculateMessageOffsets(msg);
+    if (scrollAnim) {
+      scroll -= el.getBBox().height + messagePadding;
+    }
     addMessage(el);
+
   }
 
   return {
     beforeEnter,
     enter,
     msgOffset,
-    addMessage
+    addMessage,
+    afterEnter
   };
 }
