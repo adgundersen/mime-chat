@@ -25,9 +25,9 @@ export default function useMessageItemComp(m: string) {
     const cardsDiv = document.getElementById('cardsDiv')
     if (cardsDiv) {
       const rect = cardsDiv.getBoundingClientRect();
-      const sfX = 115;
+      const sfX = 120;
       const aiX = 200;
-      const dX = 20;
+      const dX = 40;
       let Y = 600;
       if (rect.height > 500) {
         Y = rect.height + 75;

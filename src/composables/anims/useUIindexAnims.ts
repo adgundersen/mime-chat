@@ -124,17 +124,15 @@ export default function useUIindexAnims() {
   }
 
   function enter(el: SVGGElement): void {
-    console.log(window.getComputedStyle(el).transform)
     msg = document.getElementById(el.id);
   }
 
-  const afterEnter = (el: SVGGElement) => {
+  function afterEnter(el: SVGGElement) {
     if (msg) calculateMessageOffsets(msg);
     if (scrollAnim) {
       scroll -= el.getBBox().height + messagePadding;
     }
     addMessage(el);
-
   }
 
   return {

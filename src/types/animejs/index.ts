@@ -1,5 +1,5 @@
 interface AnimeFuncParams {
-    targets: HTMLElement | SVGGElement | SVGElement;
+    targets: Element | HTMLElement | SVGGElement | SVGElement;
     translateY?: number;
     transform?: string;
     easing?: string;
