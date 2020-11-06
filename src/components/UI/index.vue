@@ -4,7 +4,7 @@
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
-    @click="renderMessage"
+    @click="emittMessage"
   >
     <AI />
     <MessageRenderer />
@@ -14,31 +14,35 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, reactive, inject } from "vue";
-import MessageItem from "./UIDetails/messageItem.vue";
+import { defineComponent, ref, inject } from "vue";
 import AI from "../AI/index.vue";
 import InputItem from "./UIDetails/inputItem.vue";
 import TitleBar from "./UIDetails/titleBar.vue";
 import Messages from "./UIDetails/messages";
 import MessageRenderer from "./UIDetails/messageRenderer.vue";
+import { Mitt } from "@/types/mitt/index";
 export default defineComponent({
   name: "UIindex",
-  components: { AI, MessageItem, InputItem, TitleBar, MessageRenderer },
+  components: { AI, MessageRenderer, InputItem, TitleBar },
   setup() {
     const messages = Messages;
     const count = ref(0);
-    const emitter: any = inject("mitt");
 
-    const renderMessage = () => {
+    // imports mitt Emitter safely
+    let emitter: Mitt;
+    const emitterInject: Mitt | undefined = inject("mitt");
+    if (emitterInject) emitter = emitterInject;
+
+    function emittMessage() {
       if (count.value < messages.length) {
-        emitter.emit("renderMessage", messages[count.value])
+        emitter.emit("renderMessage", messages[count.value]);
         count.value++;
         return;
       }
-    };
+    }
 
     return {
-      renderMessage,
+      emittMessage,
     };
   },
 });
