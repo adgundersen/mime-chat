@@ -42,7 +42,6 @@ export default function useKeyDownHandler() {
     if (e.shiftKey) {
       iCol = 1;
     }
-    console.log(e.shiftKey);
     const ch = keyboardCharMap[e.keyCode][iCol];
     // Optionally do things with non-printables,
     // like CR, ESC, Backspace, LF, Tab, Arrows, F1-F24, etc.

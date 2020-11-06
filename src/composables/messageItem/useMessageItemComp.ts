@@ -22,9 +22,9 @@ export default function useMessageItemComp(m: string) {
   });
 
   const startingOffset = computed(() => {
-    const cardsDiv = document.getElementById('cardsDiv')
-    if (cardsDiv) {
-      const rect = cardsDiv.getBoundingClientRect();
+    const messageRenderer = document.getElementById('messageRenderer')
+    if (messageRenderer) {
+      const rect = messageRenderer.getBoundingClientRect();
       const sfX = 120;
       const aiX = 200;
       const dX = 40;

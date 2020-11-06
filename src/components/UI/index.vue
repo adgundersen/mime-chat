@@ -14,15 +14,15 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, inject } from "vue";
 import AI from "../AI/index.vue";
+import MessageRenderer from "./UIDetails/messageRenderer.vue";
 import InputItem from "./UIDetails/inputItem.vue";
 import TitleBar from "./UIDetails/titleBar.vue";
 import Messages from "./UIDetails/messages";
-import MessageRenderer from "./UIDetails/messageRenderer.vue";
 import { Mitt } from "@/types/mitt/index";
+import { defineComponent, ref, inject } from "vue";
 export default defineComponent({
-  name: "UIindex",
+  name: "UI",
   components: { AI, MessageRenderer, InputItem, TitleBar },
   setup() {
     const messages = Messages;

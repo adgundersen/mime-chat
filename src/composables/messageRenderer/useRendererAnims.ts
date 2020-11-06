@@ -2,19 +2,18 @@ import { inject } from "vue";
 import AnimeFunc from "@/types/animejs/index";
 import { MessageAnimeFunc } from '@/types/message/index';
 export default function useRendererAnims() {
-
     // imports animejs safely
     let anime: AnimeFunc;
     const animeInject: AnimeFunc | undefined = inject("animejs");
     if (animeInject) anime = animeInject;
 
-    function scrollOffset(targetList: NodeList | undefined, height: number | undefined): void {
+    function shiftList({ targetList, sv }: { targetList: NodeList | undefined; sv: number | undefined }) {
         if (targetList) {
-            for (const message of targetList) {
-                const m = message.parentNode as HTMLElement;
+            for (const element of targetList) {
+                const el = element.parentNode as HTMLElement;
                 anime({
-                    targets: m,
-                    transform: `translate(0 ${height})`,
+                    targets: el,
+                    transform: `translate(0 ${sv})`,
                     easing: "easeInOutQuad",
                     duration: 500,
                 });
@@ -22,13 +21,16 @@ export default function useRendererAnims() {
         }
     }
 
-    const scrollAnimate: MessageAnimeFunc = (el, transform, scrollHeight, targetList) => {
+    const shiftAnimate: MessageAnimeFunc = (el, transform, shiftValue, targetList) => {
         anime({
             targets: el, transform: transform.initialTranslate,
             easing: "easeInOutQuad",
             duration: 500,
             begin: function() {
-                scrollOffset(targetList, scrollHeight);
+                shiftList({
+                    targetList,
+                    sv: shiftValue
+                });
             },
             complete: function() {
                 anime({
@@ -59,7 +61,7 @@ export default function useRendererAnims() {
     }
 
     return {
-        scrollAnimate,
+        shiftAnimate,
         stackAnimate
     };
 }

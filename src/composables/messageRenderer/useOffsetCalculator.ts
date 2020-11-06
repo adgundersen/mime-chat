@@ -1,7 +1,7 @@
 import { ref, onMounted } from "vue";
-export default function useMessageOffsets() {
-    let xOffset = ref(0);
-    let yOffset = ref(0);
+export default function useOffsetCalculator() {
+    const xOffset = ref(0);
+    const yOffset = ref(0);
     let messenger: HTMLElement | null;
     let winW: number;
     let previousMessageHeight = 0;
