@@ -13,6 +13,6 @@ interface MessageTransform {
 }
 
 export interface MessageAnimeFunc {
-    (message: SVGElement, transform: MessageTransform): void;
+    (message: SVGElement, transform: MessageTransform, scrollHeight?: number | undefined, targetList?: NodeList | undefined): void;
 }
 
