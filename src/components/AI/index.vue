@@ -19,6 +19,7 @@
       <feComposite in="SourceGraphic" />
     </filter>
   </defs>
+
   <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#Rectangle_410)">
     <rect
       id="Rectangle_410-2"
@@ -35,5 +36,10 @@
 import { defineComponent } from "vue";
 export default defineComponent({
   name: "AI",
+  setup() {
+    window.ipcRenderer.on("render-audio", (event, audio) => {
+      console.log(audio);
+    });
+  },
 });
 </script>
