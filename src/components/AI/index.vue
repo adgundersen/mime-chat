@@ -103,14 +103,12 @@ export default defineComponent({
 
     watch(think, async (think, prevThink) => {
       if (think) {
-        console.log("think", think);
         anime({
           targets: gradient,
           cy: "0.7",
         });
         thinkAnimation.play();
       } else {
-        console.log("stop think");
         thinkAnimation.pause();
         // thinkAnimation.reset();
         anime({
