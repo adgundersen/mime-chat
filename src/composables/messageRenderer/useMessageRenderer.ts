@@ -32,8 +32,9 @@ export default function useMessageRenderer() {
 
     function afterEnter(el: SVGGElement) {
         const messagePadding = 10;
+
         if (message) {
-            messageOffset = calculateMessageOffsets(message, modifier);
+            messageOffset = calculateMessageOffsets(message);
             shift = messageOffset.y > 450 ? true : false;
         }
         if (shift) {

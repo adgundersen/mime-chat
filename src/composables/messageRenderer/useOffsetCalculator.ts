@@ -1,29 +1,15 @@
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
 export default function useOffsetCalculator() {
     const xOffset = ref(0);
     const yOffset = ref(0);
-    let messenger: HTMLElement | null;
-    let winW: number;
     let previousMessageHeight = 0;
     const messagePadding = 10;
 
-    onMounted(() => {
-        messenger = document.getElementById("messenger");
-        if (messenger) winW = messenger.clientWidth;
-    })
 
-    function setXoffset(messageWidth: number, modifier: string): void {
-        const paddingLeft = 40;
-        switch (modifier) {
-            case "sf":
-                xOffset.value = winW - messageWidth;
-                break;
-            case "ai":
-                xOffset.value = (winW - messageWidth) / 2;
-                break;
-            default:
-                xOffset.value = paddingLeft;
-        }
+    function setXoffset(message: HTMLElement): void {
+        const computedQuery = window.getComputedStyle(message)
+        const matrix = new WebKitCSSMatrix(computedQuery.webkitTransform);
+        xOffset.value = matrix.m41;
     }
 
     function setYoffset(messageHeight: number): void {
@@ -35,9 +21,9 @@ export default function useOffsetCalculator() {
         previousMessageHeight = messageHeight;
     }
 
-    const calculateMessageOffsets = (msg: HTMLElement, modifier: string) => {
+    const calculateMessageOffsets = (msg: HTMLElement) => {
         const msgRect = msg.getBoundingClientRect();
-        setXoffset(msgRect.width, modifier)
+        setXoffset(msg)
         setYoffset(msgRect.height)
         const offsets = {
             x: xOffset.value as number,
