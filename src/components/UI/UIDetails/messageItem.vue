@@ -42,7 +42,8 @@ export default defineComponent({
     const messageText = ref(`text${msgID.value}`);
 
     const { textFill, bubbleFill, startingOffset } = useMessageItemComp(
-      props.item.modifier
+      props.item.modifier,
+      props.item.id
     );
     const { textWrap } = useTextWrap();
     const { drawMessage, signatureTranslate } = useMessageItemAnims({

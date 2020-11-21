@@ -1,6 +1,36 @@
-import { computed } from "vue";
-// takes in message modifier as param
-export default function useMessageItemComp(m: string) {
+import { computed, onMounted, ref } from "vue";
+export default function useMessageItemComp(m: string, id: string) {
+  const x = ref(0)
+  const xOffset = async () => {
+      const paddingLeft = 40;
+      const messageMargin = 20;
+      const winW = 350;
+      let x: number;
+        const msg = await document.getElementById(id);
+        if (msg) {
+          const messageWidth = msg.getBoundingClientRect().width;
+          switch (m) {
+              case "sf":
+                  x = winW - messageWidth;
+                  break;
+              case "ai":
+                  x = messageMargin + (winW -messageWidth) / 2;
+                  break;
+              default:
+                  x = paddingLeft;
+          }
+          return x;
+        }
+  }
+
+  onMounted(async () => {
+    const result = await xOffset();
+    if(result) {
+      x.value =  result;
+    }
+  })
+
+
   const textFill = computed(() => {
     switch (m) {
       case "fr":
@@ -25,21 +55,11 @@ export default function useMessageItemComp(m: string) {
     const messageRenderer = document.getElementById('messageRenderer')
     if (messageRenderer) {
       const rect = messageRenderer.getBoundingClientRect();
-      const sfX = 120;
-      const aiX = 200;
-      const dX = 40;
       let Y = 600;
       if (rect.height > 500) {
         Y = rect.height + 75;
       }
-      switch (m) {
-        case "sf":
-          return `translate(${sfX} ${Y})`;
-        case "ai":
-          return `translate(${aiX} ${Y})`;
-        default:
-          return `translate(${dX} ${Y})`;
-      }
+      return `translate(${x.value} ${Y})`;
     }
   });
 

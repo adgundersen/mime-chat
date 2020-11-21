@@ -23,7 +23,8 @@ export default function useRendererAnims() {
 
     const shiftAnimate: MessageAnimeFunc = (el, transform, shiftValue, targetList) => {
         anime({
-            targets: el, transform: transform.initialTranslate,
+            targets: el, 
+            transform: transform.initialTranslate,
             easing: "easeInOutQuad",
             duration: 500,
             begin: function() {
