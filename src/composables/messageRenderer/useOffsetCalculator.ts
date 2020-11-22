@@ -23,8 +23,8 @@ export default function useOffsetCalculator() {
 
     const calculateMessageOffsets = (msg: HTMLElement) => {
         const msgRect = msg.getBoundingClientRect();
-        setXoffset(msg)
-        setYoffset(msgRect.height)
+        setXoffset(msg);
+        setYoffset(msgRect.height);
         const offsets = {
             x: xOffset.value as number,
             y: yOffset.value as number

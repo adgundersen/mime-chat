@@ -91,7 +91,7 @@ div[contenteditable] {
   border: 0;
   border-radius: 20px;
   color: #fff;
-  background-color: #61b4f4;
+  background-color: #585858;
   font-size: 14;
   text-align: left;
   p {

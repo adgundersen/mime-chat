@@ -26,7 +26,6 @@
       data-name="Rectangle 410"
       width="350"
       height="500"
-      rx="20"
       fill="url(#radial-gradient)"
     />
   </g>
