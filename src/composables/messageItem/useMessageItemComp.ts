@@ -33,10 +33,10 @@ export default function useMessageItemComp(m: string, id: string) {
 
   const textFill = computed(() => {
     switch (m) {
-      case "fr":
-        return "#000";
-      default:
+      case "sf":
         return "#fff";
+      default:
+        return "#000";
     }
   });
 
@@ -45,7 +45,7 @@ export default function useMessageItemComp(m: string, id: string) {
       case "sf":
         return "#61b4f4";
       case "ai":
-        return "#585858";
+        return "#DDDDDD";
       default:
         return "#fff";
     }
