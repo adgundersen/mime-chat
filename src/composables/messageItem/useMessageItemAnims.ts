@@ -1,7 +1,5 @@
 import { ref, onMounted } from "vue";
-interface Ref<A> {
-  value: A;
-}
+import {Ref} from "@/types/vueRef/index";
 export default function useMessageItemAnims({
   mr,
   tr,

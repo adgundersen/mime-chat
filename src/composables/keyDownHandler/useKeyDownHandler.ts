@@ -28,7 +28,6 @@ export default function useKeyDownHandler() {
     };
     // fire event with message payload
     emitter.emit("newSelfMessage", message);
-    input.value = "";
   }
 
   function keyDownHandler(e: KeyDownEvent) {
