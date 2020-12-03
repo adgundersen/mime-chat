@@ -18,7 +18,7 @@ export default function useMessageItemAnims({
 
   function adjustMessageRect(): void {
     // must get dimensions of text box to fit bubble around
-    const padding = 20;
+    const padding = 12.5;
     const textBox = messageText.getBBox();
     messageRect.setAttribute("x", String(textBox.x - padding));
     messageRect.setAttribute("y", String(textBox.y - padding));
@@ -29,8 +29,7 @@ export default function useMessageItemAnims({
   function translateMsgSignature(): void {
     if (messageRect.getAttribute("height") !== null) {
       const height = Number(messageRect.getAttribute("height"));
-      const p = -10;
-      signatureTranslate.value = `translate(-10 ${height + p})`;
+      signatureTranslate.value = `translate(-10 ${height})`;
     }
   }
 

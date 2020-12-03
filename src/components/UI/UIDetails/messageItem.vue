@@ -1,21 +1,26 @@
 <template>
   <g :id="item.id" :class="item.modifier" :transform="startingOffset">
-    <rect ref="messageRect" x="30" y="10" width="196" height="63" rx="20" :fill="bubbleFill" />
+    <rect ref="messageRect" x="30" y="10" width="196" height="63" rx="10" :fill="bubbleFill" />
     <text font-size="14" font-family="SF Pro" ref="messageText" :fill="textFill">
       <tspan dy="16" x="0" v-for="(item, index) in textArr" :key="index">{{ item }}</tspan>
     </text>
     <g :transform="signatureTranslate">
-      <image xlink:href="profile.png" width="29" height="29" fill="#b5b5b5" clip-path="url(#clip)" />
       <text
-        transform="translate(36, 17)"
-        fill="#888"
+        transform="translate(0, 5)"
+        fill="#000"
         font-size="10"
         font-family="SFCompactDisplay-Bold, SF Compact Display"
         font-weight="700"
       >
-        <tspan v-if="item.outgoing">You to</tspan>
-        <tspan v-else>From</tspan>
-        <tspan xml:space="preserve" fill="#000">{{ item.signature }}</tspan>
+        <tspan xml:space="preserve">{{ item.context }}</tspan>
+      </text>
+      <text
+        transform="translate(0, 20)"
+        fill="#6f6f6f"
+        font-size="9"
+        font-family="SFCompactDisplay, SF Compact Display"
+      >
+        <tspan v-if="item.subContext">{{item.subContext}}</tspan>
       </text>
     </g>
   </g>

@@ -6,7 +6,7 @@
     xmlns:xlink="http://www.w3.org/1999/xlink"
     @click="emittMessage"
   >
-    <AI />
+    <!-- <AI /> -->
     <MessageRenderer />
     <InputItem />
     <!-- <TitleBar /> -->
@@ -23,7 +23,7 @@ import { Mitt } from "@/types/mitt/index";
 import { defineComponent, ref, inject } from "vue";
 export default defineComponent({
   name: "UI",
-  components: { AI, MessageRenderer, InputItem, TitleBar },
+  components: {  MessageRenderer, InputItem },
   setup() {
     const messages = Messages;
     const count = ref(0);

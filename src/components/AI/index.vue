@@ -48,7 +48,7 @@ export default defineComponent({
     let gradient;
     const radius = ref(0);
     const think = ref(false);
-    const aiOffset = ref(1.0);
+    const aiOffset = ref(0.7);
 
     const anime = inject("animejs");
     let thinkAnimation;
@@ -100,24 +100,24 @@ export default defineComponent({
       }
     });
 
-    watch(think, async (think, prevThink) => {
-      if (think) {
-        anime({
-          targets: gradient,
-          cy: "0.7",
-        });
-        thinkAnimation.play();
-      } else {
-        thinkAnimation.pause();
-        // thinkAnimation.reset();
-        anime({
-          targets: gradient,
-          cy: "1",
-        });
-
-        // thinkAnimation.reset();
-      }
-    });
+    // watch(think, async (think, prevThink) => {
+    //   if (think) {
+    //     anime({
+    //       targets: gradient,
+    //       cy: "0.7",
+    //     });
+    //     thinkAnimation.play();
+    //   } else {
+    //     thinkAnimation.pause();
+    //     // thinkAnimation.reset();
+    //     anime({
+    //       targets: gradient,
+    //       cy: "1",
+    //     });
+    //
+    //     // thinkAnimation.reset();
+    //   }
+    // });
     return {
       radius,
       aiOffset,

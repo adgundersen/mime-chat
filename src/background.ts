@@ -19,7 +19,7 @@ import { SpeechRecorder } from "speech-recorder";
 // });
 //
 
-const recorder = new SpeechRecorder({ sampleRate: 16000, framesPerBuffer: 320 });
+// const recorder = new SpeechRecorder({ sampleRate: 16000, framesPerBuffer: 320 });
 
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
@@ -33,9 +33,9 @@ protocol.registerSchemesAsPrivileged([
 function createWindow() {
   // Create the browser window.
   win = new BrowserWindow({
-    width: 350,
-    height: 525,
-    resizable: false,
+    width: 450,
+    height: 1025,
+    resizable: true,
     webPreferences: {
       // Use pluginOptions.nodeIntegration, leave this alone
       // See nklayman.github.io/vue-cli-plugin-electron-builder/guide/security.html#node-integration for more info
@@ -56,24 +56,26 @@ function createWindow() {
     win.loadURL("app://./index.html");
   }
 
-  win.webContents.on('did-finish-load', () => {
-    if (win) {
-      recorder.start({
-        onAudio: (audio: object, speech: boolean) => {
-          if (win) {
-            win.webContents.send('render-audio', {
-              audio: audio,
-              speech: speech
-            })
-          }
-          if (speech) {
-            // TODO: send audio to crimata BE
-            // ws.send(audio);
-          }
-        }
-      });
-    }
-  })
+  // win.webContents.on('did-finish-load', () => {
+  //   if (win) {
+  //     recorder.start({
+  //       onAudio: (audio: object, speech: boolean) => {
+  //         if (win) {
+  //           win.setTitle("Listening...");
+  //           // win.webContents.send('render-audio', {
+  //           //   audio: audio,
+  //           //   speech: speech
+  //           // })
+  //           if (speech) {
+  //             win.setTitle("Recording...");
+  //             // TODO: send audio to crimata BE
+  //             // ws.send(audio);
+  //           }
+  //         }
+  //       }
+  //     });
+  //   }
+  // })
 
   win.on("closed", () => {
     win = null;
