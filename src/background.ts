@@ -33,8 +33,8 @@ protocol.registerSchemesAsPrivileged([
 function createWindow() {
   // Create the browser window.
   win = new BrowserWindow({
-    width: 450,
-    height: 1025,
+    width: 350,
+    height: 525,
     resizable: true,
     webPreferences: {
       // Use pluginOptions.nodeIntegration, leave this alone

@@ -9,7 +9,6 @@
       <g
         v-for="(item, index) in renderArr"
         :key="index"
-        :id="index"
         class="messageList"
         transform="translate(0, 0)"
       >

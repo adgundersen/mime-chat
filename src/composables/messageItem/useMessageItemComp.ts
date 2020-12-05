@@ -31,10 +31,11 @@ export default function useMessageItemComp(m: string, id: string) {
       }
   }
 
+  const selfMessageMarginRight = 2.5;
   const calculateXoffset = async () => {
     switch (m) {
         case "sf":
-            x.value = winW - messageWidth.value;
+            x.value = winW - messageWidth.value - selfMessageMarginRight;
             break;
         default:
             x.value = paddingLeft;
