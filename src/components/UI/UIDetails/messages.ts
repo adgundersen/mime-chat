@@ -4,156 +4,156 @@ const Messages: Message[] = [
     {
         content:
             "I can be there at 5 pm tomorrow to greet you at a Chick file with my almond and chive salad.",
-        signature: "Tommy McConville",
-        outgoing: true,
+        context: "You to Josie Wright",
+        subContext: "josie@gmail.com",
         modifier: "sf",
-        imgURL: "../assets/logo.png",
-        id: "1"
+        id: "1",
+        time: ""
     },
     {
         content: "Sounds good, see you Thursday.",
-        signature: "Josie Wright",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "@/assets/logo.png",
-        id: "2"
+        context: "Message from Josie Wright",
+        subContext: "Subject: Chick File",
+        modifier: "ai",
+        id: "2",
+        time: ""
     },
     {
         content: "Hey Anna, did you get the paper done?",
-        signature: "Tommy McConville",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "@/assets/logo.png",
-        id: "3"
+        context: "Mesage from Tommy McConville",
+        subContext: "New Conversation",
+        modifier: "ai",
+        id: "3",
+        time: ""
     },
     {
         content: "Yes posting it online soon.",
-        signature: "Tommy McConville",
-        outgoing: true,
-        modifier: "sf",
-        imgURL: "../../assets/logo.png",
-        id: "4"
+        context: "You to Tommy McConville",
+        subContext: "",
+        modifier: "ai",
+        id: "4",
+        time: ""
     },
     {
         content: "Sweet, thanks!",
-        signature: "Tommy McConville",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "../../assets/logo.png",
-        id: "5"
+        context: "Message from Tommy McConville",
+        subContext: "",
+        modifier: "ai",
+        id: "5",
+        time: ""
     },
     {
         content: "Hey do you know Enrique Hernandez?",
-        signature: "Crimata AI",
-        outgoing: false,
+        context: "Message from Crimata AI",
+        subContext: "",
         modifier: "ai",
-        imgURL: "../../assets/logo.png",
-        id: "6"
+        id: "6",
+        time: ""
     },
     {
         content: "Hey do you know Enrique Hernandez?",
-        signature: "Crimata AI",
-        outgoing: false,
+        context: "Message from Crimata",
+        subContext: "",
         modifier: "ai",
-        imgURL: "../../assets/logo.png",
-        id: "7"
+        id: "7",
+        time: ""
     },
     {
         content: "Hey do you know Enrique Hernandez?",
-        signature: "Crimata AI",
-        outgoing: false,
+        context: "Message from Crimata",
+        subContext: "",
         modifier: "ai",
-        imgURL: "../../assets/logo.png",
-        id: "8"
+        id: "8",
+        time: ""
     },
     {
         content: "Hey Anna, did you get the paper done?",
-        signature: "Tommy McConville",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "@/assets/logo.png",
-        id: "9"
+        context: "Message from Tommy McConville",
+        subContext: "",
+        modifier: "ai",
+        id: "9",
+        time: ""
     },
     {
         content: "Hey Anna, did you get the paper done?",
-        signature: "Tommy McConville",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "@/assets/logo.png",
-        id: "10"
+        context: "Message from Tommy McConville",
+        subContext: "",
+        modifier: "ai",
+        id: "10",
+        time: ""
     },
     {
         content: "Yes posting it online soon.",
-        signature: "Tommy McConville",
-        outgoing: true,
+        context: "Message from Tommy McConville",
+        subContext: "",
         modifier: "sf",
-        imgURL: "../../assets/logo.png",
-        id: "11"
+        id: "11",
+        time: ""
     },
     {
         content:
             "I can be there at 5 pm tomorrow to greet you at a Chick file with my almond and chive salad.",
-        signature: "Tommy McConville",
-        outgoing: true,
+        context: "You to Tommy McConville",
+        subContext: "",
         modifier: "sf",
-        imgURL: "../assets/logo.png",
-        id: "12"
+        id: "12",
+        time: ""
     },
     {
         content: "Hey Anna, did you get the paper done?",
-        signature: "Tommy McConville",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "@/assets/logo.png",
-        id: "13"
+        context: "Message from Tommy McConville",
+        subContext: "",
+        modifier: "ai",
+        id: "13",
+        time: ""
     },
     {
         content: "Hey Anna, did you get the paper done?",
-        signature: "Tommy McConville",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "@/assets/logo.png",
-        id: "14"
+        context: "Message from Tommy McConville",
+        subContext: "",
+        modifier: "ai",
+        id: "14",
+        time: ""
     },
     {
         content: "Yes posting it online soon.",
-        signature: "Tommy McConville",
-        outgoing: true,
+        context: "You to Tommy McConville",
+        subContext: "",
         modifier: "sf",
-        imgURL: "../../assets/logo.png",
-        id: "15"
+        id: "15",
+        time: ""
     },
     {
         content: "Sweet, thanks!",
-        signature: "Tommy McConville",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "../../assets/logo.png",
-        id: "16"
+        context: "Message from Tommy McConville",
+        subContext: "",
+        modifier: "ai",
+        id: "16",
+        time: ""
     },
     {
         content: "Hey do you know Enrique Hernandez?",
-        signature: "Crimata AI",
-        outgoing: false,
+        context: "Message from Crimata AI",
+        subContext: "",
         modifier: "ai",
-        imgURL: "../../assets/logo.png",
-        id: "17"
+        id: "17",
+        time: ""
     },
     {
         content: "Yes posting it online soon.",
-        signature: "Tommy McConville",
-        outgoing: true,
+        context: "You to Tommy McConville",
+        subContext: "",
         modifier: "sf",
-        imgURL: "../../assets/logo.png",
-        id: "18"
+        id: "18",
+        time: ""
     },
     {
         content: "Sweet, thanks!",
-        signature: "Tommy McConville",
-        outgoing: false,
-        modifier: "fr",
-        imgURL: "../../assets/logo.png",
-        id: "19"
+        context: "Message from Tommy McConville",
+        subContext: "",
+        modifier: "ai",
+        id: "19",
+        time: ""
     },
 ];
 export default Messages;

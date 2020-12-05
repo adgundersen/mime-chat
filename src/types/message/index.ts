@@ -1,10 +1,10 @@
 export interface Message {
     content: string;
-    signature: string;
-    outgoing: boolean;
+    context: string;
+    subContext: string;
     modifier: string;
-    imgURL: string;
     id: string;
+    time: string;
 }
 
 interface MessageTransform {
