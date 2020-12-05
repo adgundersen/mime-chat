@@ -2,9 +2,9 @@ import { ref } from "vue";
 export default function useOffsetCalculator() {
     const xOffset = ref(0);
     const yOffset = ref(0);
+    const firstChildMarginTop = 40;
     let previousMessageHeight = 0;
     const messagePadding = 10;
-
 
     function setXoffset(message: HTMLElement): void {
         const computedQuery = window.getComputedStyle(message)
@@ -14,7 +14,7 @@ export default function useOffsetCalculator() {
 
     function setYoffset(messageHeight: number): void {
         if (previousMessageHeight === 0) {
-            yOffset.value = 40;
+            yOffset.value = firstChildMarginTop;
         } else {
             yOffset.value += previousMessageHeight + messagePadding;
         }

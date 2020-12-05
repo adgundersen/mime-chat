@@ -2,15 +2,6 @@ import { Message } from "@/types/message/index";
 
 const Messages: Message[] = [
     {
-        content:
-            "I can be there at 5 pm tomorrow to greet you at a Chick file with my almond and chive salad.",
-        context: "You to Josie Wright",
-        subContext: "josie@gmail.com",
-        modifier: "sf",
-        id: "1",
-        time: ""
-    },
-    {
         content: "Sounds good, see you Thursday.",
         context: "Message from Josie Wright",
         subContext: "Subject: Chick File",
@@ -19,19 +10,12 @@ const Messages: Message[] = [
         time: ""
     },
     {
-        content: "Hey Anna, did you get the paper done?",
-        context: "Mesage from Tommy McConville",
-        subContext: "New Conversation",
-        modifier: "ai",
-        id: "3",
-        time: ""
-    },
-    {
-        content: "Yes posting it online soon.",
-        context: "You to Tommy McConville",
-        subContext: "",
-        modifier: "ai",
-        id: "4",
+        content:
+            "I can be there at 5 pm tomorrow to greet you at a Chick file with my almond and chive salad.",
+        context: "You to Josie Wright",
+        subContext: "josie@gmail.com",
+        modifier: "sf",
+        id: "1",
         time: ""
     },
     {
@@ -50,12 +34,30 @@ const Messages: Message[] = [
         id: "6",
         time: ""
     },
+
+    {
+        content: "Hey Anna, did you get the paper done?",
+        context: "Mesage from Tommy McConville",
+        subContext: "New Conversation",
+        modifier: "ai",
+        id: "3",
+        time: ""
+    },
     {
         content: "Hey do you know Enrique Hernandez?",
         context: "Message from Crimata",
         subContext: "",
         modifier: "ai",
         id: "7",
+        time: ""
+    },
+
+    {
+        content: "Yes posting it online soon.",
+        context: "You to Tommy McConville",
+        subContext: "",
+        modifier: "sf",
+        id: "4",
         time: ""
     },
     {
