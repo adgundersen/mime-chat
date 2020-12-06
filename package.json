@@ -1,7 +1,12 @@
 {
   "name": "crimata-messenger",
+  "productName": "crimata-messenger",
+  "description": "Cross-platform messenger application built with electron, vue3, and TS.",
   "version": "0.1.0",
   "private": true,
+  "author": {
+    "name": "Enrique Hernandez"
+  },
   "scripts": {
     "dev": "yarn electron:serve",
     "serve": "vue-cli-service serve",

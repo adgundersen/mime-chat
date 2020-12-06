@@ -14,7 +14,7 @@ export default function useMessageRenderer() {
     function animateMessage(el: SVGGElement): void {
         const transform = {
             initialTranslate: `translate(${messageOffset.x} ${messageOffset.y})`,
-            finalTranslate: `translate(${messageOffset.x} ${messageOffset.y + 5})`
+            finalTranslate: `translate(${messageOffset.x} ${messageOffset.y})`
         }
         shift ? shiftAnimate(el, transform, shiftValue, messageList) : stackAnimate(el, transform);
     }
@@ -29,11 +29,11 @@ export default function useMessageRenderer() {
     }
 
     function afterEnter(el: SVGGElement) {
-        const messagePadding = 10;
+        const messagePadding = 15;
 
         if (message) {
             messageOffset = calculateMessageOffsets(message);
-            shift = messageOffset.y > 450 ? true : false;
+            shift = messageOffset.y > 445 ? true : false;
         }
         if (shift) {
             shiftValue -= el.getBBox().height + messagePadding;
