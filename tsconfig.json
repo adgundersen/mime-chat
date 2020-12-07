@@ -14,7 +14,9 @@
     "typeRoots": ["./node_modules/@types"],
     "types": [
       "webpack-env",
-      "jest"
+      "jest",
+      "animejs",
+      "dom-mediacapture-record"
     ],
     "paths": {
       "@/*": [

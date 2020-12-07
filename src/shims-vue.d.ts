@@ -11,12 +11,3 @@ declare module "anime-js" {
     export = anime;
   }
 }
-
-interface Message {
-  content: string;
-  signature: string;
-  outgoing: boolean;
-  modifier: string;
-  imgURL: string;
-  id: string;
-}
