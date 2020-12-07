@@ -37,6 +37,8 @@ export default function useRendererAnims() {
                 anime({
                     targets: el,
                     transform: transform.finalTranslate,
+                    easing: "easeInOutQuad",
+                    duration: 500,
                     offset: 1000
                 });
             }

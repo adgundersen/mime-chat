@@ -5,12 +5,14 @@
     xmlns:xlink="http://www.w3.org/1999/xlink"
     :viewBox="scrollView"
   >
-    <g id="messageRenderer">
+    <g id="messageRenderer" transform="translate(0, 5)">
       <g
         v-for="(item, index) in renderArr"
         :key="index"
         class="messageList"
-        transform="translate(0, 0)"
+        transform="translate(0, 25)"
+        preserverAspectRatio="none"
+
       >
         <transition
           appear
@@ -65,3 +67,13 @@ export default defineComponent({
   },
 });
 </script>
+
+<style lang="scss" scoped>
+svg {
+  height: 1%;
+  overflow: hidden;
+}
+#messageRenderer {
+  margin: 0;
+}
+</style>

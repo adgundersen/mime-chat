@@ -8,7 +8,7 @@ export default function useScroller({ targetId }: {targetId: string}) {
 
     const clampedScroll = computed(() => {
       if (targetHeight.value === 0) { return 0; }
-      topBound = -targetHeight.value + 440;
+      topBound = -targetHeight.value + 450;
       return Math.max(topBound, Math.min(scroll.value, 0)) as number;
     })
 
