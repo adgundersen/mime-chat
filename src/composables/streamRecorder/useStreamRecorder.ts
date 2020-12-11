@@ -1,8 +1,14 @@
-import { watch } from "vue";
+import { watch, ref, inject } from "vue";
 import useAudioRenderer from "@/composables/audioRenderer/useAudioRenderer";
-export default function useStreamRecorder(record: any) {
+import AnimeFunc from "@/types/animejs/index";
+export default function useStreamRecorder(render: any) {
     let streamRecorder: MediaRecorder;
     const chunks: Blob[] = [];
+
+    // imports animejs safely
+    let anime: AnimeFunc;
+    const animeInject: AnimeFunc | undefined = inject("animejs");
+    if (animeInject) anime = animeInject;
 
     window.AudioContext = window.AudioContext;
     let audio_context = new AudioContext();
@@ -11,91 +17,67 @@ export default function useStreamRecorder(record: any) {
     var bufferLengthAlt = analyzer.frequencyBinCount;
     var dataArrayAlt = new Uint8Array(bufferLengthAlt);
 
-    let source;
-
+    let source: any;
 
     const initRecorder = async () => {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        handleStream(stream);
         streamRecorder = new MediaRecorder(stream);
         streamRecorder.ondataavailable = (e: any) => { chunks.push(e.data) }
         streamRecorder.onstop = (e: any) => {
+            // send audio to BE
             const audioBlob = new Blob(chunks, { 'type': 'audio/ogg; codecs=opus' });
-            // do something with blob
         }
         return {
             streamRecorder
         }
     }
 
-    interface Window {
-        AudioContext: any;
-        webkitAudioContext: any;
-    }
-
-    interface Event {
-        inputBuffer: AudioBuffer;
-    }
-
-    let bufferLen = 4096;
-    let numChannels = 1;
-    function visualize() {
-
+    function visualize(canvas:any, canvasCtx: any, w: any) {
+        const WIDTH = canvas.width;
+        const HEIGHT = canvas.height;
         function drawAlt() {
-
+            if (!render.value) {
+               return;
+            }
             const drawVisual = requestAnimationFrame(drawAlt);
             analyzer.getByteFrequencyData(dataArrayAlt);
 
-            for (var i = 0; i < bufferLengthAlt; i++) {
-                console.log(dataArrayAlt[i])
+            // canvasCtx.fillStyle = 'rgb(0, 0, 0)';
+            // canvasCtx.fillRect(0, 0, WIDTH, HEIGHT);
+            var barWidth = (WIDTH / bufferLengthAlt) * 5;
+            var barHeight;
+            var x = 0;
+
+            // max-width
+            if (canvas.width === 190) {
+                return;
+            }
+
+            // increase width and center as time passes
+            canvas.width++;
+            const center = 175 -  canvas.width / 2;
+            w.value= center;
+
+            // fill bubble with frequency bar
+            for(var i = 0; i < bufferLengthAlt; i++) {
+              barHeight = dataArrayAlt[i];
+              canvasCtx.fillStyle = 'rgb(' + (barHeight+100) + ',50,50)';
+              canvasCtx.fillRect(x,HEIGHT-barHeight/2,barWidth,barHeight/2);
+              x += barWidth + 1;
             }
         }
         drawAlt();
     }
 
-    function handleStream(stream: MediaStream) {
-        source = audio_context.createMediaStreamSource(stream);
+    function handleStream(s: MediaStream, c: HTMLCanvasElement, w: any) {
+        source = audio_context.createMediaStreamSource(s);
         source.connect(analyzer);
-        visualize();
-        //
-        // const context = source.context;
-        // const sampleRate = context.sampleRate;
-
-        // const node = context.createScriptProcessor.call(
-        //     context,
-        //     bufferLen,
-        //     numChannels,
-        //     numChannels
-        // );
-
-        // source.connect(node);
-
-        // node.onaudioprocess = (e: Event) => {
-        //     const inputBuffer = new Float32Array(bufferLen);
-
-        //     e.inputBuffer.copyFromChannel(inputBuffer, 0);
-
-        //     // const int16 = new Int16Array(inputBuffer.buffer);
-
-        //     // window.postMessage(
-        //     //     {
-        //     //         myTypeField: "handle-audio-stream",
-        //     //         audioData: int16
-        //     //     },
-        //     //     "*"
-        //     // );
-        // };
-
-        // watch(record, (rec) => {
-        //     if (rec) {
-        //         node.connect(context.destination);
-        //     } else {
-        //         node.disconnect(context.destination);
-        //     }
-        // })
+        const canvasCtx = c.getContext('2d');
+        visualize(c, canvasCtx, w);
     }
 
     return {
-        initRecorder
+        initRecorder,
+        handleStream
     }
 }
