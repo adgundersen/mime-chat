@@ -1,6 +1,6 @@
 "use strict";
 
-import { app, protocol, BrowserWindow } from "electron";
+import { app, protocol, BrowserWindow, ipcMain } from "electron";
 import { createProtocol } from "vue-cli-plugin-electron-builder/lib";
 import installExtension, { VUEJS_DEVTOOLS } from "electron-devtools-installer";
 const isDevelopment = process.env.NODE_ENV !== "production";
@@ -56,26 +56,41 @@ function createWindow() {
     win.loadURL("app://./index.html");
   }
 
-  // win.webContents.on('did-finish-load', () => {
-  //   if (win) {
-  //     recorder.start({
-  //       onAudio: (audio: object, speech: boolean) => {
-  //         if (win) {
-  //           win.setTitle("Listening...");
-  //           // win.webContents.send('render-audio', {
-  //           //   audio: audio,
-  //           //   speech: speech
-  //           // })
-  //           if (speech) {
-  //             win.setTitle("Recording...");
-  //             // TODO: send audio to crimata BE
-  //             // ws.send(audio);
-  //           }
-  //         }
-  //       }
-  //     });
-  //   }
-  // })
+
+  win.webContents.on('did-finish-load', () => {
+    // ipcMain.on('audio-stream', (Event: any, Payload: any) => {
+    //   if (Payload.stream) {
+    //     console.log('begin streaming');
+    //     recorder.start({
+    //       onAudio: (audio: object, speech: boolean) => {
+    //         console.log(audio)
+    //       }
+    //     });
+    //   } else {
+    //     recorder.stop();
+    //     console.log('stop streaming')
+    //   }
+    // })
+
+    // if (win) {
+    //   recorder.start({
+    //     onAudio: (audio: object, speech: boolean) => {
+    //       if (win) {
+    //         win.setTitle("Listening...");
+    //         // win.webContents.send('render-audio', {
+    //         //   audio: audio,
+    //         //   speech: speech
+    //         // })
+    //         if (speech) {
+    //           win.setTitle("Recording...");
+    //           // TODO: send audio to crimata BE
+    //           // ws.send(audio);
+    //         }
+    //       }
+    //     }
+    //   });
+    // }
+  })
 
   win.on("closed", () => {
     win = null;
