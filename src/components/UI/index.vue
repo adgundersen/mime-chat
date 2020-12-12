@@ -8,7 +8,6 @@
   >
     <!-- <AI /> -->
     <MessageRenderer />
-    <AudioInput />
     <InputItem />
     <!-- <TitleBar /> -->
   </svg>
@@ -17,15 +16,14 @@
 <script lang="ts">
 import AI from "../AI/index.vue";
 import MessageRenderer from "./UIDetails/messageRenderer.vue";
-import InputItem from "./UIDetails/inputItem.vue";
+import InputItem from "@/components/input/inputItem.vue";
 import TitleBar from "./UIDetails/titleBar.vue";
 import Messages from "./UIDetails/messages";
-import AudioInput from './UIDetails/audioInput.vue';
 import { Mitt } from "@/types/mitt/index";
 import { defineComponent, ref, inject } from "vue";
 export default defineComponent({
   name: "UI",
-  components: {  MessageRenderer, InputItem, AudioInput },
+  components: {  MessageRenderer, InputItem },
   setup() {
     const messages = Messages;
     const count = ref(0);

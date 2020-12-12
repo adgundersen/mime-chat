@@ -1,4 +1,4 @@
-import {ref, computed, inject, watch, onUnmounted, onMounted} from "vue";
+import {ref, computed, inject, watch, onUnmounted, onMounted, render} from "vue";
 import useInputAnims from "./useInputAnims";
 import useKeyDownHandler from "@/composables/keyDownHandler/useKeyDownHandler";
 import useMediaStream from "@/composables/mediaStream/useMediaStream";
@@ -26,7 +26,7 @@ export default function useInputRenderer() {
       //   "*"
       // );
       input.value = "";
-      reactiveWidth.value = 0;
+      reactiveWidth.value = 35;
     }
   }
 
@@ -40,67 +40,40 @@ export default function useInputRenderer() {
     window.removeEventListener("keyup", keyupHandler);
   });
 
-  const emitter: any = inject("mitt");
-  const {animateSend, verticalShiftInput, inputAppear} = useInputAnims();
-
-  const inputHeight = ref(42);
-  const inputWidth = ref(0);
-  const renderInput = async() => {
-      const inputDivs = await document.getElementsByClassName("inputBubble");
-      const height = inputDivs[0].getBoundingClientRect().height;
-      inputWidth.value = inputDivs[0].getBoundingClientRect().width;
-      const foreignObjectDiv = document.getElementsByClassName(
-        "inputContainer"
-      );
-      if (height !== inputHeight.value) {
-        inputHeight.value = height;
-      }
-      const foreignEl = foreignObjectDiv[0] as HTMLElement;
-      if (inputHeight.value === 0) {
-        inputAppear(foreignEl)
-      } else if (inputHeight.value > 36) {
-        const yTrans = -inputHeight.value + 30;
-        verticalShiftInput(foreignEl, yTrans);
-      }
-  }
-
-
-  const reactiveWidth = ref(0);
   watch(input, async (input, prevInput) => {
-    if (prevInput !== "" || prevInput.length > 0) {
-      renderInput();
-      return;
+    console.log(input)
+    if (prevInput === '' && input === ' ') {
+      // begin recording
+      console.log('record')
     }
-    if (input === " ") {
-      console.log("record");
-      renderAudio.value = true;
-      const canvas = await document.getElementsByClassName('audioCanvas'); 
-      const test = canvas[0] as HTMLCanvasElement;
-      handleStream(stream.stream, test, reactiveWidth);
-      // window.postMessage(
-      //   {
-      //     myTypeField: "audio-stream",
-      //     stream: true,
-      //   },
-      //   "*"
-      // );
-      //console.log("recorder is", streamRecorder.state);
-    }           
-    renderInput();
+    // if (prevInput !== "" || prevInput.length > 0) {
+    //   if (!renderAudio.value) {
+    //     // renderInput();
+    //   }
+    //   return;
+    // }
+    // if (input === " " && renderAudio.value === false) {
+    //   console.log("record");
+    //   renderAudio.value = true;
+    //   // handleStream(stream.stream, reactiveWidth);
+    //   return;
+    //   // window.postMessage(
+    //   //   {
+    //   //     myTypeField: "audio-stream",
+    //   //     stream: true,
+    //   //   },
+    //   //   "*"
+    //   // );
+    // }           
+    // renderInput();
   });
 
-  emitter.on("newSelfMessage", async (payload: any) => {
-    const inputEl = document.getElementsByClassName("inputContainer");
-    const foreignEl = inputEl[0] as HTMLElement;
-    animateSend(foreignEl, inputHeight.value, input);
-  });
-
-  const inputXoffset = computed(() => {
-    return `calc(50% - ${inputWidth.value / 2})`;
-  });
+  const reactiveWidth = ref(35);
+  watch(reactiveWidth, (w) => {
+    console.log(w)
+  })
 
   return {
-    inputXoffset,
     input,
     renderAudio,
     reactiveWidth
