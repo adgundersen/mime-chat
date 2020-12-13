@@ -1,23 +1,14 @@
-import { watch, ref, inject } from "vue";
-import useAudioRenderer from "@/composables/audioRenderer/useAudioRenderer";
-import AnimeFunc from "@/types/animejs/index";
-export default function useStreamRecorder(render: any) {
+import {Ref} from '@/types/vueRef/index';
+import { ref } from 'vue';
+export default function useStreamRecorder(render: Ref<boolean>) {
     let streamRecorder: MediaRecorder;
     const chunks: Blob[] = [];
 
-    // imports animejs safely
-    let anime: AnimeFunc;
-    const animeInject: AnimeFunc | undefined = inject("animejs");
-    if (animeInject) anime = animeInject;
-
-    window.AudioContext = window.AudioContext;
-    let audio_context = new AudioContext();
-    const analyzer = audio_context.createAnalyser();
+    // window.AudioContext = window.AudioContext;
+    const audioContext = new AudioContext();
+    const analyzer = audioContext.createAnalyser();
     analyzer.fftSize = 2048;
-    var bufferLengthAlt = analyzer.frequencyBinCount;
-    var dataArrayAlt = new Uint8Array(bufferLengthAlt);
-
-    let source: any;
+    const dataArray = new Uint8Array(analyzer.frequencyBinCount);
 
     const initRecorder = async () => {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -32,36 +23,76 @@ export default function useStreamRecorder(render: any) {
         }
     }
 
-    function visualize(w: any) {
+    interface AmplitudePath {
+        id: string;
+        name: string;
+        d: string;
+        transform: string;
+    }
 
-        function drawAlt() {
+    const createAudioPath = (a: number, offset: number) => {
+        const identifier = `path_${offset}`
+        const path: AmplitudePath = {
+           id: identifier,
+           name: identifier,
+           d: `M0,25v${-a}`,
+           transform: `translate(${offset} 0)`
+        }
+         return path;
+    }
+
+    const xInitial = 24;
+    const xFinal = 640;
+
+    function visualize(w: Ref<number>, p: Ref<number>, paths: Ref<any>) {
+
+        const amplitude = () => {
+            const dataView = dataArray.slice(xInitial, xFinal);
+            const sum = dataView.reduce((a, b) => a + b);
+            const average = sum / dataView.length;
+            const scaled = average * 0.45; 
+            return scaled;
+        }
+
+        function draw() {
             if (!render.value) {
                return;
             }
-            const drawVisual = requestAnimationFrame(drawAlt);
-            analyzer.getByteTimeDomainData(dataArrayAlt);
+            requestAnimationFrame(draw);
+            analyzer.getByteFrequencyData(dataArray);
 
             // max-width
-            if (w.value === 190) {
+            if (w.value === 300) {
                 return;
             }
 
-            // increase width and center as time passes
-            w.value++;
-            const center = 175 -  w.value / 2;
-            // w.value= center;
+            // increase width as time passes
+
+            // get amplitude
+            const a = amplitude();
+
+            if (a > 1) {
+
+                w.value++;
+                p.value += 5;
+                console.log(a)
+                const path = createAudioPath(a, p.value);
+                paths.value.push(path)
+            }
+
+            // create path item
         }
-        drawAlt();
+        draw();
     }
 
-    function handleStream(s: MediaStream, w: any) {
-        source = audio_context.createMediaStreamSource(s);
+    function renderStream(s: MediaStream, w: Ref<number>, pathOffset: Ref<number>, paths: Ref<any>) {
+        const source = audioContext.createMediaStreamSource(s);
         source.connect(analyzer);
-        visualize(w);
+        visualize(w, pathOffset, paths);
     }
 
     return {
         initRecorder,
-        handleStream
+        renderStream
     }
 }

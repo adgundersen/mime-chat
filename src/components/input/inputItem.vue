@@ -2,6 +2,7 @@
   <audio-input 
     v-if="renderAudio" 
     :bubbleWidth="reactiveWidth" 
+    :paths="paths"
   />
   <text-input 
     v-else 
@@ -20,13 +21,19 @@ export default defineComponent({
   components: {TextInput, AudioInput},
   setup() {
 
-    const { input, renderAudio, reactiveWidth, textInputXoffset } = useInputRenderer();
+    const { 
+      input,
+      renderAudio, 
+      reactiveWidth, 
+      textInputXoffset,
+      paths } = useInputRenderer();
 
     return {
       input,
       textInputXoffset,
       renderAudio,
-      reactiveWidth
+      reactiveWidth,
+      paths
     }
   }
 })

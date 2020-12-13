@@ -10,17 +10,20 @@ export default function useInputRenderer() {
   // program ref varaiables
   const renderAudio = ref(false);
   const reactiveWidth = ref(10);
+  const pathOffset = ref(10);
+  const paths = ref([]);
   
   // get input feedback & handler function
   const { keyDownHandler, input } = useKeyDownHandler();
   // get text Offset and & textRender function
   const { textInputXoffset, renderTextInput } = useTextInput(input, renderAudio);
 
-  // why do we have audio stuff here 
-  let stream: any;
-  const {handleStream} = useStreamRecorder(renderAudio)
+  // why do we have audio stuff here ?
+  let stream: MediaStream;
+  const {renderStream} = useStreamRecorder(renderAudio)
   onMounted(async () => {
-    stream = await useMediaStream()
+    const streamRes = await useMediaStream()
+    stream = streamRes.stream;
   })
 
   // stop stream recording on space keyup event
@@ -30,6 +33,7 @@ export default function useInputRenderer() {
       renderAudio.value = false;
       input.value = "";
       reactiveWidth.value = 10;
+      pathOffset.value = 10;
     }
   }
 
@@ -54,7 +58,7 @@ export default function useInputRenderer() {
     if (input === " " && renderAudio.value === false) {
       console.log("record");
       renderAudio.value = true;
-      handleStream(stream.stream, reactiveWidth);
+      renderStream(stream, reactiveWidth, pathOffset, paths);
       return;
     }           
     renderTextInput();
@@ -64,7 +68,8 @@ export default function useInputRenderer() {
     input,
     renderAudio,
     reactiveWidth,
-    textInputXoffset
+    textInputXoffset,
+    paths
   }
 
 }
