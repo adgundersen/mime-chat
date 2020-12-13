@@ -1,4 +1,7 @@
 import { ref } from "vue";
+/**
+ * Calculates vertical and horizontal message offsets
+ */
 export default function useOffsetCalculator() {
     const xOffset = ref(0);
     const yOffset = ref(0);
@@ -6,13 +9,13 @@ export default function useOffsetCalculator() {
     let previousMessageHeight = 0;
     const messagePadding = 15;
 
-    function setXoffset(message: HTMLElement): void {
-        const computedQuery = window.getComputedStyle(message)
+    function calculateX(message: HTMLElement): void {
+        const computedQuery = window.getComputedStyle(message);
         const matrix = new WebKitCSSMatrix(computedQuery.webkitTransform);
         xOffset.value = matrix.m41;
     }
 
-    function setYoffset(messageHeight: number): void {
+    function calculateY(messageHeight: number): void {
         if (previousMessageHeight === 0) {
             yOffset.value = firstChildMarginTop;
         } else {
@@ -21,10 +24,10 @@ export default function useOffsetCalculator() {
         previousMessageHeight = messageHeight;
     }
 
-    const calculateMessageOffsets = (msg: HTMLElement) => {
+    const calculateMessageOffsets = (msg: HTMLElement): { x: number; y: number } => {
         const msgRect = msg.getBoundingClientRect();
-        setXoffset(msg);
-        setYoffset(msgRect.height);
+        calculateX(msg);
+        calculateY(msgRect.height);
         const offsets = {
             x: xOffset.value as number,
             y: yOffset.value as number
