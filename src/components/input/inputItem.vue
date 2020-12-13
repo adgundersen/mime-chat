@@ -1,6 +1,13 @@
 <template>
-  <audio-input v-if="renderAudio" />
-  <text-input v-else />
+  <audio-input 
+    v-if="renderAudio" 
+    :bubbleWidth="reactiveWidth" 
+  />
+  <text-input 
+    v-else 
+    :input="input" 
+    :textXoffset="textInputXoffset"  
+  />
 </template>
 
 <script lang="ts">
@@ -12,10 +19,14 @@ export default defineComponent({
   name: "InputItem",
   components: {TextInput, AudioInput},
   setup() {
-    const { renderAudio } = useInputRenderer();
+
+    const { input, renderAudio, reactiveWidth, textInputXoffset } = useInputRenderer();
 
     return {
-      renderAudio
+      input,
+      textInputXoffset,
+      renderAudio,
+      reactiveWidth
     }
   }
 })

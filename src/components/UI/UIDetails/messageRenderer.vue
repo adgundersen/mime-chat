@@ -29,7 +29,7 @@
 
 <script lang="ts">
 import useMessageRenderer from "@/composables/messageRenderer/useMessageRenderer";
-import useScroller from "@/composables/scroller/useScroller";
+import useScrollView from "@/composables/scrollView/useScrollView";
 import {
   defineComponent,
   reactive,
@@ -55,7 +55,7 @@ export default defineComponent({
     }
 
     const { beforeEnter, enter, afterEnter } = useMessageRenderer();
-    const {scrollView} = useScroller({ targetId: "messageRenderer"});
+    const {scrollView} = useScrollView({ targetId: "messageRenderer"});
 
     return {
       renderArr,

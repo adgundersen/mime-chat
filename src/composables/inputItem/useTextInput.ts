@@ -1,9 +1,7 @@
 import {ref, computed, watch, inject} from 'vue';
 import useInputAnims from "./useInputAnims";
 import useInputRenderer from './useInputRenderer';
-export default function useTextInput() {
-
-  const {input, renderAudio} = useInputRenderer();
+export default function useTextInput(input: any, audioRender: any) {
 
   const emitter: any = inject("mitt");
   const {animateSend, verticalShiftInput, inputAppear} = useInputAnims();
@@ -29,24 +27,18 @@ export default function useTextInput() {
       }
   }
 
-  watch(input, async (input, prevInput) => {
-    if (!renderAudio.value) {
-      renderTextInput();
-    }
-  });
-
   emitter.on("newSelfMessage", async (payload: any) => {
     const inputEl = document.getElementsByClassName("inputContainer");
     const foreignEl = inputEl[0] as HTMLElement;
     animateSend(foreignEl, inputHeight.value, input);
   });
 
-  const inputXoffset = computed(() => {
+  const textInputXoffset = computed(() => {
     return `calc(50% - ${inputWidth.value / 2})`;
   });
 
   return {
-    input,
-    inputXoffset,
+    textInputXoffset,
+    renderTextInput
   }
 }

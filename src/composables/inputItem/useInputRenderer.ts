@@ -1,32 +1,35 @@
-import {ref, computed, inject, watch, onUnmounted, onMounted, render} from "vue";
-import useInputAnims from "./useInputAnims";
+import {ref, watch, onUnmounted, onMounted } from "vue";
 import useKeyDownHandler from "@/composables/keyDownHandler/useKeyDownHandler";
 import useMediaStream from "@/composables/mediaStream/useMediaStream";
 import useStreamRecorder from "@/composables/streamRecorder/useStreamRecorder";
+import useTextInput from '@/composables/inputItem/useTextInput';
+/* 
+* Renders input to the user
+*/
 export default function useInputRenderer() {
-  const { keyDownHandler, input } = useKeyDownHandler();
-  let stream: any;
+  // program ref varaiables
   const renderAudio = ref(false);
-  const {handleStream} = useStreamRecorder(renderAudio)
+  const reactiveWidth = ref(10);
+  
+  // get input feedback & handler function
+  const { keyDownHandler, input } = useKeyDownHandler();
+  // get text Offset and & textRender function
+  const { textInputXoffset, renderTextInput } = useTextInput(input, renderAudio);
 
+  // why do we have audio stuff here 
+  let stream: any;
+  const {handleStream} = useStreamRecorder(renderAudio)
   onMounted(async () => {
     stream = await useMediaStream()
   })
 
+  // stop stream recording on space keyup event
   function keyupHandler(e: any) {
     if (e.key === " " && renderAudio.value) {
       console.log("stop recording");
       renderAudio.value = false;
-
-      // window.postMessage(
-      //   {
-      //     myTypeField: "audio-stream",
-      //     stream: false,
-      //   },
-      //   "*"
-      // );
       input.value = "";
-      reactiveWidth.value = 35;
+      reactiveWidth.value = 10;
     }
   }
 
@@ -34,49 +37,34 @@ export default function useInputRenderer() {
   window.addEventListener("keydown", keyDownHandler);
   window.addEventListener('keyup', keyupHandler);
 
-  // remove Event Listener on component unMount
+  // remove Event Listeners on component unMount
   onUnmounted(() => {
     window.removeEventListener("keydown", keyDownHandler);
     window.removeEventListener("keyup", keyupHandler);
   });
 
+  // determine whether to render text or audio based one the keyboard input
   watch(input, async (input, prevInput) => {
-    console.log(input)
-    if (prevInput === '' && input === ' ') {
-      // begin recording
-      console.log('record')
+    if (prevInput !== "" || prevInput.length > 0) {
+      if (!renderAudio.value) {
+        renderTextInput();
+      }
+      return;
     }
-    // if (prevInput !== "" || prevInput.length > 0) {
-    //   if (!renderAudio.value) {
-    //     // renderInput();
-    //   }
-    //   return;
-    // }
-    // if (input === " " && renderAudio.value === false) {
-    //   console.log("record");
-    //   renderAudio.value = true;
-    //   // handleStream(stream.stream, reactiveWidth);
-    //   return;
-    //   // window.postMessage(
-    //   //   {
-    //   //     myTypeField: "audio-stream",
-    //   //     stream: true,
-    //   //   },
-    //   //   "*"
-    //   // );
-    // }           
-    // renderInput();
+    if (input === " " && renderAudio.value === false) {
+      console.log("record");
+      renderAudio.value = true;
+      handleStream(stream.stream, reactiveWidth);
+      return;
+    }           
+    renderTextInput();
   });
-
-  const reactiveWidth = ref(35);
-  watch(reactiveWidth, (w) => {
-    console.log(w)
-  })
 
   return {
     input,
     renderAudio,
-    reactiveWidth
+    reactiveWidth,
+    textInputXoffset
   }
 
 }

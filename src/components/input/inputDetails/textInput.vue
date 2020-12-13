@@ -1,5 +1,5 @@
 <template>
-  <foreignObject class="inputContainer" :x="inputXoffset" y="450" width="55%" height="50%">
+  <foreignObject class="inputContainer" :x="textXoffset" y="450" width="55%" height="50%">
     <div xmlns="http://www.w3.org/1999/xhtml">
       <div class="inputBubble" contenteditable v-show="input.length > 0">
         <p>{{ input }}</p>
@@ -9,20 +9,12 @@
 </template>
 
 <script lang="ts">
-import useInputRenderer from "@/composables/inputItem/useInputRenderer";
-import useStreamRecorder from "@/composables/streamRecorder/useStreamRecorder";
 import { defineComponent, watch, onMounted, ref } from "vue";
-import useTextInput from '@/composables/inputItem/useTextInput';
 export default defineComponent({
   name: "TextInput",
-  setup() {
-    const record = ref(false);
-    const { inputXoffset, input } = useTextInput();
-
-    return {
-      input,
-      inputXoffset,
-    };
+  props: {
+    input: String,
+    textXoffset: String
   },
 });
 </script>
