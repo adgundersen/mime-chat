@@ -1,5 +1,5 @@
 import {ref, computed, onMounted} from "vue";
-export default function useScroller({ targetId }: {targetId: string}) {
+export default function useScrollView({ targetId }: {targetId: string}) {
 
     const scroll = ref(0);
     let scrollTarget: HTMLElement | SVGElement | null;
