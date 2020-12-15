@@ -1,10 +1,13 @@
-import {ref, computed, watch, inject} from 'vue';
-import useInputAnims from "./useInputAnims";
-import useInputRenderer from './useInputRenderer';
-export default function useTextInput(input: any, audioRender: any) {
+import {ref, computed, inject} from 'vue';
+import useTextInputAnims from "./textDetails/useAnimations";
+import { Ref } from "@/types/vueRef/index";
+/*
+ * text rendering logic used by inputController
+*/
+export default function useTextRender(input: Ref<string>) {
 
   const emitter: any = inject("mitt");
-  const {animateSend, verticalShiftInput, inputAppear} = useInputAnims();
+  const {animateSend, verticalShiftInput, inputAppear} = useTextInputAnims();
 
   const inputHeight = ref(42);
   const inputWidth = ref(0);

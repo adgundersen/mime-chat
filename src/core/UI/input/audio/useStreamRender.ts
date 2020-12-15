@@ -1,27 +1,13 @@
 import {Ref} from '@/types/vueRef/index';
-import { ref } from 'vue';
-export default function useStreamRecorder(render: Ref<boolean>) {
-    let streamRecorder: MediaRecorder;
-    const chunks: Blob[] = [];
+export default function useStreamRender(render: Ref<boolean>) {
 
     // window.AudioContext = window.AudioContext;
     const audioContext = new AudioContext();
     const analyzer = audioContext.createAnalyser();
     analyzer.fftSize = 2048;
+    const xInitial = 24;
+    const xFinal = 640;
     const dataArray = new Uint8Array(analyzer.frequencyBinCount);
-
-    const initRecorder = async () => {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        streamRecorder = new MediaRecorder(stream);
-        streamRecorder.ondataavailable = (e: any) => { chunks.push(e.data) }
-        streamRecorder.onstop = (e: any) => {
-            // send audio to BE
-            const audioBlob = new Blob(chunks, { 'type': 'audio/ogg; codecs=opus' });
-        }
-        return {
-            streamRecorder
-        }
-    }
 
     interface AmplitudePath {
         id: string;
@@ -41,8 +27,6 @@ export default function useStreamRecorder(render: Ref<boolean>) {
          return path;
     }
 
-    const xInitial = 24;
-    const xFinal = 640;
 
     function visualize(w: Ref<number>, p: Ref<number>, paths: Ref<any>) {
 
@@ -92,7 +76,6 @@ export default function useStreamRecorder(render: Ref<boolean>) {
     }
 
     return {
-        initRecorder,
         renderStream
     }
 }

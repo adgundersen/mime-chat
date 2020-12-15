@@ -28,9 +28,9 @@
 
 <script lang="ts">
 import { defineComponent, onMounted, ref, reactive } from "vue";
-import useMessageItemComp from "@/composables/messageItem/useMessageItemComp";
-import useMessageItemAnims from "@/composables/messageItem/useMessageItemAnims";
-import useTextWrap from "@/composables/textWrap/useTextWrap";
+import useMessageItemComp from "@/core/messenger/message/messageDetails/useComputed";
+import useMessageItemAnims from "@/core/messenger/message/messageDetails/useAnimations";
+import useTextWrap from "@/utils/textWrap/useTextWrap";
 export default defineComponent({
   name: "MessageItem",
   props: {

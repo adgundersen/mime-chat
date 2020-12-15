@@ -1,6 +1,5 @@
 import {ref, computed, onMounted} from "vue";
 export default function useScrollView({ targetId }: {targetId: string}) {
-
     const scroll = ref(0);
     let scrollTarget: HTMLElement | SVGElement | null;
     const targetHeight = ref(0);

@@ -1,7 +1,10 @@
 import AnimeFunc from "@/types/animejs/index";
 import {inject} from "vue";
 import {Ref} from "@/types/vueRef/index";
-export default function useInputAnims() {
+/*
+ * Anime js animations used by input textController
+*/
+export default function useTextInputAnims() {
 
     // imports animejs safely
     let anime: AnimeFunc;

@@ -12,10 +12,10 @@
 </template>
 
 <script lang="ts">
-import {defineComponent} from 'vue'
+import { defineComponent } from 'vue'
 import TextInput from './inputDetails/textInput.vue';
 import AudioInput from './inputDetails/audioInput.vue';
-import useInputRenderer from "@/composables/inputItem/useInputRenderer";
+import useInputController from "@/core/UI/input/useInputController";
 export default defineComponent({
   name: "InputItem",
   components: {TextInput, AudioInput},
@@ -26,7 +26,7 @@ export default defineComponent({
       renderAudio, 
       reactiveWidth, 
       textInputXoffset,
-      paths } = useInputRenderer();
+      paths } = useInputController();
 
     return {
       input,
