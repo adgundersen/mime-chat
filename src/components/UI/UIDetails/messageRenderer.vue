@@ -12,7 +12,6 @@
         class="messageList"
         transform="translate(0, 25)"
         preserverAspectRatio="none"
-
       >
         <transition
           appear
@@ -28,13 +27,9 @@
 </template>
 
 <script lang="ts">
-import useRenderView from '@/core/messenger/renderView/useRenderView';
+import useMessageView from "@/core/messenger/messageView/useMessageView";
 import useScrollView from "@/core/UI/scrollView/useScrollView";
-import {
-  defineComponent,
-  reactive,
-  inject,
-} from "vue";
+import { defineComponent, reactive, inject } from "vue";
 import MessageItem from "./messageItem.vue";
 import { Message } from "@/types/message/index";
 import { Mitt } from "@/types/mitt/index";
@@ -54,9 +49,9 @@ export default defineComponent({
       });
     }
 
-    const { beforeEnter, enter, afterEnter } = useRenderView();
-    const { scrollView } = useScrollView({ 
-      targetId: "messageRenderer"
+    const { beforeEnter, enter, afterEnter } = useMessageView();
+    const { scrollView } = useScrollView({
+      targetId: "messageRenderer",
     });
 
     return {

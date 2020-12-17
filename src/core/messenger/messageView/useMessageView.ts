@@ -1,21 +1,21 @@
-import useRendererAnims from "./renderDetails/useAnimations";
-import useOffsetCalculator from './renderDetails/useOffsetCalculator';
+import useMessageViewAnims from "./viewDetails/useAnimations";
+import useOffsetCalculator from './viewDetails/useOffsetCalculator';
 import { VueTransitionCallback } from '@/types/vue3/vueTransitionCallback/index';
 
 
 /**
- * renderView component logic
- * handles rendering of exisiting user messages
+ * messageView component logic
+ * handles visualization of exisiting user messages
  * as well as incoming messages
  */
-export default function useRenderView(): {
+export default function useMessageView(): {
     beforeEnter: VueTransitionCallback;
     enter: VueTransitionCallback;
     afterEnter: VueTransitionCallback;
 } {
     // uses offsetCalculator logic and renderer animations
     const { calculateMessageOffsets } = useOffsetCalculator();
-    const { shiftAnimate, stackAnimate } = useRendererAnims();
+    const { shiftAnimate, stackAnimate } = useMessageViewAnims();
 
     const messagePadding = 15;
     let messageList: NodeList;
@@ -54,11 +54,18 @@ export default function useRenderView(): {
         // get message positioning & shift state before animating
         if (message) {
             messageOffset = calculateMessageOffsets(message);
-            shift = messageOffset.y > 445 ? true : false;
+            console.log(messageOffset.y)
+            shift = messageOffset.y > 400 ? true : false;
         }
         if (el) {
             if (shift) {
-                shiftOffset -= el.getBBox().height + messagePadding;
+
+                console.log(messageOffset.y)
+                if (messageOffset.y < 445) {
+                    shiftOffset -= 15;
+                } else {
+                    shiftOffset -= el.getBBox().height + messagePadding;
+                }
             }
             animateMessage(el);
         }

@@ -19,15 +19,16 @@ export default function useKeyDownHandler() {
       return;
     }
     const message = {
-      content: input.value,
-      signature: "EnriqueH",
-      outgoing: true,
-      modifier: "sf",
-      imgURL: "/test/path",
-      id: null
+      text: input.value,
+      audio: 0
     };
     // fire event with message payload
     emitter.emit("newSelfMessage", message);
+
+    window.postMessage({
+      myTypeField: 'send-message',
+      message: message
+    }, '*')
   }
 
   function keyDownHandler(e: KeyDownEvent) {
