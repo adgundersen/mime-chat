@@ -82,7 +82,7 @@ function createWindow() {
      if (record) {
        recorder.start({
          onAudio: (audio: any) => {
-           audioData.push(audio)
+           audioData.push(audio.buffer)
            // writeStream.write(audio);
          }
        })
