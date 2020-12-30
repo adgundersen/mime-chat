@@ -15,7 +15,7 @@ process.once("loaded", () => {
     const message = event.data;
 
     if (message.myTypeField === "send-message") {
-      ipcRenderer.send("send-message", message);
+      ipcRenderer.send("send-message", message.message);
     }
 
     if (message.myTypeField === "update-menu-bar") {

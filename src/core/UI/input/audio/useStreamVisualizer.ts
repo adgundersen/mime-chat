@@ -11,7 +11,6 @@ interface AudioPath {
 }
 export default function useStreamVisualizer(draw: Ref<boolean>) {
     const audioContext = new AudioContext();
-    console.log('audi sample rate', audioContext.sampleRate)
     const analyzer = audioContext.createAnalyser();
     analyzer.fftSize = 128;
     const bufferLength = analyzer.frequencyBinCount;

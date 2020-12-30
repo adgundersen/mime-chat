@@ -5,37 +5,45 @@ export default function useStreamRecord(): {
     let streamRecorder: MediaRecorder;
     const chunks: Blob[] = [];
     const emitter: any = inject("mitt");
+    const options = {
+        mimeType: "audio/webm; codecs=opus",
+    }
 
+    console.log('ogg supported',MediaRecorder.isTypeSupported('audio/mpeg; '))
     const initRecorder = (stream: MediaStream) => {
-        streamRecorder = new MediaRecorder(stream);
-        streamRecorder.ondataavailable = (e: any) => { chunks.push(e.data) }
-        streamRecorder.onstop = (e: any) => {
-            // send audio to BE
-            const audioBlob = new Blob(chunks, { 'type': 'audio/ogg; codecs=opus' });
-            // emitter.emit("newSelfMessage", audioBlob);
-            const blobToBase64 = (blob: any) => {
-               return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(blob);
-                reader.onloadend = function () {
-                  resolve(reader.result);
-                };
-            });
-           };
 
-            (async () => {
-                const b64 = await blobToBase64(audioBlob);
-                const jsonString = JSON.stringify({blob: b64});
-                const message = {
-                    text: '',
-                    audio: b64
+       const audioTrack = stream.getAudioTracks()[0]; 
+       const audioSettings = audioTrack.getSettings()
+
+        streamRecorder = new MediaRecorder(stream, options);
+        streamRecorder.ondataavailable = (e: any) => { 
+              if (e.data.size > 0) {
+                chunks.push(e.data);
+              } else {
+                // ...
+              }
+            //chunks.push(e.data) 
+        }
+        streamRecorder.onstop = async (e: any) => {
+            const audioBlob = new Blob(chunks, { 
+                type: options.mimeType
+            });
+            const arrayBuffer = await audioBlob.arrayBuffer()
+            console.log(arrayBuffer)
+            const message = {
+                text: '',
+                audio: {
+                    sampleRate: audioSettings.sampleRate,
+                    sampleSize: audioSettings.sampleSize,
+                    channelCount: audioSettings.channelCount,
+                    mimeType: options.mimeType,
+                    arrayBuffer: arrayBuffer
                 }
-                window.postMessage({
-                  myTypeField: 'send-message',
-                  message: message
-                }, '*')
-            })();
- 
+            }
+            window.postMessage({
+              myTypeField: 'send-message',
+              message: message
+            }, '*')
 
         }
         return streamRecorder
