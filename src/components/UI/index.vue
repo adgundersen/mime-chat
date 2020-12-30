@@ -41,6 +41,11 @@ export default defineComponent({
       }
     }
 
+    window.ipcRenderer.on("render-message", (event, payload) => {
+      console.log(payload.message)
+      emitter.emit("renderMessage", payload.message);
+    })
+
     return {
       emittMessage,
     };

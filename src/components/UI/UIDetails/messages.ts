@@ -2,35 +2,35 @@ import { Message } from "@/types/message/index";
 
 const Messages: Message[] = [
     {
-        content: "Sounds good, see you Thursday.",
-        context: "Message from Josie Wright",
-        subContext: "Subject: Chick File",
+        content: "Welcome",
+        context: "ai",
+        subContext: "",
         modifier: "ai",
         id: "2",
         time: ""
     },
     {
         content:
-            "I can be there at 5 pm tomorrow to greet you at a Chick file with my almond and chive salad.",
-        context: "You to Josie Wright",
-        subContext: "josie@gmail.com",
+            "add friend",
+        context: "launch",
+        subContext: "",
         modifier: "sf",
         id: "1",
         time: ""
     },
     {
-        content: "Sweet, thanks!",
-        context: "Message from Tommy McConville",
+        content: "Did you mean to addcontact?",
+        context: "addcontact",
         subContext: "",
         modifier: "ai",
         id: "5",
         time: ""
     },
     {
-        content: "Hey do you know Enrique Hernandez?",
-        context: "Message from Crimata AI",
+        content: "yes",
+        context: "fulfill",
         subContext: "",
-        modifier: "ai",
+        modifier: "sf",
         id: "6",
         time: ""
     },

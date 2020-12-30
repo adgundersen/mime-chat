@@ -1,5 +1,11 @@
 <template>
-  <foreignObject class="inputContainer" :x="textXoffset" y="450" width="55%" height="50%">
+  <foreignObject 
+    class="inputContainer" 
+    :x="textXoffset" 
+    y="450" 
+    width="55%" 
+    height="50%"
+  >
     <div xmlns="http://www.w3.org/1999/xhtml">
       <div class="inputBubble" contenteditable v-show="input.length > 0">
         <p>{{ input }}</p>
@@ -28,15 +34,15 @@ div[contenteditable] {
   display: table;
   justify-items: center;
   border: 0;
-  border-radius: 20px;
-  color: #fff;
-  background-color: #585858;
+  border-radius: 10px;
+  color: #000;
+  background-color: #b9b9b9;
   font-size: 14;
   text-align: left;
   p {
     max-width: 150px;
     overflow-wrap: break-word;
-    padding: 10px 15px 10px 15px;
+    padding: 7px 10px 5px 10px;
     margin: 0;
   }
 }

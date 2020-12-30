@@ -35,6 +35,7 @@ export default function useTextInputAnims() {
         anime({
           targets: el,
           translateY: -10,
+          duration: 0
         });
     }
 

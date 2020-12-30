@@ -5,7 +5,7 @@ import { MessageAnimeFunc } from '@/types/message/index';
 /**
  * anime js animations used by message renderer
  */
-export default function useRendererAnims(): {
+export default function useMessageViewAnims(): {
     shiftAnimate: MessageAnimeFunc;
     stackAnimate: MessageAnimeFunc;
 } {

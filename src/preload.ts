@@ -2,8 +2,10 @@
 // It has the same sandbox as a Chrome extension.
 import { ipcRenderer } from "electron";
 
-interface Window {
-  ipcRenderer: typeof ipcRenderer;
+declare global {
+  interface Window {
+    ipcRenderer: typeof ipcRenderer;
+  }
 }
 window.ipcRenderer = ipcRenderer;
 
@@ -12,8 +14,12 @@ process.once("loaded", () => {
     // do something with custom event
     const message = event.data;
 
-    if (message.myTypeField === "audio-stream") {
-      ipcRenderer.send("audio-stream", message);
+    if (message.myTypeField === "send-message") {
+      ipcRenderer.send("send-message", message);
+    }
+
+    if (message.myTypeField === "update-menu-bar") {
+      ipcRenderer.send("update-menu-bar", message);
     }
   });
 });
