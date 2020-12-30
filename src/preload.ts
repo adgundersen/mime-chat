@@ -21,6 +21,10 @@ process.once("loaded", () => {
     if (message.myTypeField === "update-menu-bar") {
       ipcRenderer.send("update-menu-bar", message);
     }
+
+    if (message.myTypeField === "update-recorder") {
+      ipcRenderer.send("update-recorder", message.record);
+    }
   });
 });
 
