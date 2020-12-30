@@ -1,4 +1,4 @@
-import {inject} from 'vue';
+import { inject } from 'vue';
 export default function useStreamRecord(): {
     initRecorder: (stream: MediaStream) => MediaRecorder;
 } {
@@ -9,23 +9,23 @@ export default function useStreamRecord(): {
         mimeType: "audio/webm; codecs=opus",
     }
 
-    console.log('ogg supported',MediaRecorder.isTypeSupported('audio/mpeg; '))
+    // console.log('ogg supported',MediaRecorder.isTypeSupported('audio/mpeg; '))
     const initRecorder = (stream: MediaStream) => {
 
-       const audioTrack = stream.getAudioTracks()[0]; 
-       const audioSettings = audioTrack.getSettings()
+        const audioTrack = stream.getAudioTracks()[0];
+        const audioSettings = audioTrack.getSettings()
 
         streamRecorder = new MediaRecorder(stream, options);
-        streamRecorder.ondataavailable = (e: any) => { 
-              if (e.data.size > 0) {
+        streamRecorder.ondataavailable = (e: any) => {
+            if (e.data.size > 0) {
                 chunks.push(e.data);
-              } else {
+            } else {
                 // ...
-              }
+            }
             //chunks.push(e.data) 
         }
         streamRecorder.onstop = async (e: any) => {
-            const audioBlob = new Blob(chunks, { 
+            const audioBlob = new Blob(chunks, {
                 type: options.mimeType
             });
             const arrayBuffer = await audioBlob.arrayBuffer()
@@ -41,8 +41,8 @@ export default function useStreamRecord(): {
                 }
             }
             window.postMessage({
-              myTypeField: 'send-message',
-              message: message
+                myTypeField: 'send-message',
+                message: message
             }, '*')
 
         }

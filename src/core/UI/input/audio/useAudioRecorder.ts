@@ -17,13 +17,12 @@ export default function useAudioRecorder(record: Ref<boolean>, stream: MediaStre
   const bufferLen = 4096;
   const numChannels = 1;
 
-  window.AudioContext = window.AudioContext;
+  //window.AudioContext = window.AudioContext;
   const audioContext = new AudioContext({ sampleRate: 16000 });
 
   const source = audioContext.createMediaStreamSource(stream);
   const context = source.context;
   const sampleRate = context.sampleRate;
-  console.log(sampleRate)
 
   const node = context.createScriptProcessor.call(
     context,
@@ -47,12 +46,12 @@ export default function useAudioRecorder(record: Ref<boolean>, stream: MediaStre
       node.disconnect(context.destination);
 
       const message = {
-          text: '',
-          audio: {
-              sampleRate: sampleRate,
-              channelCount: numChannels,
-              audio: audioArray
-          }
+        text: '',
+        audio: {
+          sampleRate: sampleRate,
+          channelCount: numChannels,
+          audio: audioArray
+        }
       }
       window.postMessage({
         myTypeField: 'send-message',

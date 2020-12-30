@@ -37,12 +37,10 @@ export default function useInputController() {
   function keyupHandler(e: any) {
     if (e.key === " " && visualizeStream.value) {
       console.log("stop recording");
-      // recorder.stop();
-
-      // window.postMessage({
-      //   myTypeField: 'update-recorder',
-      //   record: false
-      // }, '*')
+      window.postMessage({
+        myTypeField: 'update-recorder',
+        record: false
+      }, '*')
 
       visualizeStream.value = false;
       paths.value = []
@@ -73,12 +71,10 @@ export default function useInputController() {
     if (input === " " && visualizeStream.value === false) {
       console.log("record MediaStream");
       visualizeStream.value = true;
-      // recorder.start();
-
-      // window.postMessage({
-      //   myTypeField: 'update-recorder',
-      //   record: true
-      // }, '*')
+      window.postMessage({
+        myTypeField: 'update-recorder',
+        record: true
+      }, '*')
 
       expandBubble(audioBubbleWidth);
       visualizeStreamAsPaths(stream, paths, audioBubbleWidth);

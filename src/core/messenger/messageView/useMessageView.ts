@@ -54,7 +54,6 @@ export default function useMessageView(): {
         // get message positioning & shift state before animating
         if (message) {
             messageOffset = calculateMessageOffsets(message);
-            console.log(messageOffset.y)
             shift = messageOffset.y > 400 ? true : false;
         }
         if (el) {

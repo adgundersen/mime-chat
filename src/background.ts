@@ -5,20 +5,29 @@ import { createProtocol } from "vue-cli-plugin-electron-builder/lib";
 import installExtension, { VUEJS_DEVTOOLS } from "electron-devtools-installer";
 const isDevelopment = process.env.NODE_ENV !== "production";
 import * as path from "path";
-import { SpeechRecorder } from "speech-recorder";
 const fs = require('fs');
 
-// TODO: connect To Crimata-BE
+const portAudio = require('naudiodon');
+
+// Create an instance of AudioIO with inOptions (defaults are as below), which will return a ReadableStream
+const audioOptions = {
+  channelCount: 2,
+  sampleFormat: portAudio.SampleFormat16Bit,
+  sampleRate: 44100,
+  deviceId: -1, // Use -1 or omit the deviceId to select the default device
+  closeOnError: true // Close the stream if an audio error is detected, if set false then just log the error
+}
+
+let ai = new portAudio.AudioIO({
+  inOptions: audioOptions
+});
+
 import WebSocket from "ws";
-
-
-const recorder = new SpeechRecorder({ sampleRate: 16000, framesPerBuffer: 320, level: 0 });
-// const writeStream = fs.createWriteStream("audio.raw");
+const ws = new WebSocket("ws://localhost:8080");
 
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
 let win: BrowserWindow | null;
-let ws: any;
 
 // Scheme must be registered before the app is ready
 protocol.registerSchemesAsPrivileged([
@@ -53,7 +62,6 @@ function createWindow() {
 
   win.webContents.on('did-finish-load', () => {
 
-    ws = new WebSocket("ws://localhost:8080");
     ws.on("open", function open() {
       // ws.send("hernandeze2@xavier.edu");
     });
@@ -67,44 +75,40 @@ function createWindow() {
       }
     });
 
-    ipcMain.on('send-message', (Event: any, message: any) => {
-      const stringMessage = JSON.stringify(message)
-      ws.send(stringMessage);
-    })
-
     ipcMain.on('update-menu-bar', (Event: any, payload: any) => {
     // win.setTitle("Listening...");
     })
 
-    let audioData: any[] = [];
+    ipcMain.on('send-message', (Event: any, payload: any) => {
+      ws.send(JSON.stringify(payload));
+    // win.setTitle("Listening...");
+    })
+
+    let audioData = "";
     ipcMain.on('update-recorder', (Event: any, record: boolean) => {
-     console.log('updating recorder', record)
      if (record) {
-       recorder.start({
-         onAudio: (audio: any) => {
-           audioData.push(audio.buffer)
-           // writeStream.write(audio);
-         }
-       })
+       ai.start();
+       ai.on('data', (buf: Buffer) => {
+          const base64Data = buf.toString('base64');
+          audioData += base64Data;
+       }); 
      } else {
-       recorder.stop()
-       // send audio to BE
+       ai.quit();
        const message = {
-         text: '',
+         text: "",
          audio: audioData
        }
        ws.send(JSON.stringify(message))
-       console.log('sent', message)
-
-       // clear audio.raw file
-       audioData = [];
+       ai =  new portAudio.AudioIO({
+         inOptions: audioOptions
+       })
+       audioData = "";
      }
     })
   })
 
   win.on("closed", () => {
     win = null;
-    ws = null;
   });
 }
 
