@@ -1,14 +1,21 @@
 import { ref, watch, onUnmounted, onMounted } from "vue";
+
 import useKeyDownHandler from "@/utils/keyDownHandler/useKeyDownHandler";
+
 import useMediaStream from "@/utils/mediaStream/useMediaStream";
+
 import useStreamRecord from "./audio/useStreamRecord";
+
 import useStreamVisualizer from './audio/useStreamVisualizer';
+
 import useTextRender from './text/useTextRender';
+
 import useAudioAnimations from './audio/audioDetails/useAnimations';
+
 import useAudioRecorder from './audio/useAudioRecorder';
 
 /* 
-* Input controller logic
+* Input visualizer logic
 * Will visualize text input by default as user types or
 * if user holds space bar down, input audio stream
 * will be visualized & recorded

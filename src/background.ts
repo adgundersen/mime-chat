@@ -6,8 +6,9 @@ import installExtension, { VUEJS_DEVTOOLS } from "electron-devtools-installer";
 const isDevelopment = process.env.NODE_ENV !== "production";
 import * as path from "path";
 const fs = require('fs');
-
+import WebSocket from "ws";
 const portAudio = require('naudiodon');
+console.log(portAudio.getDevices());
 
 // Create an instance of AudioIO with inOptions (defaults are as below), which will return a ReadableStream
 const audioOptions = {
@@ -18,12 +19,20 @@ const audioOptions = {
   closeOnError: true // Close the stream if an audio error is detected, if set false then just log the error
 }
 
+// Create an instance of AudioIO with outOptions (defaults are as below), which will return a WritableStream
+const ao = new portAudio.AudioIO({
+  outOptions: audioOptions 
+});
+
 let ai = new portAudio.AudioIO({
   inOptions: audioOptions
 });
 
-import WebSocket from "ws";
+const filename = "rawAudio.wav";
 
+// Create a write stream to write out to a raw audio file
+const writeStream = fs.createWriteStream(filename);
+ai.pipe(writeStream);
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
 let win: BrowserWindow | null;
@@ -88,15 +97,19 @@ function createWindow() {
     ipcMain.on('update-recorder', (Event: any, record: boolean) => {
      if (record) {
        ai.start();
-       ai.on('data', (buf: Buffer) => {
-          const base64Data = buf.toString('base64');
-          audioData += base64Data;
-       }); 
+       // ai.on('data', (buf: Buffer) => {
+       //    const base64Data = buf.toString('base64');
+       //    audioData += base64Data;
+       // }); 
      } else {
        ai.quit();
+
+       const audio = {
+         content: fs.readFileSync(filename).toString('base64'), 
+       }
        const message = {
          text: "",
-         audio: audioData
+         audio
        }
        ws.send(JSON.stringify(message))
        ai =  new portAudio.AudioIO({
