@@ -56,7 +56,7 @@ export default function useInputController() {
   // get stream & initialize recorder object on mount
   onMounted(async () => {
     stream = await useMediaStream();
-    useAudioRecorder(visualizeStream, stream)
+    // useAudioRecorder(visualizeStream, stream)
     recorder = initRecorder(stream);
   })
 
