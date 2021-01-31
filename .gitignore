@@ -4,6 +4,8 @@ node_modules
 /crate/target/*
 /.log
 
+rawAudio.wav
+
 # local env files
 .env.local
 .env.*.local
