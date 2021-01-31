@@ -2,7 +2,7 @@ import { ref, watch, onUnmounted, onMounted } from "vue";
 
 import useKeyDownHandler from "@/composables/keyDownHandler/useKeyDownHandler";
 
-import useMediaStream from "@/utils/mediaStream/useMediaStream";
+import useMediaStream from "@/composables/mediaStream";
 
 import useAudioVisualizer from './audioDetails/audioVisualizer';
 
@@ -49,7 +49,7 @@ export default function useInputController() {
 
     // get stream & initialize recorder object on mount
     onMounted(async () => {
-        stream = await useMediaStream();
+        stream = await useMediaStream({ audio: true });
     })
 
     // determine whether to render text or audio based one the keyboard input
