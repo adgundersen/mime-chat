@@ -19,7 +19,13 @@
         fill="#b9b9b9"
       />
       <svg>
-        <g rx="20" id="Group_125" data-name="Group 125" v-for="(path, index) in paths">
+        <g
+          rx="20"
+          id="Group_125"
+          data-name="Group 125"
+          v-for="(path, index) in paths"
+          :key="path.identifier"
+        >
           <path
             :key="index"
             id="path"
@@ -47,7 +53,6 @@ export default defineComponent({
   },
   setup(props) {
     const emitter: any = inject("mitt");
-    function audioSend() {}
 
     const center = computed(() => {
       if (props.bubbleWidth) {

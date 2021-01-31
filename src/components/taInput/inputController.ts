@@ -4,18 +4,19 @@ import useKeyDownHandler from "@/composables/keyDownHandler/useKeyDownHandler";
 
 import useMediaStream from "@/utils/mediaStream/useMediaStream";
 
-import useStreamVisualizer from './visualizerDetails/audioVisualizer';
+import useAudioVisualizer from './audioDetails/audioVisualizer';
 
-import useTextVisualizer from './visualizerDetails/textVisualizer';
+import useTextVisualizer from './textDetails/textVisualizer';
 
 /*
-* Input visualizer
+* Controls which input to visualize
 * Will visualize text input by default as user types or
 * if user holds space bar down, input audio stream
 * will be visualized & recorded
 */
 // NOTE: input params should probably be input and MediaStream
-export default function useInputVisualizer() {
+// TODO: visualize audio stream from nodeJS background process
+export default function useInputController() {
     const visualizeStream = ref(false);
     const paths = ref([]);
     const audioBubbleWidth = ref(10);
@@ -23,7 +24,7 @@ export default function useInputVisualizer() {
 
     const { keyDownHandler, input } = useKeyDownHandler();
     const { textInputXoffset, renderTextInput } = useTextVisualizer(input);
-    const { visualizeStreamAsPaths, expandBubble } = useStreamVisualizer(visualizeStream);
+    const { visualizeStreamAsPaths, expandBubble } = useAudioVisualizer(visualizeStream);
 
     // stops stream recording on space key up
     function keyupHandler(e: any) {

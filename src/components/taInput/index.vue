@@ -5,14 +5,14 @@
 
 <script lang="ts">
 // input child components
-import TextInput from "./visualizerDetails/text.vue";
-import AudioStream from "./visualizerDetails/audio.vue";
+import TextInput from "./textDetails/text.vue";
+import AudioStream from "./audioDetails/audio.vue";
 
-import useInputVisualizer from "./visualizer";
+import useInputController from "./inputController";
 
 import { defineComponent } from "vue";
 export default defineComponent({
-  name: "InputVisualizer",
+  name: "TextAudioInput",
   components: { TextInput, AudioStream },
   setup() {
     // get text input
@@ -27,7 +27,7 @@ export default defineComponent({
       textInputXoffset,
       audioBubbleWidth,
       paths,
-    } = useInputVisualizer();
+    } = useInputController();
 
     return {
       input,

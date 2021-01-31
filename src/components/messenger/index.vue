@@ -7,7 +7,7 @@
     @click="emittMessage"
   >
     <MessageVisualizer />
-    <InputVisualizer />
+    <TextAudioInput />
   </svg>
 </template>
 
@@ -17,7 +17,7 @@ import Messages from "./mockMessages";
 
 // child components
 import MessageVisualizer from "./messageVisualizer/index.vue";
-import InputVisualizer from "@/components/inputVisualizer/index.vue";
+import TextAudioInput from "@/components/taInput/index.vue";
 
 // event emitter
 import { Mitt } from "@/types/mitt/index";
@@ -25,7 +25,7 @@ import { Mitt } from "@/types/mitt/index";
 import { defineComponent, ref, inject } from "vue";
 export default defineComponent({
   name: "Messenger",
-  components: { MessageVisualizer, InputVisualizer },
+  components: { MessageVisualizer, TextAudioInput },
   setup() {
     const messages = Messages;
     const count = ref(0);
