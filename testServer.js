@@ -33,8 +33,9 @@ const wss = new WebSocket.Server({
 
 wss.on("connection", function connection(ws, req) {
   ws.on("message", function incoming(message) {
-    const parsed = JSON.parse(message)
-      console.log(parsed)
+    console.log(message)
+    // const parsed = JSON.parse(message)
+    //   console.log(parsed)
   });
 
   const ip = req.socket.remoteAddress;
