@@ -8,39 +8,6 @@ import * as path from "path";
 const fs = require('fs');
 import WebSocket from "ws";
 const portAudio = require('naudiodon');
-const speech = require('@google-cloud/speech');
-
-const client = new speech.SpeechClient();
-
-const encoding = 'LINEAR16';
-const sampleRateHertz = 16000;
-const languageCode = 'en-US';
-
-const config = {
-  encoding: encoding,
-  sampleRateHertz: sampleRateHertz,
-  languageCode: languageCode,
-};
-const request = {
-  config,
-  interimResults: true,
-};
-
-const speechCallback = (d: any) => {
-  console.log(d)
-}
-
-const recognizeStream = client
-.streamingRecognize(request)
-.on('error', err => {
-  if (err.code === 11) {
-    // restartStream();
-  } else {
-    console.error('API request error ' + err);
-  }
-})
-.on('data', speechCallback);
-
 
 // Create an instance of AudioIO with inOptions (defaults are as below), which will return a ReadableStream
 const audioOptions = {
@@ -54,14 +21,8 @@ const audioOptions = {
 const ai = new portAudio.AudioIO({
   inOptions: audioOptions
 });
-ai.pipe(recognizeStream);
+//ai.pipe();
 ai.start();
-
-
-// const filename = "rawAudio.wav";
-// Create a write stream to write out to a raw audio file
-// const writeStream = fs.createWriteStream(filename, { encoding: 'binary'});
-// ai.pipe(writeStream);
 
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
@@ -125,19 +86,9 @@ function createWindow() {
 
     ipcMain.on('update-recorder', (Event: any, record: boolean) => {
      if (record) {
-       // ai.start();
+       // start recording
      } else {
-       // ai.quit();
-
-       // const audio = {
-       //   content: fs.readFileSync(filename).toString('base64'), 
-       // }
-       // const message = {
-       //   text: "",
-       //   audio: audioData
-       // }
-       // ws.send(JSON.stringify(message))
-       // audioData = "";
+       // stop recording
      }
     })
   })
