@@ -49,6 +49,7 @@ client = speech.SpeechClient()
 speechtotext_client = speech.SpeechClient()
 
 config = speech.RecognitionConfig(
+    audio_channel_count=1,
     encoding=speech.RecognitionConfig.AudioEncoding.LINEAR16,
     sample_rate_hertz=44100,
     language_code="en-US",
@@ -80,7 +81,7 @@ async def session(websocket, path):
 
         buf.append(chunk)
 
-    input(f"Buffer sample:" {buf[0]})
+    input(f"Buffer sample: {buf[0]}")
     audio = b"".join(buf)
 
     transcribe(audio)
