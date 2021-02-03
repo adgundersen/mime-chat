@@ -1,4 +1,10 @@
-import { createRouter, createWebHistory, createWebHashHistory, RouteRecordRaw } from "vue-router";
+import { 
+    createRouter, 
+    createWebHistory, 
+    createWebHashHistory, 
+    RouteRecordRaw 
+} from "vue-router";
+
 import HomeIndex from "../views/home/index.vue";
 
 const routes: Array<RouteRecordRaw> = [
