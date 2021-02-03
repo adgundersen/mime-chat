@@ -10,7 +10,6 @@ import WebSocket from "ws";
 const portAudio = require('naudiodon');
 const speech = require('@google-cloud/speech');
 
-
 const client = new speech.SpeechClient();
 
 const encoding = 'LINEAR16';

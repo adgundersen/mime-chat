@@ -13,7 +13,7 @@ const {Writable} = require('stream');
 const ws = new WebSocket("ws://localhost:8080");
 //const duplex = WebSocket.createWebSocketStream(ws, { encoding: 'binary' });
 
-let audioChunks = [];
+const audioChunks = [];
 const audioInputStreamTransform = new Writable({
   write(chunk, encoding, next) {
     console.log(chunk)
@@ -98,7 +98,7 @@ const audioOptions = {
   closeOnError: false // Close the stream if an audio error is detected, if set false then just log the error
 }
 
-let audioData = [];
+const audioData = [];
 const ai = new portAudio.AudioIO({
   inOptions: audioOptions
 });
