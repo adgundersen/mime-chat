@@ -1,16 +1,18 @@
-import { createApp } from "vue";
+// src/main.ts
+
 import App from "./App.vue";
 import router from "./router";
 
-// animation library
-import anime from "animejs";
-
-// event handler library
 import mitt from "mitt";
+import anime from "animejs";
+import { createApp } from "vue";
+
+// Handle events.
 const emitter = mitt();
 
-createApp(App)
-  .use(router)
-  .provide("animejs", anime)
-  .provide("mitt", emitter)
-  .mount("#app");
+const app = createApp(App)
+
+app.use(router)
+app.provide("animejs", anime)
+app.provide("mitt", emitter)
+app.mount("#app");

@@ -5,18 +5,28 @@ import {
     RouteRecordRaw 
 } from "vue-router";
 
-import HomeIndex from "../views/home/index.vue";
+import Home from "./views/home.vue";
+import Login from "./views/login.vue";
 
+// Define the routes (/*) for the app here.
 const routes: Array<RouteRecordRaw> = [
+
   {
     path: "/",
     name: "Home",
-    component: HomeIndex
+    component: Home
   },
+
+  {
+    path: "/login",
+    name: "Login",
+    component: Login
+  },
+
 ];
 
 const router = createRouter({
-  history: process.env.IS_ELECTRON ? createWebHashHistory() : createWebHistory(process.env.BASE_URL),
+  history: createWebHashHistory(),
   routes
 });
 
