@@ -11,6 +11,14 @@ interface RecorderI {
   pause(): void;
 }
 
+type inputOptions = {
+    channelCount: number,
+    sampleFormat: number,
+    sampleRate: number,
+    deviceId: number,
+    closeOnError: boolean
+}
+
 class StringWritable extends Writable {
 
   constructor(options: {
@@ -35,15 +43,6 @@ class StringWritable extends Writable {
      this.data += this._decoder.end();
      callback();
    }
-}
-
-type inputOptions = {clear
-
-    channelCount: number,
-    sampleFormat: string,
-    sampleRate: number,
-    deviceId: number,
-    closeOnError: boolean
 }
 
 export class Recorder implements RecorderI {
@@ -93,21 +92,25 @@ export class Recorder implements RecorderI {
 
   private _update = (Event: any, record: boolean) => {
       if (record) {
-          console.log('recording');
-          this.micWritable.data = '';
-          if(this.ia._readableState.paused){
-            this.resume();
-            return;
-          }
-          this.ia.pipe(this.micWritable);
+          // check for stream status
+          console.log('recording')
 
-          console.log(this.ia._readableState.paused);
+
+          // this.ia.pipe(this.micWritable);
       } else {
-          console.log('stop recording');
-          this.ia.unpipe(this.micWritable);
-          this.micWritable.on('finish', () => {
-              console.log('hello');
-          })
+          console.log('stop recording')
+          // unpipe
+          // this.ia.unpipe(this.micWritable);
+
+          // stop stream
+          // this.ia.quit();
+          // this.ia = null;
+
+          // get stream data
+          // this.micWritable.on('finish', () => {
+          //     console.log('finished writing data');
+          // })
+          // this.restart();
       }
   }
 }
