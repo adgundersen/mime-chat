@@ -1,16 +1,16 @@
 <template>
-  <Messenger />
+  <HomeComponent />
 </template>
 
 <script lang="ts">
 
 import { defineComponent } from "vue";
-import Messenger from "@/components/messenger/index.vue";
+import HomeComponent from "@/components/home/index.vue";
 
 export default defineComponent({
     
   name: "Home",
-  components: { Messenger },
+  components: { HomeComponent },
 
 });
 

@@ -1,5 +1,5 @@
 <template>
-  Login Componant
+  Login Component
 </template>
 
 <script lang="ts">
@@ -15,11 +15,13 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+
   #login {
     width: 350px;
     height: 500px;
-    background-color: #e6e6e6;
+    background-color: #FF52CA;
     box-shadow: 0px 3px 10px 0px rgba(0, 0, 0, 0.3);
     // border-radius: 20px;
   }
+  
 </style>

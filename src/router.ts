@@ -13,7 +13,7 @@ import Splash from "./views/splash.vue";
 const routes: Array<RouteRecordRaw> = [
 
   {
-    path: "/asdas",
+    path: "/",
     name: "Splash",
     component: Splash
   },
@@ -25,7 +25,7 @@ const routes: Array<RouteRecordRaw> = [
   },
 
   {
-    path: "/",
+    path: "/sdfds",
     name: "Login",
     component: Login
   },

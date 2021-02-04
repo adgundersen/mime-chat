@@ -26,7 +26,7 @@ function createWindow() {
   // Create the browser window.
   win = new BrowserWindow({
     width: 350,
-    height: 520,
+    height: 500,
     resizable: true,
     maximizable: false,
 
@@ -35,7 +35,7 @@ function createWindow() {
     y: 10,
 
     webPreferences: {
-      devTools: true,
+      devTools: false,
 
       nodeIntegration: 
         (process.env.ELECTRON_NODE_INTEGRATION as unknown) as boolean,
