@@ -4,10 +4,11 @@ const portAudio = require('naudiodon');
 const { Writable } = require('stream');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { StringDecoder } = require('string_decoder');
+import { ipcMain } from "electron";
 
 interface RecorderI {
-  start(): void;
   stop(): string;
+  pause(): void;
 }
 
 class StringWritable extends Writable {
@@ -25,46 +26,54 @@ class StringWritable extends Writable {
        chunk = this._decoder.write(chunk);
      }
      this.data += chunk;
+     console.log('writing');
      callback();
    }
 
    _final(callback: (error? : Error) => void) {
+     console.log('yayayay');
      this.data += this._decoder.end();
      callback();
    }
+}
 
+type inputOptions = {clear
+
+    channelCount: number,
+    sampleFormat: string,
+    sampleRate: number,
+    deviceId: number,
+    closeOnError: boolean
 }
 
 export class Recorder implements RecorderI {
-  
+
   private ia: any;
   private micWritable: StringWritable;
+  private recorderOptions: inputOptions;
 
-  constructor(options: {
-
-  }) { 
-    this.ia = new portAudio.AudioIO({ 
-      inOptions: options
-    });   
+  constructor(options: inputOptions, encoding: string) {
+    this.recorderOptions = options;
     this.micWritable = new StringWritable({
-      defaultEncoding: 'binary'
+        defaultEncoding: encoding
+    })
+    this.restart();
+    ipcMain.on('update-recorder', this._update);
+  }
+
+  restart() {
+    this.ia = new portAudio.AudioIO({
+      inOptions: this.recorderOptions
     });
-    this.start();
-  }
-
-  start(): void {
-    console.log('inititate recording');
-    this.ia.pipe(this.micWritable);
-    this.ia.start();
-    this.ia.pause();
-  }
-
-  record(): void {
-    this.ia.resume();
+    this._start();
   }
 
   pause(): void {
      this.ia.pause();
+  }
+
+  resume(){
+      this.ia.resume();
   }
 
   getData(): string {
@@ -73,7 +82,32 @@ export class Recorder implements RecorderI {
 
   stop(): string {
     this.ia.quit();
-    return this.micWritable.data;
+    return this.getData();
   }
 
+  private _start(): void {
+    this.ia.pipe(this.micWritable);
+    this.ia.start();
+    this.pause();
+  }
+
+  private _update = (Event: any, record: boolean) => {
+      if (record) {
+          console.log('recording');
+          this.micWritable.data = '';
+          if(this.ia._readableState.paused){
+            this.resume();
+            return;
+          }
+          this.ia.pipe(this.micWritable);
+
+          console.log(this.ia._readableState.paused);
+      } else {
+          console.log('stop recording');
+          this.ia.unpipe(this.micWritable);
+          this.micWritable.on('finish', () => {
+              console.log('hello');
+          })
+      }
+  }
 }
