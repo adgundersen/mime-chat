@@ -1,3 +1,4 @@
+
 const fs = require('fs');
 const speech = require('@google-cloud/speech');
 const portAudio = require('naudiodon');
