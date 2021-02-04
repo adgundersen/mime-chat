@@ -57,18 +57,19 @@ export class Recorder implements RecorderI {
         defaultEncoding: encoding
     });
     try {
-        this.restart();
-        ipcMain.on('update-recorder', this._update);
+        this.start();
     } catch(e) {
         console.log('MEGA ERROR!');
     }
   }
 
-  restart() {
+  private start(): void {
     this.ia = new portAudio.AudioIO({
       inOptions: this.recorderOptions
     });
-    this._start();
+    this.ia.pipe(this.micWritable);
+    this.ia.start();
+    this.pause();
   }
 
   pause(): void {
@@ -80,40 +81,13 @@ export class Recorder implements RecorderI {
   }
 
   getData(): string {
-    return this.micWritable.data;
+    const data = this.micWritable.data;
+    this.micWritable.data = '';
+    return data;
   }
 
   stop(): string {
     this.ia.quit();
     return this.getData();
-  }
-
-  private _start(): void {
-    this.ia.pipe(this.micWritable);
-    this.ia.start();
-    this.pause();
-  }
-
-  private _update = (Event: any, record: boolean) => {
-      if (record) {
-          // check for stream status
-          console.log('recording')
-          this.resume();
-          // this.ia.pipe(this.micWritable);
-      } else {
-          console.log('stop recording')
-          // unpipe
-          this.ia.unpipe(this.micWritable);
-
-          // stop stream
-          this.ia.quit();
-          this.ia = null;
-
-          // get stream data
-          this.micWritable.on('finish', () => {
-              console.log('finished writing data');
-          })
-          this.restart();
-      }
   }
 }
