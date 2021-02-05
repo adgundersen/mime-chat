@@ -4,7 +4,6 @@
  */
 
 "use strict";
-
 import { protocol } from "electron";
 import { initApp } from './background/initApp';
 

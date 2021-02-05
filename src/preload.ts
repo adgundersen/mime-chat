@@ -7,10 +7,13 @@ declare global {
     ipcRenderer: typeof ipcRenderer;
   }
 }
+
 window.ipcRenderer = ipcRenderer;
 
 process.once("loaded", () => {
+
   window.addEventListener("message", event => {
+
     // do something with custom event
     const message = event.data;
 
@@ -25,6 +28,11 @@ process.once("loaded", () => {
     if (message.myTypeField === "update-recorder") {
       ipcRenderer.send("update-recorder", message.record);
     }
-  });
-});
 
+    if (message.myTypeField === "submit-creds") {
+      ipcRenderer.send("submit-creds", message)
+    }
+
+  });
+
+});
