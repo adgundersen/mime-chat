@@ -48,7 +48,7 @@ type inputOptions = {clear;
 
 export class Recorder implements RecorderI {
 
-  private ia: boolean;
+  private ia: any;
   private micWritable: StringWritable;
   private recorderOptions: inputOptions;
 
@@ -91,7 +91,7 @@ export class Recorder implements RecorderI {
     this.pause();
   }
 
-  private _update = (Event: boolean, record: boolean) => {
+  private _update = (Event: any, record: boolean) => {
       if (record) {
           console.log('recording');
           this.micWritable.data = '';
