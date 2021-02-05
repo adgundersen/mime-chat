@@ -19,7 +19,7 @@ const routes: Array<RouteRecordRaw> = [
   },
 
   {
-    path: "/home",
+    path: "/sdf",
     name: "Home",
     component: Home
   },
