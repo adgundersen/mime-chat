@@ -4,7 +4,6 @@ const portAudio = require('naudiodon');
 const { Writable } = require('stream');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { StringDecoder } = require('string_decoder');
-import { ipcMain } from "electron";
 
 interface RecorderI {
   stop(): string;
@@ -59,7 +58,7 @@ export class Recorder implements RecorderI {
     try {
         this.start();
     } catch(e) {
-        console.log('MEGA ERROR!');
+        console.log('RECORDER ERROR!', e);
     }
   }
 

@@ -1,87 +1,39 @@
+
 "use strict";
 
-import { app, protocol, BrowserWindow, ipcMain } from "electron";
-import { createProtocol } from "vue-cli-plugin-electron-builder/lib";
-import installExtension, { VUEJS_DEVTOOLS } from "electron-devtools-installer";
-import { createProtocol } from "vue-cli-plugin-electron-builder/lib";
-import * as path from "path";
+import { app } from "electron";
+import { main } from './run';
+import { windowEmitter } from './windowEmitter';
 
-var win: BrowserWindow | null;
+export function initApp(dev: boolean): void {
 
-function createWindow() {
-  // Create the browser window.
-  win = new BrowserWindow({
-    width: 450,
-    height: 1025,
-    resizable: true,
-    webPreferences: {
-      // Use pluginOptions.nodeIntegration, leave this alone
-      // See nklayman.github.io/vue-cli-plugin-electron-builder/guide/security.html#node-integration for more info
-      nodeIntegration: (process.env
-        .ELECTRON_NODE_INTEGRATION as unknown) as boolean,
-      preload: path.join(__dirname, "preload.js")
-    }
-  });
+    let winActive: boolean;
 
-  if (process.env.WEBPACK_DEV_SERVER_URL) {
-    // Load the url of the dev server if in development mode
-    win.loadURL(process.env.WEBPACK_DEV_SERVER_URL as string);
-  } else {
-    createProtocol("app");
-    // Load the index.html when not in development
-    win.loadURL("app://./index.html");
-  }
+    windowEmitter.on('window-active', (state: boolean) => {
+        winActive =  state;
+    });
 
-  win.webContents.on('did-finish-load', () => {
-      // do stuff once window has finished loading
-  })
-
-  win.on("closed", () => {
-    win = null;
-  });
-}
-
-export function initApp(isDev: boolean){
-
-    // Scheme must be registered before the app is ready
-    protocol.registerSchemesAsPrivileged([
-      { scheme: "app", privileges: { secure: true, standard: true } }
-    ]);
-
-    // This method will be called when Electron has finished
-    // initialization and is ready to create browser windows.
-    // Some APIs can only be used after this event occurs.
-    app.on("ready", async () => {
-      if (isDev && !process.env.IS_TEST) {
-        // Install Vue Devtools
-        try {
-          await installExtension(VUEJS_DEVTOOLS);
-        } catch (e) {
-          console.error("Vue Devtools failed to install:", e.toString());
-        }
-      }
-      createWindow();
+    app.on("ready", () => {
+      main();
     });
 
     // Quit when all windows are closed.
     app.on("window-all-closed", () => {
-      // On macOS it is common for applications and their menu bar
-      // to stay active until the user quits explicitly with Cmd + Q
       if (process.platform !== "darwin") {
         app.quit();
       }
     });
 
+    // TODO: Debug activate functionaity: currently not working.
+    // Might have to de-reference window object
     app.on("activate", () => {
-      // On macOS it's common to re-create a window in the app when the
-      // dock icon is clicked and there are no other windows open.
-      if (win === null) {
-        createWindow();
+      if (winActive === false) {
+        main();
       }
     });
 
     // Exit cleanly on request from parent process in development mode.
-    if (isDev) {
+    if (dev) {
       if (process.platform === "win32") {
         process.on("message", data => {
           if (data === "graceful-exit") {
