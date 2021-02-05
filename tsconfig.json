@@ -16,7 +16,8 @@
       "webpack-env",
       "jest",
       "animejs",
-      "dom-mediacapture-record"
+      "dom-mediacapture-record",
+      "node"
     ],
     "paths": {
       "@/*": [
