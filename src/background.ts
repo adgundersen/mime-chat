@@ -1,27 +1,24 @@
-"use strict";
-import {initApp} from './background/initApp';
-import {Recorder} from './background/recorder';
-const portAudio = require('naudiodon');
+/*
+ * Entry point for Crimata electron app.
+ * "Look on my Works, ye Mighty, and despair!"
+ */
 
+"use strict";
+import { protocol } from "electron";
+import { initApp } from './background/initApp';
+
+// Scheme must be registered before the app is ready
+protocol.registerSchemesAsPrivileged([
+    { scheme: "app", privileges: { secure: true, standard: true } }
+]);
+
+// Load environment variable
+const isDevelopment = process.env.NODE_ENV !== "production";
 
 // NOTE Program Begins Here
 (async () => {
 
-    const isDevelopment = process.env.NODE_ENV !== "production";
-
-    const recorder = new Recorder({
-        channelCount: 1,
-        sampleFormat: portAudio.SampleFormat16Bit,
-        sampleRate: 16000,
-        deviceId: -1, // Use -1 or omit the deviceId to select the default device
-        closeOnError: true
-    }, 'binary');
-
-    try {
-        // await authenticate method
-        initApp(isDevelopment);
-    } catch (e) {
-        console.log("Error", e);
-    }
+    console.log('Starting Crimata electron app.');
+    initApp(isDevelopment);
 
 })();
