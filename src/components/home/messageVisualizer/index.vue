@@ -28,15 +28,12 @@
 
 <script lang="ts">
 import useMessageVisualizer from "./viewDetails/visualizer";
-
-import useScrollView from "@/composables/scrollView";
-
+import useScrollView from "@/modules/scrollView";
 import MessageItem from "../messageBubble/index.vue";
-
 import { Message } from "@/types/message/index";
-
 import { Mitt } from "@/types/mitt/index";
 import { defineComponent, reactive, inject } from "vue";
+
 export default defineComponent({
   name: "MessageVisualizer",
   components: { MessageItem },

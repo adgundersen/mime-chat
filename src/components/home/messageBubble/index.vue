@@ -31,7 +31,7 @@ import useComputedBubble from "./bubbleDetails/computed";
 import useBubbleDrawer from "./bubbleDetails/drawer";
 
 // text wrap composition
-import useTextWrap from "@/composables/textWrap";
+import useTextWrap from "@/modules/textWrap";
 
 import { defineComponent, onMounted, ref, reactive } from "vue";
 export default defineComponent({

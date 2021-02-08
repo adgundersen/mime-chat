@@ -1,6 +1,5 @@
 import { createWindow } from './createWindow';
-import { Recorder } from './recorder';
-import { ipcMain, BrowserWindow } from "electron";
+import { ipcMain  } from "electron";
 import WebSocket from 'ws';
 import { windowEmitter } from './windowEmitter';
 const portAudio = require('naudiodon');
@@ -11,6 +10,27 @@ const portAudio = require('naudiodon');
 export function main(): void {
 
     let audioInput: string[] = [];
+
+    const authUser = (event: any, arg: any) => {
+        let reply;
+        reply = {
+            id: "2",
+            email: "hernandeze@xavier.edu",
+            firstName: "Enrique",
+            lastName: "Hernandez",
+            access_token: "test-token"
+        }
+        if (arg === ['undefined']) {
+            reply = new Error('AUTH-FAILED');
+        }
+        event.reply('auth-user-reply', reply)
+    }
+    ipcMain.on('auth-user', authUser);
+
+    const authLogin = (event: any, arg: any) => {
+        console.log(arg)
+        event.reply('auth-login-reply', true)
+    }
 
     // create main window.
     const win = createWindow({ width: 350, height: 525, resizable: false });
@@ -44,19 +64,16 @@ export function main(): void {
           ia.resume();
       } else {
           ia.pause();
-          const audio = processAudio();
+          const audio = processAudio(audioInput);
           sendAudio(audio);
           audioInput = [];
       }
     }
 
-    function processAudio(): Buffer {
+    function processAudio(audioInput: Array<string>): Buffer {
         let audio = '';
-        audioInput.forEach(s => {
-            audio += s;
-        });
-        const buffer = Buffer.from(audio, "base64");
-        return buffer;
+        audioInput.forEach(chunk => audio += chunk);
+        return  Buffer.from(audio, "base64");
     }
 
     const windowMount = (): void => {
@@ -64,13 +81,16 @@ export function main(): void {
         // ipc event handlers
         ipcMain.on('update-recorder', updateRecorder);
         ipcMain.on('send-message', sendMessage);
+        ipcMain.on('auth-login', authLogin);
     }
 
     const windowDismount = (): void => {
          windowEmitter.emit('window-active', false);
         // TODO: Gracefully close socket connection
-         ipcMain.removeListener('update-recorder', updateRecorder);
-         ipcMain.removeListener('send-message', sendMessage);
+         ipcMain.removeAllListeners('update-recorder');
+         ipcMain.removeAllListeners('send-message');
+         ipcMain.removeAllListeners('auth-login');
+         ipcMain.removeAllListeners('auth-user');
     }
 
     // socket handlers
@@ -92,12 +112,11 @@ export function main(): void {
     });
     ia.setEncoding('base64');
     ia.start();
-    ia.on('error', (e: Error) => {
-        console.log('error recording audio', + e);
-    });
     ia.pause();
+    ia.on('error', (e: Error) => {
+        console.log('Error recording audio', + e);
+    });
     ia.on('data', (chunk: string) => {
       audioInput.push(chunk);
-      console.log('Got %d characters of string data:', chunk.length);
     });
 }
