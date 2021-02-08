@@ -22,7 +22,7 @@ const updateRecorder = async (Event: any, record: boolean): void => {
 }
 
 
-let ia = new portAudio.AudioIO({
+const ia = new portAudio.AudioIO({
   inOptions: {
     channelCount: 1,
     sampleFormat: 16,
