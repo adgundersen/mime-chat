@@ -52,6 +52,7 @@ const receiveMessage = (message: string): void => {
   }
 }
 
+// Connect and send username
 export function initSession() {
 
     let success = false;

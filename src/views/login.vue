@@ -46,6 +46,7 @@ export default defineComponent({
     const submit = async () => {
       // console.log(toRefs(payload));
       send({
+        request: "register",
         email: payload.email,
         password: payload.password,
       });
