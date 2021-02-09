@@ -53,6 +53,7 @@ export default defineComponent({
     };
 
     watch(loading, () => {
+      console.log(data.value)
       setUser(data.value, payload.rememberMe);
       router.push({ name: "home" });
     });

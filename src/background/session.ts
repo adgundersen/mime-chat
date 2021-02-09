@@ -2,7 +2,7 @@ import WebSocket from 'ws';
 import { windowEmitter } from './windowEmitter';
 
 type Message = {
-    type:string;
+    type: string;
     id: string;
 }
 
@@ -54,35 +54,50 @@ const receiveMessage = (message: string): void => {
 
 export function initSession() {
 
-    try {
-        socket = new WebSocket(`${ip}:${port}`);
-        socket.binaryType = 'arraybuffer';
+    let success = false;
+    socket = new WebSocket(`${ip}:${port}`);
+    socket.binaryType = 'arraybuffer';
 
-        socket.on('open', () => {
-            socket.send(username);
-        })
+    socket.on('open', () => {
+        console.log('Connected to crimata-platform');
+        socket.send(username);
+        success = true;
+    })
 
-        socket.on("message", receiveMessage);
+    socket.on("message", receiveMessage);
 
-    } catch(e) {
-        console.log('error connecting socket', + e);
-    }
+    setTimeout(()=> {
+        if (!success) {
+            throw new Error('Unable to connect to crimata-platform')
+        }
+    }, 3000)
 }
 
 export const authUser = (event: any, arg: AuthRequest) => {
-    sendMessage({
-        content: arg.token
-    });
-    windowEmitter.on('auth-resp', (payload: AuthMessage) => {
-        event.reply('auth-user-reply', payload);
-    })
+    console.log('sending token to socket', arg)
+    try {
+        sendMessage({
+            content: arg.token
+        });
+        windowEmitter.on('auth-resp', (payload: AuthMessage) => {
+            event.reply('auth-user-reply', payload);
+        })
+    } catch(e){
+        console.log('Error authenticating user! ' + e);
+        event.reply('auth-user-reply', e);
+    }
 }
 
 export const authLogin = (event: any, arg: PostLogin) => {
-    sendMessage(arg)
-    windowEmitter.on('auth-resp', (payload: AuthMessage) => {
-        event.reply('auth-login-reply', payload);
-    })
+    try {
+        sendMessage(arg)
+        windowEmitter.on('auth-resp', (payload: AuthMessage) => {
+            event.reply('auth-login-reply', payload);
+        })
+    } catch(e) {
+        console.log('Error loging in' + e);
+        event.reply('auth-login-reply', e);
+    }
 }
 
 export const sendMessage = (content: PostMessage | Buffer | PostLogin) => {
