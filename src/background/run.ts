@@ -1,14 +1,22 @@
 import { createWindow } from './createWindow';
 import { ipcMain  } from "electron";
-import WebSocket from 'ws';
+import { initSession, sendMessage} from './session';
 import { windowEmitter } from './windowEmitter';
 import { authUser, authLogin } from './auth';
 const portAudio = require('naudiodon');
+
+interface ipcRendererPayload {
+    endpoint: string;
+    message: any;
+}
 
 /*
  * The main function will be run after electron app is ready.
  */
 export function main(): void {
+
+    // Instantiate socket session with crimata-platorm.
+    initSession();
 
     // mount auth-user listener
     ipcMain.on('auth-user', authUser);
@@ -16,34 +24,21 @@ export function main(): void {
     // create main window.
     const win = createWindow({ width: 350, height: 525, resizable: false });
 
-    // Instantiate socket session with crimata-platorm.
-    const socket = new WebSocket('socket://localhost:8080');
-    socket.binaryType = 'arraybuffer';
 
-    const initSession = (): void => {
-        socket.send('hernandeze2@xavier.edu');
-    }
+    windowEmitter.on('ipc-renderer', (payload: ipcRendererPayload) => {
+        win.webContents.send(payload.endpoint, {
+          message: payload.message
+        });
+    });
 
-    const sendMessage = (Event: any, payload: any): void => {
-        socket.send(JSON.stringify(payload));
-    }
-
-    const sendAudio = (data: Buffer): void => {
-        socket.send(data);
-    }
-
-    const receiveMessage = (message: string): void => {
-      // NOTE assuming message is JSON string
-      const parsed = JSON.parse(message);
-      win.webContents.send('render-message', {
-        message: parsed
-      });
+    const handleIpcRender = (event: any, arg: any) => {
+        sendMessage(arg)
     }
 
     const windowMount = (): void => {
         windowEmitter.emit('window-active', true);
         // ipc event handlers
-        ipcMain.on('send-message', sendMessage);
+        ipcMain.on('send-message', handleIpcRender);
         ipcMain.on('auth-login', authLogin);
     }
 
@@ -54,10 +49,6 @@ export function main(): void {
          ipcMain.removeAllListeners('auth-login');
          ipcMain.removeAllListeners('auth-user');
     }
-
-    // socket handlers
-    socket.on('connect', initSession);
-    socket.on("message", receiveMessage);
 
     // Handle window mount and dismount.
     win.webContents.on('did-finish-load', windowMount);
