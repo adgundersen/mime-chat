@@ -13,6 +13,20 @@ export const useIpc = (endpoint: string) => {
         }
     })
 
+    const invoke = (payload: any) => {
+        loading.value = true;
+        error.value = undefined;
+
+        return window.ipcRenderer.invoke(endpoint, payload).then(res => {
+            data.value = res;
+        }).catch(e => {
+            error.value = e;
+            throw e;
+        }).finally(() => {
+            loading.value = false;
+        })
+    }
+
     const send = (payload?: Record<string, any>, callback?: (arg: any) => void) => {
         loading.value = true;
         error.value = undefined;
@@ -46,6 +60,7 @@ export const useIpc = (endpoint: string) => {
         data,
         error,
         errorMessage,
-        send
+        send,
+        invoke
     }
 }

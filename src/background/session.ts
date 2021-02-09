@@ -1,5 +1,6 @@
 import WebSocket from 'ws';
 import { windowEmitter } from './windowEmitter';
+import { ipcMain  } from "electron";
 
 type Message = {
     type: string;
@@ -14,85 +15,87 @@ interface RenderMessage  extends Message  {
   time: string;
 }
 
-interface AuthMessage extends Message  {
+interface AuthUser extends Message  {
     email: string;
     firstName: string;
     lastName: string;
     access_token: string;
 }
 
-interface AuthRequest {
-    token: string;
-}
-
-interface PostLogin {
-    email: string;
-    password: string;
-}
-
-interface PostMessage {
-    content: string;
-}
-
 const ip = 'ws://localhost';
 const port = 8080;
-const username = 'hernandeze2@xavier.edu';
+const reconnectTimeout = 3000; //ms
 let socket: WebSocket;
+let success = false;
 
 const receiveMessage = (message: string): void => {
   // NOTE assuming message is JSON string
-  const parsed: RenderMessage | AuthMessage  = JSON.parse(message);
+  if (message === 'locked') {
+      windowEmitter.emit('auth-resp', message);
+      return;
+  }
+  const parsed: RenderMessage | AuthUser  = JSON.parse(message);
   if (parsed.type === "render") {
     windowEmitter.emit('ipc-renderer', {
         endpoint: 'render-message',
         message: parsed
     });
-  } else if (parsed.type === "auth") {
-      windowEmitter.emit('auth-resp', parsed);
   }
 }
 
-// Connect and send username
+const authToken = async (event: any, token: string): Promise<string | AuthUser > => {
+    return new Promise((resolve, reject) => {
+        console.log('authenticating...');
+        windowEmitter.on('auth-resp', (arg: string | AuthUser) => {
+            if (arg === 'locked') {
+                reject(arg);
+            }
+            resolve(arg);
+        });
+        if (token) {
+            socket.send(token);
+        } else {
+            socket.send('no-token');
+        }
+    });
+};
+
+// Connect and authenticate
 export function initSession() {
 
-    let success = false;
     socket = new WebSocket(`${ip}:${port}`);
     socket.binaryType = 'arraybuffer';
 
     socket.on('open', () => {
         console.log('Connected to crimata-platform');
-        socket.send(username);
         success = true;
+
+        // handle renderer auth-token event
+        ipcMain.removeHandler('auth-token'); // avoid setting duplicate handlers
+        ipcMain.handle('auth-token', authToken);
+
+        // fetch token from renderer
+        windowEmitter.emit('ipc-renderer', {
+            endpoint: 'fetch-token',
+            message: null
+        });
+
     })
 
     socket.on("message", receiveMessage);
 
     setTimeout(()=> {
         if (!success) {
-            throw new Error('Unable to connect to crimata-platform')
+            // initSession();
+            throw new Error('Unable to connect to crimata-platform');
         }
-    }, 3000)
+    }, reconnectTimeout);
 }
 
-export const authUser = (event: any, arg: AuthRequest) => {
-    console.log('sending token to socket', arg)
-    try {
-        sendMessage({
-            content: arg.token
-        });
-        windowEmitter.on('auth-resp', (payload: AuthMessage) => {
-            event.reply('auth-user-reply', payload);
-        })
-    } catch(e){
-        console.log('Error authenticating user! ' + e);
-        event.reply('auth-user-reply', e);
-    }
-}
-
-export const authLogin = (event: any, arg: PostLogin) => {
+export const authLogin = (event: any, arg: any) => {
     try {
         sendMessage(arg)
-        windowEmitter.on('auth-resp', (payload: AuthMessage) => {
+        windowEmitter.on('auth-resp', (payload: AuthUser) => {
             event.reply('auth-login-reply', payload);
         })
     } catch(e) {
@@ -101,10 +104,10 @@ export const authLogin = (event: any, arg: PostLogin) => {
     }
 }
 
-export const sendMessage = (content: PostMessage | Buffer | PostLogin) => {
+export const sendMessage = (content: string | Buffer) => {
     if (content instanceof Buffer) {
         socket.send(content);
-    } else {
+    } else if (content){
         socket.send(JSON.stringify(content));
     }
 }

@@ -41,23 +41,20 @@ export default defineComponent({
       rememberMe: true,
     });
 
-    const { loading, data, send, errorMessage } = useIpc("auth-login");
+    //const { loading, data, send, errorMessage } = useIpc("auth-login");
 
+    const { loading, error, data,  invoke, errorMessage  } = useIpc('test');
     const submit = async () => {
       // console.log(toRefs(payload));
-      send({
-        request: "register",
-        email: payload.email,
-        password: payload.password,
-      });
-      console.log(data.value, "login");
+        await invoke({
+            request: "register",
+            email: payload.email,
+            password: payload.password,
+            })
+        console.log('testing incoke', data.value.test)
+        // setUser(data.value, payload.rememberMe);
+        router.push({ name: "home" });
     };
-
-    watch(loading, () => {
-      console.log(data.value)
-      setUser(data.value, payload.rememberMe);
-      router.push({ name: "home" });
-    });
 
     return {
       loading,

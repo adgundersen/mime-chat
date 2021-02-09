@@ -14,12 +14,16 @@ const wss = new WebSocket.Server({
 
 wss.on("connection", function connection(ws, req) {
   ws.on("message", function incoming(message) {
+
     console.log(message)
-    // const parsed = JSON.parse(message)
-    //   console.log(parsed)
+      if (message === 'no-token') {
+          console.log('no token to authenticate');
+          ws.send('locked');
+      }
+
   });
 
   const ip = req.socket.remoteAddress;
   console.log("received connection from", ip);
-  ws.send(JSON.stringify(testMessage));
+  // ws.send(JSON.stringify(testMessage));
 });
