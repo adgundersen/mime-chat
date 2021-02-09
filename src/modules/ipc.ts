@@ -22,9 +22,6 @@ export const useIpc = (endpoint: string) => {
                 error.value = arg;
                 throw arg;
             } else {
-                if (callback) {
-                    callback(arg);
-                }
                 data.value = arg;
                 loading.value = false;
             }

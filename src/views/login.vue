@@ -50,13 +50,11 @@ export default defineComponent({
         password: payload.password,
       });
       console.log(data.value, "login");
-      // setUser(data.value, payload.rememberMe);
-      // router.push({ name: "home" });
     };
 
     watch(loading, () => {
-      console.log("loading changed");
-      console.log(data.value, "post laoding");
+      setUser(data.value, payload.rememberMe);
+      router.push({ name: "home" });
     });
 
     return {

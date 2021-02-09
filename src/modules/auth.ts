@@ -31,7 +31,9 @@ if (token) {
     state.authenticating = true;
 
     // authenticate token against crimata-platform
-    send([token]);
+    send({
+        token: token
+    });
 
     watch([loading], () => {
         if (error.value) {
