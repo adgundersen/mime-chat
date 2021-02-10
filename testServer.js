@@ -9,7 +9,7 @@ const testMessage = {
   time: 'test'
 }
 const wss = new WebSocket.Server({
-  port: 8080
+  port: 8081
 });
 
 wss.on("connection", function connection(ws, req) {

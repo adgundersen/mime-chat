@@ -35,13 +35,13 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  const { user } = useAuth();
+  const { access_token } = useAuth();
 
   // Not logged into a guarded route?
-  if (to.meta.requiresAuth && !user?.value) next({ name: 'login' });
+  if (to.meta.requiresAuth && !access_token?.value) next({ name: 'login' });
 
   // Logged in for an auth route
-  else if ((to.name == 'login' || to.name == 'register') && user!.value) next({ name: 'home' });
+  else if ((to.name == 'login' || to.name == 'register') && access_token!.value) next({ name: 'home' });
 
   // Carry On...
   else next();

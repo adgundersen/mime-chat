@@ -12,13 +12,16 @@
       <input class="input" type="password" v-model="password" placeholder="Password" />
     </div>
 
+    <input type="checkbox" id="checkbox" v-model="rememberMe" />
+    <label for="checkbox">Remember Me</label>
+
     <!-- submit button -->
     <button class="button" type="submit">Login</button>
   </form>
 </template>
 
 <script lang="ts">
-import { defineComponent, toRefs, reactive, watch } from "vue";
+import { defineComponent, toRefs, reactive, watch, ref } from "vue";
 import { useAuth } from "@/modules/auth";
 import { useIpc } from "@/modules/ipc";
 import { useRouter } from "vue-router";
@@ -32,27 +35,23 @@ interface LoginPayload {
 export default defineComponent({
   name: "Login",
   setup() {
-    const { setUser, user } = useAuth();
+    const { setToken, access_token } = useAuth();
     const router = useRouter();
 
-    const payload = reactive<LoginPayload>({
-      email: "",
-      password: "",
-      rememberMe: true,
-    });
+    const email = ref("");
+    const password = ref("");
+    const rememberMe = ref(false);
 
-    //const { loading, data, send, errorMessage } = useIpc("auth-login");
+    const { loading, error, data,  invoke, errorMessage  } = useIpc('auth-user');
 
-    const { loading, error, data,  invoke, errorMessage  } = useIpc('test');
     const submit = async () => {
-      // console.log(toRefs(payload));
-        await invoke({
-            request: "register",
-            email: payload.email,
-            password: payload.password,
-            })
-        console.log('testing incoke', data.value.test)
-        // setUser(data.value, payload.rememberMe);
+        const payload = {
+          email: email.value,
+          password: password.value
+        };
+        await invoke(payload);
+        console.log('testing incoke', data.value)
+        setToken(data.value, rememberMe.value);
         router.push({ name: "home" });
     };
 
@@ -60,7 +59,9 @@ export default defineComponent({
       loading,
       submit,
       errorMessage,
-      ...toRefs(payload),
+      email,
+      password,
+      rememberMe
     };
   },
 });

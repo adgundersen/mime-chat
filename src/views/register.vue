@@ -47,16 +47,16 @@ export default defineComponent({
       lastName: undefined,
     });
 
-    const { error, loading, send, data, errorMessage } = useIpc(
+    const { error, loading, invoke, data, errorMessage } = useIpc(
       "auth-register"
     );
 
-    const { setUser } = useAuth();
+    const { setToken } = useAuth();
     const router = useRouter();
 
     const submit = async () => {
-      send(payload);
-      setUser(data.value, true);
+      await invoke(payload);
+      setToken(data.value, true);
       router.push({ name: "home" });
     };
 
