@@ -45,7 +45,7 @@ export async function main() {
     if (!win) win = await createWindow({
         width: 350,
         height: 525,
-        resizable: false
+        resizable: true
     });
 
     // Instantiate socket session with crimata-platorm.

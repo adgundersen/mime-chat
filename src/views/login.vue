@@ -1,7 +1,9 @@
 <template>
   <form id="login" @submit.prevent="submit">
     <!-- login title -->
-    <div id="loginTitle">Crimata Messenger</div>
+    <div id="loginTitle">
+      <div>Login</div>
+    </div>
 
     <!-- username and password forms -->
     <div id="loginBox">
@@ -12,11 +14,14 @@
       <input class="input" type="password" v-model="password" placeholder="Password" />
     </div>
 
-    <input type="checkbox" id="checkbox" v-model="rememberMe" />
-    <label for="checkbox">Remember Me</label>
+<!--     <input type="checkbox" id="checkbox" v-model="rememberMe" />
+    <label for="checkbox">Remember Me</label> -->
 
-    <!-- submit button -->
-    <button class="button" type="submit">Login</button>
+    <!-- submit button; position: fixed -->
+    <button class="button" @click="submit">Submit</button>
+
+    <!-- back to login button: position: fixed  -->
+    <button class="button2" @click="submit">Create an account</button>  
   </form>
 </template>
 
@@ -81,6 +86,13 @@ export default defineComponent({
   background-color: #e6e6e6;
 }
 
+#loginTitle {
+  min-width: 181px;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: left;
+}
+
 #loginBox {
   display: flex;
   flex-direction: column;
@@ -100,12 +112,24 @@ export default defineComponent({
 }
 
 .button {
+  position: fixed;
+  margin-top: 141px;
   background-color: #58C4FD;
   border: none;
   color: white;
   padding: 10px 20px;
   text-decoration: none;
   border-radius: 20px;
+  font-weight: bold;
+}
+
+.button2 {
+  position: fixed;
+  margin-top: 225px;
+  border: none;
+  background-color: #e6e6e6;
+  text-decoration: none;
+  color: #58C4FD;
   font-weight: bold;
 }
 </style>
