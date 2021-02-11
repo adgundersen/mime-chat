@@ -1,21 +1,26 @@
 "use strict";
 
 import WebSocket from 'ws';
-import { windowEmitter } from './windowEmitter';
-import { ipcMain  } from "electron";
+import { backgroundMitt } from './emitter';
+import { ipcMain } from "electron";
 
-interface RenderMessage  {
-  content: string;
-  context: string;
-  subContext: string;
-  modifiers: string;
-  time: string;
-  id: string;
+interface RenderMessage {
+    content: string;
+    context: string;
+    subContext: string;
+    modifiers: string;
+    time: string;
+    id: string;
 }
 
 interface UserCreds {
     email: string;
     password: string;
+}
+
+interface TextMessage {
+    audio: 0;
+    content: string;
 }
 
 const ip = 'ws://localhost';
@@ -25,25 +30,10 @@ let socket: WebSocket;
 let success = false;
 let auth = false;
 
-const receiveMessage = (message: string): void => {
-
-    while(!auth) {
-        windowEmitter.emit('auth-res', message);
-        return;
-    }
-
-    const parsed: RenderMessage  = JSON.parse(message);
-
-    windowEmitter.emit('ipc-renderer', {
-        endpoint: 'render-message',
-        message: parsed
-    });
-};
-
 const authSession = async (_event, payload: string | UserCreds | null): Promise<string> => {
     return new Promise((resolve, reject) => {
         console.log('authenticating...');
-        windowEmitter.on('auth-res', (res: string) => {
+        backgroundMitt.on('auth-res', (res: string) => {
             if (res === 'locked') {
                 reject(res);
             } else {
@@ -61,10 +51,25 @@ const authSession = async (_event, payload: string | UserCreds | null): Promise<
     });
 };
 
-export const sendMessage = (content: string | Buffer) => {
+const receiveMessage = (message: string): void => {
+
+    while (!auth) {
+        backgroundMitt.emit('auth-res', message);
+        return;
+    }
+
+    const parsed: RenderMessage = JSON.parse(message);
+
+    backgroundMitt.emit('ipc-renderer', {
+        endpoint: 'render-message',
+        message: parsed
+    });
+};
+
+export const sendMessage = (content: TextMessage | Buffer) => {
     if (content instanceof Buffer) {
         socket.send(content);
-    } else if (content){
+    } else if (content) {
         socket.send(JSON.stringify(content));
     }
 }
@@ -77,8 +82,6 @@ export const initSession = () => {
         success = false;
     }
 
-    console.log('Connecting to Crimata Servers...');
-
     socket = new WebSocket(`${ip}:${port}`);
     socket.binaryType = 'arraybuffer';
 
@@ -87,10 +90,10 @@ export const initSession = () => {
     ipcMain.handle('auth-user', authSession);
 
     socket.on('open', () => {
-        console.log('Success! Connected to Crimata.');
+        console.log('Success! Connected to Crimata Servers.');
 
         // fetch token from renderer
-        windowEmitter.emit('ipc-renderer', {
+        backgroundMitt.emit('ipc-renderer', {
             endpoint: 'fetch-token',
             message: null
         });
@@ -102,9 +105,9 @@ export const initSession = () => {
         console.log('ERROR: Failed to connect.');
         socket.removeAllListeners();
         socket.close();
-        setTimeout(()=> {
+        setTimeout(() => {
             if (!success) {
-                console.log('Attempting reconnect.');
+                console.log('Reconnecting...');
                 initSession();
             }
         }, reconnectTimeout);
@@ -112,7 +115,7 @@ export const initSession = () => {
     });
 
     socket.on('close', () => {
-        console.log('Connection droped. Restarting.')
+        console.log('Connection droped! Restarting...')
         initSession();
     });
 

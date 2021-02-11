@@ -1,10 +1,7 @@
 
-const fs = require('fs');
 const speech = require('@google-cloud/speech');
 const portAudio = require('naudiodon');
 // const rs = fs.createReadStream('rawAudio.wav');
-const WebSocket = require("ws")
-const {Writable} = require('stream');
 
 // Creates a client
 const client = new speech.SpeechClient();

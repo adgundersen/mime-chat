@@ -2,11 +2,11 @@
 
 import { app } from "electron";
 import { main } from './run';
-import { windowEmitter } from './windowEmitter';
+import { backgroundMitt } from './emitter';
 
 let winActive: boolean;
 
-windowEmitter.on('window-active', (state: boolean) => {
+backgroundMitt.on('window-active', (state: boolean) => {
     winActive =  state;
 });
 

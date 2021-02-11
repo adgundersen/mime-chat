@@ -4,8 +4,9 @@
  */
 
 "use strict";
+
 import { protocol } from "electron";
-import { initApp } from './background/initApp';
+import { initApp } from './background/init';
 
 // Scheme must be registered before the app is ready
 protocol.registerSchemesAsPrivileged([
