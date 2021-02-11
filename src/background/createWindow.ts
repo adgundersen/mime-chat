@@ -12,7 +12,7 @@ interface WindowSettings {
     resizable: boolean;
 }
 
-const handleMessage = (event: any, arg: any) => {
+const handleMessage = (_event, arg: any) => {
     sendMessage(arg);
 }
 
