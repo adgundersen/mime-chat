@@ -32,15 +32,20 @@ let auth = false;
 
 const authSession = async (_event, payload: string | UserCreds | null): Promise<string> => {
     return new Promise((resolve, reject) => {
+
         console.log('authenticating...');
+
         backgroundMitt.on('auth-res', (res: string) => {
+
             if (res === 'locked') {
                 reject(res);
             } else {
                 auth = true;
                 resolve(res);
             }
+
         });
+
         if (!payload) {
             socket.send('no-token');
         } else if (typeof payload === 'string' || payload instanceof String) {
@@ -74,7 +79,10 @@ export const sendMessage = (content: TextMessage | Buffer) => {
     }
 }
 
+// Run every time we want to connect to backend.
 export const initSession = () => {
+
+    // Close existing sockets.
     if (socket) {
         socket.removeAllListeners();
         socket.terminate();
@@ -82,6 +90,7 @@ export const initSession = () => {
         success = false;
     }
 
+    // Init new socket.
     socket = new WebSocket(`${ip}:${port}`);
     socket.binaryType = 'arraybuffer';
 
@@ -89,6 +98,7 @@ export const initSession = () => {
     ipcMain.removeHandler('auth-user'); // avoid setting duplicate handlers
     ipcMain.handle('auth-user', authSession);
 
+    // Connect to the backend.
     socket.on('open', () => {
         console.log('Success! Connected to Crimata Servers.');
 
@@ -101,6 +111,7 @@ export const initSession = () => {
 
     });
 
+    // Handle for failed connect, try again.
     socket.on('error', (_e) => {
         console.log('ERROR: Failed to connect.');
         socket.removeAllListeners();

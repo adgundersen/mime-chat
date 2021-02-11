@@ -5,12 +5,19 @@ import {
   RouteRecordRaw
 } from "vue-router";
 import Home from "@/views/home.vue";
+import Splash from "@/views/splash.vue";
 import { useAuth } from '@/modules/auth';
 
 // Define the routes (/*) for the app here.
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
+    name: "splash",
+    component: Splash,
+    meta: { requiresAuth: false },
+  },
+  {
+    path: "/home",
     name: "home",
     component: Home,
     meta: { requiresAuth: true },
