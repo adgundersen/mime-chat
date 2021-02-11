@@ -1,5 +1,5 @@
 import { createWindow } from './createWindow';
-import { ipcMain  } from "electron";
+import { ipcMain, BrowserWindow  } from "electron";
 import { initSession, sendMessage } from './session';
 import { windowEmitter } from './windowEmitter';
 const portAudio = require('naudiodon');
@@ -10,6 +10,14 @@ interface ipcRendererPayload {
 }
 
 let activeSession = false;
+let win: BrowserWindow | null;
+
+windowEmitter.on('ipc-renderer', (payload: ipcRendererPayload) => {
+    if (win)
+    win.webContents.send(payload.endpoint, {
+      message: payload.message
+    });
+});
 
 /*
  * The main function will be run after electron app is ready.
@@ -17,13 +25,10 @@ let activeSession = false;
 export async function main() {
 
     // create main window.
-    const win = await createWindow({ width: 350, height: 525, resizable: false });
+    if (!win) {
+        win = await createWindow({ width: 350, height: 525, resizable: false });
+    }
 
-    windowEmitter.on('ipc-renderer', (payload: ipcRendererPayload) => {
-        win.webContents.send(payload.endpoint, {
-          message: payload.message
-        });
-    });
 
     // Instantiate socket session with crimata-platorm.
     if (!activeSession) {
@@ -41,8 +46,9 @@ export async function main() {
     }
 
     const windowDismount = (): void => {
-         windowEmitter.emit('window-active', false);
-         ipcMain.removeAllListeners('send-message');
+        win = null;
+        windowEmitter.emit('window-active', false);
+        ipcMain.removeAllListeners('send-message');
     }
 
     // Handle window mount and dismount.

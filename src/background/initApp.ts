@@ -4,13 +4,13 @@ import { app } from "electron";
 import { main } from './run';
 import { windowEmitter } from './windowEmitter';
 
+let winActive: boolean;
+
+windowEmitter.on('window-active', (state: boolean) => {
+    winActive =  state;
+});
+
 export function initApp(dev: boolean): void {
-
-    let winActive: boolean;
-
-    windowEmitter.on('window-active', (state: boolean) => {
-        winActive =  state;
-    });
 
     app.on("ready", () => {
       main();

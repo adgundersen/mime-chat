@@ -34,9 +34,9 @@ export const createWindow = async (options: WindowSettings): Promise<BrowserWind
         win.loadURL("app://./index.html");
       }
 
-        win.webContents.on('did-finish-load', () => {
-            resolve(win);
-        });
+      win.webContents.on('did-finish-load', () => {
+          resolve(win);
+      });
     })
 }
 
