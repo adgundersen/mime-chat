@@ -46,6 +46,7 @@ export default defineComponent({
 
     const submit = async () => {
         const payload = {
+          request: "login",
           email: email.value,
           password: password.value
         };

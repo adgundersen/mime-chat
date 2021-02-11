@@ -24,7 +24,7 @@ interface TextMessage {
 }
 
 const ip = 'ws://localhost';
-const port = 8081;
+const port = 8080;
 const reconnectTimeout = 3000; //ms
 let socket: WebSocket;
 let success = false;
