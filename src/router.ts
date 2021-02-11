@@ -16,13 +16,13 @@ const routes: Array<RouteRecordRaw> = [
     meta: { requiresAuth: true },
   },
   {
-    path: "/register",
+    path: "/login",
     name: "login",
     component: () => import("@/views/login.vue"),
     meta: { requiresAuth: false },
   },
   {
-    path: "/login",
+    path: "/register",
     name: "register",
     component: () => import("@/views/register.vue"),
     meta: { requiresAuth: false },

@@ -21,7 +21,7 @@
     <button class="button" @click="submit">Submit</button>
 
     <!-- back to login button: position: fixed  -->
-    <button class="button2" @click="submit">Back to login</button>
+    <button class="button2" @click="switchView">Back to login</button>
   </div>
 </template>
 
@@ -39,10 +39,9 @@ import { useIpc } from "@/modules/ipc";
 import { useAuth } from "@/modules/auth";
 
 interface RegisterPayload {
+  request?: string;
   email?: string;
   password?: string;
-  firstName?: string;
-  lastName?: string;
 }
 
 export default defineComponent({
@@ -50,8 +49,6 @@ export default defineComponent({
   setup() {
     const email = ref("");
     const password = ref("");
-    const firstName = ref("");
-    const lastName = ref("");
     const rememberMe = ref("");
 
     const { invoke, data,} = useIpc("auth-user");
@@ -59,10 +56,9 @@ export default defineComponent({
     const router = useRouter();
 
     const payload: RegisterPayload = {
+      request: "register",
       email: email.value,
       password: password.value,
-      firstName: firstName.value,
-      lastName: lastName.value,
     };
 
     const submit = async () => {
@@ -75,11 +71,14 @@ export default defineComponent({
       }
     };
 
+    const switchView = () => {
+      router.push({ name: "login" });
+    };
+
     return {
       email,
       password,
-      firstName,
-      lastName,
+      switchView,
       submit,
     };
   },

@@ -21,7 +21,7 @@
     <button class="button" @click="submit">Submit</button>
 
     <!-- back to login button: position: fixed  -->
-    <button class="button2" @click="submit">Create an account</button>  
+    <button class="button2" @click="switchView">Create an account</button>  
   </form>
 </template>
 
@@ -65,11 +65,16 @@ export default defineComponent({
         }
     };
 
+    const switchView = () => {
+      router.push({ name: "register" });
+    };
+
     return {
       submit,
       email,
       password,
-      rememberMe
+      rememberMe,
+      switchView
     };
   },
 });
