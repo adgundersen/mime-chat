@@ -1,7 +1,9 @@
 "use strict";
 
-import { BrowserWindow } from "electron";
+import { BrowserWindow, ipcMain } from "electron";
 import { createProtocol } from "vue-cli-plugin-electron-builder/lib";
+import { windowEmitter } from './windowEmitter';
+import { sendMessage } from './session';
 import * as path from "path";
 
 interface WindowSettings {
@@ -10,8 +12,17 @@ interface WindowSettings {
     resizable: boolean;
 }
 
+const handleMessage = (event: any, arg: any) => {
+    sendMessage(arg);
+}
+
+const windowMount = (): void => {
+    windowEmitter.emit('window-active', true);
+    ipcMain.on('send-message', handleMessage);
+}
+
 export const createWindow = async (options: WindowSettings): Promise<BrowserWindow> => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve, _reject) => {
       const win: BrowserWindow = new BrowserWindow({
         width: options.width,
         height: options.height,
@@ -35,8 +46,10 @@ export const createWindow = async (options: WindowSettings): Promise<BrowserWind
       }
 
       win.webContents.on('did-finish-load', () => {
+          windowMount();
           resolve(win);
       });
-    })
-}
+
+    });
+};
 

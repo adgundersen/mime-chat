@@ -21,7 +21,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, toRefs, reactive, watch, ref } from "vue";
+import { defineComponent, ref } from "vue";
 import { useAuth } from "@/modules/auth";
 import { useIpc } from "@/modules/ipc";
 import { useRouter } from "vue-router";
@@ -35,14 +35,14 @@ interface LoginPayload {
 export default defineComponent({
   name: "Login",
   setup() {
-    const { setToken, access_token } = useAuth();
+    const { setToken } = useAuth();
     const router = useRouter();
 
     const email = ref("");
     const password = ref("");
     const rememberMe = ref(false);
 
-    const { loading, error, data,  invoke, errorMessage  } = useIpc('auth-user');
+    const {  data,  invoke  } = useIpc('auth-user');
 
     const submit = async () => {
         const payload = {
@@ -60,9 +60,7 @@ export default defineComponent({
     };
 
     return {
-      loading,
       submit,
-      errorMessage,
       email,
       password,
       rememberMe
