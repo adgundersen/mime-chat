@@ -14,14 +14,14 @@
       <input class="input" type="password" v-model="password" placeholder="Password" />
     </div>
 
-<!--     <input type="checkbox" id="checkbox" v-model="rememberMe" />
-    <label for="checkbox">Remember Me</label> -->
+    <input type="checkbox" id="checkbox" v-model="rememberMe" />
+    <label for="checkbox">Remember Me</label>
 
     <!-- submit button; position: fixed -->
     <button class="button" @click="submit">Submit</button>
 
     <!-- back to login button: position: fixed  -->
-    <button class="button2" @click="switchView">Create an account</button>  
+    <button class="button2" @click="switchView">Create an account</button>
   </form>
 </template>
 
