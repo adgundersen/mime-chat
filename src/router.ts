@@ -12,15 +12,15 @@ import { useAuth } from '@/modules/auth';
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
-    name: "splash",
-    component: Splash,
-    meta: { requiresAuth: false },
-  },
-  {
-    path: "/home",
     name: "home",
     component: Home,
     meta: { requiresAuth: true },
+  },
+  {
+    path: "/splash",
+    name: "splash",
+    component: Splash,
+    meta: { requiresAuth: false },
   },
   {
     path: "/login",

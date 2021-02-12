@@ -18,10 +18,10 @@
     <label for="checkbox">Remember Me</label> -->
 
     <!-- submit button; position: fixed -->
-    <button class="button" @click="submit">Submit</button>
+    <button class="button" @click.prevent="submit">Submit</button>
 
     <!-- back to login button: position: fixed  -->
-    <button class="button2" @click="switchView">Create an account</button>  
+    <button class="button2" @click.prevent="switchView">Create an account</button>  
   </form>
 </template>
 

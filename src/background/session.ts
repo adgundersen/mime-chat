@@ -35,12 +35,13 @@ const authSession = async (_event, payload: string | UserCreds | null): Promise<
 
         console.log('authenticating...');
 
-        backgroundMitt.on('auth-res', (res: string) => {
+        backgroundMitt.once('auth-res', (res: string) => {
 
             if (res === 'locked') {
                 reject(res);
             } else {
                 auth = true;
+                console.log(res);
                 resolve(res);
             }
 

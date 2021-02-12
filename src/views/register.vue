@@ -18,10 +18,10 @@
     </div>
 
     <!-- submit button; position: fixed -->
-    <button class="button" @click="submit">Submit</button>
+    <button class="button" @click.prevent="submit">Submit</button>
 
     <!-- back to login button: position: fixed  -->
-    <button class="button2" @click="switchView">Back to login</button>
+    <button class="button2" @click.prevent="switchView">Back to login</button>
   </div>
 </template>
 
