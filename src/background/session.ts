@@ -41,7 +41,6 @@ const authSession = async (_event, payload: string | UserCreds | null): Promise<
                 reject(res);
             } else {
                 auth = true;
-                console.log(res);
                 resolve(res);
             }
 
