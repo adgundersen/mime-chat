@@ -29,12 +29,8 @@
 
 <script lang="ts">
 import {
-  computed,
   defineComponent,
-  onErrorCaptured,
-  reactive,
   ref,
-  toRefs,
 } from "vue";
 import { useRouter } from "vue-router";
 import { useIpc } from "@/modules/ipc";
@@ -53,7 +49,7 @@ export default defineComponent({
     const password = ref("");
     const password2 = ref("");
 
-    const { invoke, data,} = useIpc("auth-user");
+    const { invoke, data,} = useIpc("auth-session");
     const { setToken } = useAuth();
     const router = useRouter();
 
@@ -86,7 +82,7 @@ export default defineComponent({
       if (validate()) {
           try {
               await invoke(payload);
-              setToken(data.value, true);
+              setToken(data.value);
               router.push({ name: "home" });
           } catch(e) {
               console.log('Failed to register.')

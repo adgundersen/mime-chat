@@ -21,7 +21,7 @@
     <button class="button" @click.prevent="submit">Submit</button>
 
     <!-- back to login button: position: fixed  -->
-    <button class="button2" @click.prevent="switchView">Create an account</button>  
+    <button class="button2" @click.prevent="switchView">Create an account</button>
   </form>
 </template>
 
@@ -45,9 +45,9 @@ export default defineComponent({
 
     const email = ref("");
     const password = ref("");
-    const rememberMe = ref(false);
+    const rememberMe = ref(true);
 
-    const {  data,  invoke  } = useIpc('auth-user');
+    const {  data,  invoke  } = useIpc('auth-session');
 
     const submit = async () => {
         const payload = {
@@ -57,8 +57,7 @@ export default defineComponent({
         };
         try {
             await invoke(payload);
-            console.log('testing incoke', data.value)
-            setToken(data.value, rememberMe.value);
+            setToken(data.value);
             router.push({ name: "home" });
         } catch(e){
             console.log('Error loging in.')
