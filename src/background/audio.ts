@@ -1,6 +1,6 @@
 "use strict";
 /* eslint @typescript-eslint/no-var-requires: "off" */
-import { sendMessage } from './session'
+import { sendAudio } from './session'
 const portAudio = require('naudiodon');
 
 let ia: typeof portAudio.AudioIO;
@@ -18,7 +18,7 @@ export const updateRecorder = (_event, record: boolean): void => {
   } else {
       ia.pause();
       const audio = processAudio(audioInput);
-      sendMessage(audio);
+      sendAudio(audio);
       audioInput = [];
   }
 }

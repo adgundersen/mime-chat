@@ -47,12 +47,10 @@ export default defineComponent({
     onMounted(() => {
 
         emitter.on("renderMessage", (payload: Message | undefined) => {
-          console.log('render ai message', payload)
           if (payload) renderArr.push(payload);
         });
 
         emitter.on("animateSend", async (message) => {
-            console.log('caught message to send', message);
             rendering.value = true;
             try {
                 await invoke(message);

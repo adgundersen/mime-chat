@@ -66,11 +66,9 @@ const receiveMessage = (message: string): void => {
     }
 
     const parsed: RenderMessage = JSON.parse(message);
-    console.log('received message', parsed);
     if (parsed.modifier === "sf") {
         backgroundMitt.emit('message-res', parsed);
     } else if  (parsed.modifier === "ai"){
-        console.log('ai message')
          backgroundMitt.emit('ipc-renderer', {
             endpoint: 'render-message',
             message: parsed
@@ -79,15 +77,17 @@ const receiveMessage = (message: string): void => {
 
 };
 
-export const sendMessage = (content: TextMessage | Buffer) => {
-    if (content instanceof Buffer) {
-        socket.send(content);
-    } else if (content) {
-        socket.send(JSON.stringify(content));
-    }
+export const sendAudio = async (content: Buffer) => {
+
+    const res = await asyncSend(null, content);
+
+     backgroundMitt.emit('ipc-renderer', {
+        endpoint: 'render-message',
+        message: res
+    });
 }
 
-const asyncSend = (_event, payload: any): Promise<RenderMessage> => {
+const asyncSend = (_event?, payload: TextMessage | Buffer): Promise<RenderMessage> => {
     return new Promise((resolve, reject) => {
 
         backgroundMitt.once('message-res', (res: RenderMessage) => {
@@ -95,11 +95,16 @@ const asyncSend = (_event, payload: any): Promise<RenderMessage> => {
             if (res.content) {
                 resolve(res);
             } else {
-                reject()
+                reject('ERROR: NO MESSAGE');
             }
 
         });
-        socket.send(JSON.stringify(payload));
+
+        if (payload instanceof Buffer) {
+            socket.send(payload);
+        } else if (payload) {
+            socket.send(JSON.stringify(payload));
+        }
     });
 
 }
