@@ -6,7 +6,7 @@ import useOffsetCalculator from './offsetCalculator';
  * handles visualization of view messages through
  * vue transition callbacks and anime-js animations
  */
-export default function useMessageVisualizer(): {
+export default function useMessageView(): {
     beforeEnter: VueTransitionCallback;
     enter: VueTransitionCallback;
     afterEnter: VueTransitionCallback;
