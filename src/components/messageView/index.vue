@@ -51,9 +51,9 @@ export default defineComponent({
 
       emitter.on("animateSend", async (message) => {
         try {
-            renderArr.push(message)
+          renderArr.push(message)
           // await invoke(message);
-          //renderArr.push(data.value);
+          // renderArr.push(data.value);
         } catch (e) {
           console.log("No response. Do not render.");
         }

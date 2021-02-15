@@ -19,10 +19,10 @@ export async function main() {
     });
 
     // Instantiate socket session with crimata-platorm.
-    if (!socket) initSession();
-    socket = true;
+    // if (!socket) initSession();
+    // socket = true;
 
     // Begin audio stream.
-    initRecorder();
+    // initRecorder();
 
 }

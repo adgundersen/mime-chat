@@ -27,8 +27,8 @@ export default defineComponent({
 
       const emittMessage = () => {
           console.log('testing')
-            counter.value++;
             emitter.emit('animateSend', Messages[counter.value])
+            counter.value++;
           }
           return {
                   emittMessage
