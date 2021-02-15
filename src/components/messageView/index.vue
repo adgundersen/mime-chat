@@ -41,12 +41,12 @@ export default defineComponent({
   setup() {
     const renderArr: Message[] = reactive([]);
     const { emitter } = useMitt();
-    const { data, invoke } = useIpc("async-message");
+    const { data, invoke } = useIpc("message");
 
     onMounted(() => {
       window.ipcRenderer.on("render-message", (event, payload) => {
         const message = payload.message;
-        if (message) renderArr.push(message);
+        if (message.content) renderArr.push(message);
       });
 
       emitter.on("animateSend", async (message) => {

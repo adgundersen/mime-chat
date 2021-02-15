@@ -68,24 +68,14 @@ const receiveMessage = (message: string): void => {
     const parsed: RenderMessage = JSON.parse(message);
     if (parsed.modifier === "sf") {
         backgroundMitt.emit('message-res', parsed);
-    } else if  (parsed.modifier === "ai"){
-         backgroundMitt.emit('ipc-renderer', {
+    } else if (parsed.modifier === "ai") {
+        backgroundMitt.emit('ipc-renderer', {
             endpoint: 'render-message',
             message: parsed
         });
     }
 
 };
-
-export const sendAudio = async (content: Buffer) => {
-
-    const res = await asyncSend(null, content);
-
-     backgroundMitt.emit('ipc-renderer', {
-        endpoint: 'render-message',
-        message: res
-    });
-}
 
 const asyncSend = (_event?, payload: TextMessage | Buffer): Promise<RenderMessage> => {
     return new Promise((resolve, reject) => {
@@ -109,6 +99,16 @@ const asyncSend = (_event?, payload: TextMessage | Buffer): Promise<RenderMessag
 
 }
 
+export const sendAudio = async (content: Buffer) => {
+
+    const res = await asyncSend(null, content);
+
+    backgroundMitt.emit('ipc-renderer', {
+        endpoint: 'render-message',
+        message: res
+    });
+}
+
 // Run every time we want to connect to backend.
 export const initSession = () => {
 
@@ -129,8 +129,8 @@ export const initSession = () => {
     ipcMain.handle('auth-session', authSession);
 
     // handle renderer send-message event
-    ipcMain.removeHandler('async-message'); // avoid setting duplicate handlers
-    ipcMain.handle('async-message', asyncSend);
+    ipcMain.removeHandler('message'); // avoid setting duplicate handlers
+    ipcMain.handle('message', asyncSend);
 
     // Connect to the backend.
     socket.on('open', () => {
