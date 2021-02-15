@@ -14,11 +14,26 @@
 <script lang="ts">
 import MessageView from "@/components/messageView/index.vue";
 import TextAudioInput from "@/components/taInput/index.vue";
-import { defineComponent } from "vue";
+import { defineComponent, ref } from "vue";
+import {Messages} from './mockMessages';
+import useMitt from "@/modules/mitt";
 
 export default defineComponent({
   name: "Messenger",
   components: { MessageView, TextAudioInput },
+  setup() {
+     const { emitter } = useMitt();
+     const counter = ref(0);
+
+      const emittMessage = () => {
+          console.log('testing')
+            counter.value++;
+            emitter.emit('animateSend', Messages[counter.value])
+          }
+          return {
+                  emittMessage
+              }
+  }
 });
 </script>
 

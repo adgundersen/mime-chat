@@ -55,12 +55,7 @@ export default function useMessageView(): {
         if (el) {
             if (shift) {
 
-                console.log(messageOffset.y)
-                if (messageOffset.y < 445 && messageOffset.y < 500) {
-                    shiftOffset -= 15;
-                } else {
-                    shiftOffset -= el.getBBox().height + messagePadding;
-                }
+                shiftOffset -= el.getBBox().height + messagePadding;
             }
             animateMessage(el);
         }
