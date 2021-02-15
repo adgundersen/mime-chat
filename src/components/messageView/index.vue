@@ -4,13 +4,12 @@
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     :viewBox="scrollView"
+    id="test"
   >
-    <g id="messageView" transform="translate(0, 5)">
+    <g id="messageView" transform="translate(0, 20)">
       <g
         v-for="(item, index) in renderArr"
         :key="index"
-        class="messageList"
-        transform="translate(0, 25)"
         preserverAspectRatio="none"
       >
         <transition
@@ -31,7 +30,7 @@ import useMessageView from "./viewDetails/visualizer";
 import useScrollView from "@/modules/scrollView";
 import TextBubble from "@/components/textBubble/index.vue";
 import { Message } from "@/types/message/index";
-import { defineComponent, reactive, onMounted, onUnmounted } from "vue";
+import { defineComponent, reactive, onMounted, onUnmounted, watch, ref, computed } from "vue";
 import useMitt from "@/modules/mitt";
 import { useIpc } from "@/modules/ipc";
 
@@ -51,9 +50,9 @@ export default defineComponent({
 
       emitter.on("animateSend", async (message) => {
         try {
-          renderArr.push(message)
-          // await invoke(message);
-          // renderArr.push(data.value);
+          // renderArr.push(message)
+          await invoke(message);
+          renderArr.push(data.value);
         } catch (e) {
           console.log("No response. Do not render.");
         }
@@ -80,13 +79,3 @@ export default defineComponent({
   },
 });
 </script>
-
-<style lang="scss" scoped>
-svg {
-  height: 1%;
-  overflow: hidden;
-}
-#messageRenderer {
-  margin: 0;
-}
-</style>

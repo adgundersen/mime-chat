@@ -7,60 +7,62 @@ import { VueTransitionCallback } from '@/types/vue3/vueTransitionCallback/index'
 import useMessageViewAnims from "./anime";
 import useOffsetCalculator from './offsetCalculator';
 
-export default function useMessageView(): {
-    beforeEnter: VueTransitionCallback;
-    enter: VueTransitionCallback;
-    afterEnter: VueTransitionCallback;
-} {
-    // uses offsetCalculator logic and renderer animations
+const wH = 500; // window Height
+const vP = 10;  // view padding
+const mP = 15;  // message padding
+let mH: number; // message Height
+let vH: number; // view Height
+let vB: number; // view Bottom Bound
+let message: HTMLElement | null;
+let messageOffset = { x: 0, y: 0 };
+let shift = false;
+let beforeEnterVH: number;
+let messageView: SVGGElement;
+
+export default function useMessageView() {
     const { calculateMessageOffsets } = useOffsetCalculator();
     const { shiftAnimate, stackAnimate } = useMessageViewAnims();
 
-    const messagePadding = 15;
-    let messageList: NodeList;
-    let message: HTMLElement | null;
-    let messageOffset = { x: 0, y: 0 };
-    let shift = false;
-    let shiftOffset = 0;
-
-    // animates message item to 'enter' renderView
     const animateMessage = (el: SVGGElement): void => {
 
-        const transform = {
-            initialTranslate: `translate(${messageOffset.x} ${messageOffset.y})`,
-            finalTranslate: `translate(${messageOffset.x} ${messageOffset.y})`
+        const elTransform = `translate(${messageOffset.x} ${messageOffset.y})`;
+        const viewTransform = `translate(0 ${-vB})`;
+
+        if (shift) {
+            shiftAnimate(el, elTransform, messageView, viewTransform);
+        } else {
+            stackAnimate(el, elTransform)
         }
-        shift ? shiftAnimate(el, transform, shiftOffset, messageList) : stackAnimate(el, transform);
+
     }
 
     const beforeEnter: VueTransitionCallback = () => {
-        const queryResult = document.querySelectorAll(".messageList");
-        console.log(queryResult)
-        if (queryResult.length) messageList = queryResult;
+        // query DOM for messageView element
+        const messageViewQuery = document.querySelectorAll("#messageView");
+        messageView = messageViewQuery[0] as SVGGElement;
+        if (messageViewQuery){
+            beforeEnterVH = messageView.getBBox().height;
+        }
     }
 
     const enter: VueTransitionCallback = (el) => {
-        // query DOM for latest message as soon as it enters
+        // query DOM for latest message
         if (el) {
             message = document.getElementById(el.id);
         }
     }
 
-    const afterEnter: VueTransitionCallback = (el) => {
-        // get message positioning & shift state before animating
-        if (message) {
-            messageOffset = calculateMessageOffsets(message);
-            shift = messageOffset.y > 400 ? true : false;
-        }
+    const afterEnter: VueTransitionCallback = async (el) => {
+
+        if (message) messageOffset = calculateMessageOffsets(message);
+
         if (el) {
-            if (shift) {
-                shiftOffset -= el.getBBox().height + messagePadding;
-                // if (messageOffset.y < 445) {
-                //     shiftOffset -= 15;
-                // } else {
-                //     shiftOffset -= el.getBBox().height + messagePadding;
-                // }
-            }
+            // calculate message & view heights, as well as view bottom bound
+            mH = el.getBoundingClientRect().height;
+            vH = mH + beforeEnterVH + mP;
+            vB = Math.abs(vH - wH) + vP;
+
+            shift = vH > wH ? true : false;
             animateMessage(el);
         }
     }
@@ -68,6 +70,6 @@ export default function useMessageView(): {
     return {
         beforeEnter,
         enter,
-        afterEnter
+        afterEnter,
     };
 }

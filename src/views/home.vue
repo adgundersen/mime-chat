@@ -4,7 +4,6 @@
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
-    @click="emittMessage"
   >
     <MessageView />
     <TextAudioInput />
@@ -26,7 +25,6 @@ export default defineComponent({
      const counter = ref(0);
 
       const emittMessage = () => {
-          console.log('testing')
             emitter.emit('animateSend', Messages[counter.value])
             counter.value++;
           }
