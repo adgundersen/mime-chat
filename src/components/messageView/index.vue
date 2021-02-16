@@ -38,7 +38,7 @@ export default defineComponent({
     const renderArr: Message[] = reactive([]);
     const renderQ = new Queue();
 
-    const { data, invoke } = useIpc("message");
+    const { invoke } = useIpc("message");
     const { beforeEnter, enter, afterEnter, rendering } = useTransitions();
     const { scrollView } = useScrollView({
       targetId: "messageView",
@@ -67,8 +67,8 @@ export default defineComponent({
 
       emitter.on("user-message", async (message) => {
         try {
-          await invoke(message);
-          render(data.value)
+          const res = await invoke(message);
+          render(res)
         } catch (e) {
           console.log("No response. Do not render.");
         }
