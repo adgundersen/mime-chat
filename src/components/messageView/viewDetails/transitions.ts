@@ -19,7 +19,7 @@ let shift = false;
 let beforeEnterVH: number;
 let messageView: SVGGElement;
 
-export default function useMessageView() {
+export default function useTransitions() {
     const { calculateMessageOffsets } = useOffsetCalculator();
     const { shiftAnimate, stackAnimate } = useMessageViewAnims();
 
@@ -40,7 +40,7 @@ export default function useMessageView() {
         // query DOM for messageView element
         const messageViewQuery = document.querySelectorAll("#messageView");
         messageView = messageViewQuery[0] as SVGGElement;
-        if (messageViewQuery){
+        if (messageViewQuery) {
             beforeEnterVH = messageView.getBBox().height;
         }
     }

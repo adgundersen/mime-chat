@@ -7,11 +7,7 @@
     id="test"
   >
     <g id="messageView" transform="translate(0, 20)">
-      <g
-        v-for="(item, index) in renderArr"
-        :key="index"
-        preserverAspectRatio="none"
-      >
+      <g v-for="(item, index) in renderArr" :key="index" preserverAspectRatio="none">
         <transition
           appear
           v-on:before-appear="beforeEnter"
@@ -26,11 +22,11 @@
 </template>
 
 <script lang="ts">
-import useMessageView from "./viewDetails/visualizer";
+import useTransitions from "./viewDetails/transitions";
 import useScrollView from "@/modules/scrollView";
 import TextBubble from "@/components/textBubble/index.vue";
 import { Message } from "@/types/message/index";
-import { defineComponent, reactive, onMounted, onUnmounted, watch, ref, computed } from "vue";
+import { defineComponent, reactive, onMounted, onUnmounted } from "vue";
 import useMitt from "@/modules/mitt";
 import { useIpc } from "@/modules/ipc";
 
@@ -64,7 +60,7 @@ export default defineComponent({
       emitter.all.clear();
     });
 
-    const { beforeEnter, enter, afterEnter } = useMessageView();
+    const { beforeEnter, enter, afterEnter } = useTransitions();
     const { scrollView } = useScrollView({
       targetId: "messageView",
     });
