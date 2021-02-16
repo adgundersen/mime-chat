@@ -29,7 +29,7 @@ export default function useInputController() {
             audio: 0,
             text: input
         };
-        emitter.emit("animateSend", message);
+        emitter.emit("user-message", message);
     }
 
     const { visualizeStreamAsPaths, expandBubble } = useAudioVisualizer(visualizeStream);
@@ -39,14 +39,8 @@ export default function useInputController() {
     // stops stream recording on space key up
     function keyupHandler(e: any) {
         if (e.key === " " && visualizeStream.value) {
-            console.log("stop recording");
 
             post(false);
-            // window.postMessage({
-            //     myTypeField: 'update-recorder',
-            //     record: false
-            // }, '*')
-
             visualizeStream.value = false;
             paths.value = []
             audioBubbleWidth.value = 10;
@@ -75,15 +69,8 @@ export default function useInputController() {
             return;
         }
         if (input === " " && visualizeStream.value === false) {
-            console.log("record MediaStream");
             visualizeStream.value = true;
-
             post(true);
-            // window.postMessage({
-            //     myTypeField: 'update-recorder',
-            //     record: true
-            // }, '*')
-
             expandBubble(audioBubbleWidth);
             visualizeStreamAsPaths(stream, paths, audioBubbleWidth);
             return;

@@ -4,7 +4,6 @@
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     :viewBox="scrollView"
-    id="test"
   >
     <g id="messageView" transform="translate(0, 20)">
       <g v-for="(item, index) in renderArr" :key="index" preserverAspectRatio="none">
@@ -22,33 +21,54 @@
 </template>
 
 <script lang="ts">
-import useTransitions from "./viewDetails/transitions";
-import useScrollView from "@/modules/scrollView";
 import TextBubble from "@/components/textBubble/index.vue";
 import { Message } from "@/types/message/index";
-import { defineComponent, reactive, onMounted, onUnmounted } from "vue";
+import useTransitions from "./viewDetails/transitions";
+import useScrollView from "@/modules/scrollView";
 import useMitt from "@/modules/mitt";
 import { useIpc } from "@/modules/ipc";
+import { Queue } from '@/modules/queue';
+import { defineComponent, reactive, onMounted, onUnmounted, watch } from "vue";
 
 export default defineComponent({
   name: "MessageView",
   components: { TextBubble },
   setup() {
-    const renderArr: Message[] = reactive([]);
     const { emitter } = useMitt();
+    const renderArr: Message[] = reactive([]);
+    const renderQ = new Queue();
+
     const { data, invoke } = useIpc("message");
+    const { beforeEnter, enter, afterEnter, rendering } = useTransitions();
+    const { scrollView } = useScrollView({
+      targetId: "messageView",
+    });
+
+    const render = (m: Message) => {
+      if (rendering.value) {
+        renderQ.enqueue(m);
+      } else {
+        renderArr.push(m);
+      }
+    }
+
+    watch(rendering, (rendering, _prevRendering) => {
+      if (!rendering) {
+          const m = renderQ.dequeue() as Message | null;
+          if (m) renderArr.push(m);
+      }
+    })
 
     onMounted(() => {
       window.ipcRenderer.on("render-message", (event, payload) => {
-        const message = payload.message;
-        if (message.content) renderArr.push(message);
+        const m = payload.message;
+        if (m.content) render(m);
       });
 
-      emitter.on("animateSend", async (message) => {
+      emitter.on("user-message", async (message) => {
         try {
-          // renderArr.push(message)
           await invoke(message);
-          renderArr.push(data.value);
+          render(data.value)
         } catch (e) {
           console.log("No response. Do not render.");
         }
@@ -58,11 +78,6 @@ export default defineComponent({
     onUnmounted(() => {
       window.ipcRenderer.removeAllListeners("render-message");
       emitter.all.clear();
-    });
-
-    const { beforeEnter, enter, afterEnter } = useTransitions();
-    const { scrollView } = useScrollView({
-      targetId: "messageView",
     });
 
     return {

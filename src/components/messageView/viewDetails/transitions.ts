@@ -1,11 +1,18 @@
 /**
- * handles visualization of view messages through
- * vue transition callbacks and anime-js animations
+ * Do stuff before, on, and after message enters the view.
+ * Rendering Process consists of the execution of the above 
+ * mentioned callbacks followed by the shift or stack animation. 
+ * The animation called depends on the height of the message view 
+ * relative to the window height. Additionally, the animation will
+ * always be called on the after enter callback, after all the neccesary 
+ * calculations have been completed. While all of this is hapenning,
+ * the rendering state is updated throughout the process.
  */
 
 import { VueTransitionCallback } from '@/types/vue3/vueTransitionCallback/index';
 import useMessageViewAnims from "./anime";
 import useOffsetCalculator from './offsetCalculator';
+import { ref } from 'vue';
 
 const wH = 500; // window Height
 const vP = 10;  // view padding
@@ -22,21 +29,23 @@ let messageView: SVGGElement;
 export default function useTransitions() {
     const { calculateMessageOffsets } = useOffsetCalculator();
     const { shiftAnimate, stackAnimate } = useMessageViewAnims();
+    const rendering = ref(false);
 
-    const animateMessage = (el: SVGGElement): void => {
+    const animateMessage = async (el: SVGGElement) => {
 
         const elTransform = `translate(${messageOffset.x} ${messageOffset.y})`;
         const viewTransform = `translate(0 ${-vB})`;
 
         if (shift) {
-            shiftAnimate(el, elTransform, messageView, viewTransform);
+            await shiftAnimate(el, elTransform, messageView, viewTransform);
         } else {
-            stackAnimate(el, elTransform)
+            await stackAnimate(el, elTransform)
         }
-
+        rendering.value = false;
     }
 
     const beforeEnter: VueTransitionCallback = () => {
+        rendering.value = true;
         // query DOM for messageView element
         const messageViewQuery = document.querySelectorAll("#messageView");
         messageView = messageViewQuery[0] as SVGGElement;
@@ -52,7 +61,7 @@ export default function useTransitions() {
         }
     }
 
-    const afterEnter: VueTransitionCallback = async (el) => {
+    const afterEnter: VueTransitionCallback = (el) => {
 
         if (message) messageOffset = calculateMessageOffsets(message);
 
@@ -71,5 +80,6 @@ export default function useTransitions() {
         beforeEnter,
         enter,
         afterEnter,
+        rendering
     };
 }
