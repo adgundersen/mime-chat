@@ -1,5 +1,9 @@
+"use strict";
+/* eslint @typescript-eslint/no-var-requires: "off" */
+import { sendAudio } from './session'
 const portAudio = require('naudiodon');
 
+let ia: typeof portAudio.AudioIO;
 let audioInput: string[] = [];
 
 function processAudio(audioInput: Array<string>): Buffer {
@@ -8,42 +12,39 @@ function processAudio(audioInput: Array<string>): Buffer {
     return  Buffer.from(audio, "base64");
 }
 
-
-const updateRecorder = async (Event: any, record: boolean): void => {
+export const updateRecorder = (_event, record: boolean): void => {
   if (record) {
       ia.resume();
   } else {
       ia.pause();
       const audio = processAudio(audioInput);
-      // emmit ws event with audio
-      // sendAudio(audio);
+      sendAudio(audio);
       audioInput = [];
   }
 }
 
+export const initRecorder = () => {
 
-const ia = new portAudio.AudioIO({
-  inOptions: {
-    channelCount: 1,
-    sampleFormat: 16,
-    sampleRate: 16000,
-    deviceId: -1,
-    closeOnError: false,
-  }
-});
-ia.setEncoding('base64');
-ia.start();
-ia.pause();
-ia.on('error', (e: Error) => {
-    console.log('Error recording audio', + e);
-});
-ia.on('data', (chunk: string) => {
-  audioInput.push(chunk);
-});
-
-export function useIA() {
-    return {
-        ia,
-        processAudio
+    if (!ia) {
+        ia = new portAudio.AudioIO({
+          inOptions: {
+            channelCount: 1,
+            sampleFormat: 16,
+            sampleRate: 16000,
+            deviceId: -1,
+            closeOnError: false,
+          }
+        });
+        ia.setEncoding('base64');
+        ia.start();
+        ia.pause();
+        ia.on('error', (e: Error) => {
+            console.log('Error recording audio', + e);
+        });
+        ia.on('data', (chunk: string) => {
+          audioInput.push(chunk);
+        });
     }
 }
+
+

@@ -1,7 +1,7 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 
 /**
- * handles visualization of view messages through 
+ * handles visualization of view messages through
  * vue transition callbacks and anime-js animations
  */
 export default function useScrollView({ targetId }: { targetId: string }) {

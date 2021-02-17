@@ -49,7 +49,7 @@ export default function useComputedBubble(m: string, id: string) {
     }
 
     const startingOffset = computed(() => {
-        const parentView = document.getElementById('messageVisualizer');
+        const parentView = document.getElementById('messageView');
         if (parentView) {
             const rect = parentView.getBoundingClientRect();
             let Y = 600;

@@ -5,6 +5,7 @@ import {
   RouteRecordRaw
 } from "vue-router";
 import Home from "@/views/home.vue";
+import Splash from "@/views/splash.vue";
 import { useAuth } from '@/modules/auth';
 
 // Define the routes (/*) for the app here.
@@ -14,6 +15,14 @@ const routes: Array<RouteRecordRaw> = [
     name: "home",
     component: Home,
     meta: { requiresAuth: true },
+  },
+  {
+    path: "/splash",
+    name: "splash",
+    component: Splash,
+    meta: {
+        requiresAuth: false
+    },
   },
   {
     path: "/login",
@@ -34,14 +43,19 @@ const router = createRouter({
   routes
 });
 
+// route auth check
 router.beforeEach((to, from, next) => {
   const { accessToken } = useAuth();
 
   // Not logged into a guarded route?
-  if (to.meta.requiresAuth && !accessToken?.value) next({ name: 'login' });
+  if (to.meta.requiresAuth && !accessToken.value) {
+      next({ name: 'login' })
+  }
 
   // Logged in for an auth route
-  else if ((to.name == 'login' || to.name == 'register') && accessToken!.value) next({ name: 'home' });
+  else if ((to.name == 'login' || to.name == 'register') && accessToken.value){
+      next({ name: 'home' });
+  }
 
   // Carry On...
   else next();

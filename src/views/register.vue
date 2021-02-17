@@ -6,42 +6,40 @@
     </div>
 
     <!-- username and password forms -->
-    <div id="registerBox">
+    <form id="registerBox" @submit.prevent="submit">
       <!-- username -->
-      <input class="input" type="text" v-model="email" placeholder="email" />
+      <input class="input" type="text" v-model="email" placeholder="email" required/>
 
       <!-- password -->
-      <input class="input" type="password" v-model="password" placeholder="Password" />
+      <input class="input" type="password" v-model="password" placeholder="Password" required/>
 
-      <!-- firstName -->
-      <input class="input" type="text" v-model="password2" placeholder="Re-enter password" />
-    </div>
+      <!-- re-enter passoword -->
+      <input class="input" type="password" v-model="password2" placeholder="Re-enter password" required/>
 
-    <!-- submit button; position: fixed -->
-    <button class="button" @click="submit">Submit</button>
+      <!-- submit button; position: fixed -->
+      <button class="button" type="submit">Submit</button>
+
+    </form>
 
     <!-- back to login button: position: fixed  -->
-    <button class="button2" @click="switchView">Back to login</button>
+    <button class="button2" @click.prevent="switchView">Back to login</button>
+
   </div>
 </template>
 
 <script lang="ts">
 import {
-  computed,
   defineComponent,
-  onErrorCaptured,
-  reactive,
   ref,
-  toRefs,
 } from "vue";
 import { useRouter } from "vue-router";
 import { useIpc } from "@/modules/ipc";
 import { useAuth } from "@/modules/auth";
 
 interface RegisterPayload {
-  request?: string;
-  email?: string;
-  password?: string;
+  request: string;
+  email: string;
+  password: string;
 }
 
 export default defineComponent({
@@ -49,25 +47,46 @@ export default defineComponent({
   setup() {
     const email = ref("");
     const password = ref("");
-    const rememberMe = ref("");
+    const password2 = ref("");
 
-    const { invoke, data,} = useIpc("auth-user");
+    const { invoke, data,} = useIpc("auth-session");
     const { setToken } = useAuth();
     const router = useRouter();
 
-    const payload: RegisterPayload = {
-      request: "register",
-      email: email.value,
-      password: password.value,
-    };
+    const re = /^(([^<>()\[\]\.,;:\s@\"]+(\.[^<>()\[\]\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()[\]\.,;:\s@\"]+\.)+[^<>()[\]\.,;:\s@\"]{2,})$/i;
+
+    const passwordMatch = () => {
+        let match = false;
+        if (password.value == password2.value) {
+            match = true;
+        }
+        return match;
+    }
+
+    const validate = () => {
+       let valid = false;
+       if (re.test(email.value) && passwordMatch()) {
+              valid = true;
+       }
+       return valid;
+    }
 
     const submit = async () => {
-      try {
-          await invoke(payload);
-          setToken(data.value, true);
-          router.push({ name: "home" });
-      } catch(e) {
-          console.log('Failed to register.')
+
+      const payload: RegisterPayload = {
+        request: "register",
+        email: email.value,
+        password: password.value,
+      };
+
+      if (validate()) {
+          try {
+              await invoke(payload);
+              setToken(data.value);
+              router.push({ name: "home" });
+          } catch(e) {
+              console.log('Failed to register.')
+          }
       }
     };
 
@@ -78,6 +97,7 @@ export default defineComponent({
     return {
       email,
       password,
+      password2,
       switchView,
       submit,
     };

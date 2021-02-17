@@ -9,7 +9,7 @@ export default function useOffsetCalculator() {
     let previousMessageHeight = 0;
     const messagePadding = 15;
 
-    function calculateX(message: HTMLElement): void {
+    function calculateX(message: HTMLElement| SVGGElement): void {
         const computedQuery = window.getComputedStyle(message);
         const matrix = new WebKitCSSMatrix(computedQuery.webkitTransform);
         xOffset.value = matrix.m41;
