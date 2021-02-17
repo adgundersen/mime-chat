@@ -8,10 +8,10 @@ wss.on("connection", function connection(ws, req) {
   ws.on("message", function incoming(message) {
 
     console.log(message)
-      if (message === 'no-token' || message === 'undefined') {
-          console.log('no token to authenticate');
-          ws.send('locked');
-      }
+    if (message === 'no-token' || message === 'undefined') {
+      console.log('no token to authenticate');
+      ws.send('success');
+    }
 
   });
 
