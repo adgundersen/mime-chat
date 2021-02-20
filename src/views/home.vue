@@ -22,11 +22,11 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
-#messenger {
-  width: 350px;
-  height: 500px;
-  background-color: #e6e6e6;
-  box-shadow: 0px 3px 10px 0px rgba(0, 0, 0, 0.3);
-  // border-radius: 20px;
-}
+
+  #messenger {
+    width: 350px;
+    height: 500px;
+    background-color: #e6e6e6;
+  }
+
 </style>
