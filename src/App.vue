@@ -3,15 +3,13 @@
 
     <button class="titlebar">
 
-      <!-- Menu -->
-      <span class="menu">
-        <button class="menuButton exitButton"></button>
-        <button class="menuButton minimizeButton"></button>
-      </span>
-
     </button>
 
-
+        <!-- Menu -->
+    <span class="menu">
+      <button class="menuButton exitButton"></button>
+      <button class="menuButton minimizeButton"></button>
+    </span>
 
     <!-- Windows -->
     <router-view/>
@@ -27,7 +25,6 @@
   }
 
   #app {
-    font-family: Avenir, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
@@ -43,15 +40,15 @@
   .titlebar {
     position: fixed;
 
-    display: flex;
-
     width: 100vw;
     height: 54px;
 
     -webkit-user-select: none;
     -webkit-app-region: drag;
 
-    background-color: #EBEBEB;
+    background-color: red;
+
+    opacity: 0.0;
 
     border: none;
     outline:none;
@@ -59,7 +56,8 @@
   }
 
   .menu {
-    margin-left: 13px;
+    position: fixed;
+    margin-left: 20px;
     margin-top: 20px;
   }
 

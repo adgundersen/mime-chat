@@ -4,6 +4,7 @@
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
+    @click="emittMessage"
   >
     <MessageView />
     <TextAudioInput />
@@ -11,6 +12,7 @@
 </template>
 
 <script lang="ts">
+
 import MessageView from "@/components/messageView/index.vue";
 import TextAudioInput from "@/components/taInput/index.vue";
 import { defineComponent } from "vue";
@@ -24,9 +26,9 @@ export default defineComponent({
 <style lang="scss" scoped>
 
   #messenger {
-    width: 350px;
-    height: 500px;
-    background-color: #e6e6e6;
+    width: 100vw;
+    height: 100vh;
+    background-color: #EBEBEB;
   }
 
 </style>
