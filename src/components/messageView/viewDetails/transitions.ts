@@ -33,9 +33,12 @@ export default function useTransitions() {
 
     const animateMessage = async (el: SVGGElement) => {
 
+        // Where the message gets translated to.
         const elTransform = `translate(${messageOffset.x} ${messageOffset.y})`;
+
         const viewTransform = `translate(0 ${-vB})`;
 
+        // Shift of view height > window height.
         if (shift) {
             await shiftAnimate(el, elTransform, messageView, viewTransform);
         } else {
@@ -44,6 +47,7 @@ export default function useTransitions() {
         rendering.value = false;
     }
 
+    // Get height of messageView.
     const beforeEnter: VueTransitionCallback = () => {
         rendering.value = true;
         // query DOM for messageView element

@@ -6,6 +6,7 @@ import { computed, onMounted, ref } from "vue";
 export default function useComputedBubble(m: string, id: string) {
     const x = ref(0)
     const paddingLeft = 30;
+
     const winW = 350;
     const messageWidth = ref(0);
     const messageMarginTop = 75;
@@ -39,7 +40,7 @@ export default function useComputedBubble(m: string, id: string) {
     const calculateXoffset = async () => {
         switch (m) {
             case "sf":
-                x.value = winW - messageWidth.value - selfMessageMarginRight;
+                x.value = 800 - messageWidth.value - selfMessageMarginRight;
                 break;
             default:
                 x.value = paddingLeft;

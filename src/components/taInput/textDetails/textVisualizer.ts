@@ -50,8 +50,13 @@ export default function useTextVisualizer(input: Ref<string>) {
         return `calc(50% - ${inputWidth.value / 2})`;
     });
 
+    const textInputYoffset = computed(() => {
+        return `calc(97% - ${inputHeight.value})`;
+    });
+
     return {
         textInputXoffset,
+        textInputYoffset,
         renderTextInput
     }
 }
