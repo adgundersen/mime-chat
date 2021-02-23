@@ -5,7 +5,7 @@ import { ref } from "vue";
 export default function useOffsetCalculator() {
     const xOffset = ref(0);
     const yOffset = ref(0);
-    const firstChildMarginTop = 0;
+    const firstChildMarginTop = 45;
     let previousMessageHeight = 0;
     const messagePadding = 15;
 

@@ -1,17 +1,33 @@
 <template>
-  <audio-stream v-if="visualizeStream" :bubbleWidth="audioBubbleWidth" :paths="paths" />
-  <text-input v-else :input="input" :textXoffset="textInputXoffset" />
+
+  <!-- render audio or text input-->
+  <AudioStream 
+    v-if="visualizeStream" 
+    :bubbleWidth="audioBubbleWidth" 
+    :paths="paths" 
+  />
+
+  <TextInput 
+    v-else 
+    :input="input" 
+    :textXoffset="textInputXoffset"
+    :textYoffset="textInputYoffset"
+  />
+
 </template>
 
 <script lang="ts">
-// input child components
+
+// import child components
 import TextInput from "./textDetails/text.vue";
 import AudioStream from "./audioDetails/audio.vue";
 
 import useInputController from "./inputController";
 
 import { defineComponent } from "vue";
+
 export default defineComponent({
+  
   name: "TextAudioInput",
   components: { TextInput, AudioStream },
   setup() {
@@ -24,14 +40,20 @@ export default defineComponent({
     const {
       input,
       visualizeStream,
+
       textInputXoffset,
+      textInputYoffset,
+
       audioBubbleWidth,
       paths,
     } = useInputController();
 
     return {
       input,
+      
       textInputXoffset,
+      textInputYoffset,
+
       visualizeStream,
       audioBubbleWidth,
       paths,

@@ -1,7 +1,7 @@
 <template>
   <g :id="item.id" :class="item.modifier" :transform="startingOffset">
     <rect ref="messageRect" x="30" y="10" width="196" height="63" rx="10" :fill="bubbleFill" />
-    <text font-size="14" font-family="SF Pro" ref="messageText" :fill="textFill">
+    <text font-size="14" font-family="SF Pro Text" ref="messageText" :fill="textFill">
       <tspan dy="16" x="0" v-for="(item, index) in textArr" :key="index">{{ item }}</tspan>
     </text>
     <g :transform="signatureTranslate">
