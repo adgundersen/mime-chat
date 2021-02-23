@@ -1,50 +1,104 @@
-"use strict";
 /* eslint @typescript-eslint/no-var-requires: "off" */
+
+"use strict";
+
 import { sendAudio } from './session'
 const portAudio = require('naudiodon');
 
-let ia: typeof portAudio.AudioIO;
-let audioInput: string[] = [];
-
-function processAudio(audioInput: Array<string>): Buffer {
-    let audio = '';
-    audioInput.forEach(chunk => audio += chunk);
-    return  Buffer.from(audio, "base64");
+let ai: typeof portAudio.AudioIO;
+let ao: typeof portAudio.AudioIO;
+let audioInput: Buffer[] = [];
+const encoding = "base64";
+const audioOptions = {
+    channelCount: 1,
+    sampleFormat: 16,
+    sampleRate: 16000,
+    deviceId: -1,
+    closeOnError: false,
 }
 
-export const updateRecorder = (_event, record: boolean): void => {
-  if (record) {
-      ia.resume();
-  } else {
-      ia.pause();
-      const audio = processAudio(audioInput);
-      sendAudio(audio);
-      audioInput = [];
+// run every time the main function launches.
+export const initAudioIO = () => {
+  // init portAudio readable stream once.
+  if (!ai) {
+    ai = new portAudio.AudioIO({ inOptions: audioOptions });
+
+    // base64 encoding needed for google speech to text.
+    ai.setEncoding(encoding);
+
+    // pause the portAudio data flow as soon as stream is initiated.
+    ai.start();
+    ai.pause();
+
+    ai.on('error', (e: Error) => {
+      console.log('Error recording audio', + e);
+    });
+    ai.on('data', (chunk: string) => {
+      // turn string base64 data into buffer object.
+      audioInput.push(Buffer.from(chunk, encoding));
+    });
+  }
+
+  // init portAudio writable stream once.
+  if (!ao) {
+      ao = new portAudio.AudioIO({ outOptions: audioOptions });
+      ao.start();
   }
 }
 
-export const initRecorder = () => {
-
-    if (!ia) {
-        ia = new portAudio.AudioIO({
-          inOptions: {
-            channelCount: 1,
-            sampleFormat: 16,
-            sampleRate: 16000,
-            deviceId: -1,
-            closeOnError: false,
-          }
-        });
-        ia.setEncoding('base64');
-        ia.start();
-        ia.pause();
-        ia.on('error', (e: Error) => {
-            console.log('Error recording audio', + e);
-        });
-        ia.on('data', (chunk: string) => {
-          audioInput.push(chunk);
-        });
+// run this function on space bar key up and down.
+export const updateRecorder = (_event, record: boolean): void => {
+    if (record) {
+        // resume mic data flow on space bar key down.
+        ai.resume();
+    } else {
+        // stop mic data flow on space bar key up.
+        ai.pause();
+        sendAudio(Buffer.concat(audioInput));
+        audioInput = [];
     }
 }
 
+// play audio buffers.
+export const play = (input: Array<Buffer>) => {
+    let i = 0;
+    // format buffers into half their size to account for writable highwaterMark.
+    const audio = bufSplit(input);
+    // call this fuction after last audio chunk has been written.
+    const callback = () => {
+        // TODO: clear portAudio writable buffer on write end.
+    }
+    write();
+    // iterate through audio array and write buffers to portAudio writable.
+    function write() {
+        let chunk: Buffer;
+        let ok = true;
+        do {
+            chunk = audio[i];
+            if (i === audio.length - 1) {
+                // write last chunk.
+                ao.write(chunk, null, callback);
+            } else {
+                // check for backpreassure.
+                ok = ao.write(chunk, null);
+            }
+            i++;
+        } while (i < audio.length && ok);
 
+        if (i < audio.length) {
+            // Had to stop early!
+            // Write some more once it drains.
+            ao.once('drain', write);
+        }
+    }
+}
+
+// utility function used by play func
+function bufSplit(input: Array<Buffer>): Array<Buffer> {
+    let result: Buffer[] = [];
+    input.forEach((b: Buffer) => {
+        // split buffer into two.
+        result.push(b.slice(0, b.length / 2), b.slice(b.length / 2, b.length));
+    });
+    return result;
+}

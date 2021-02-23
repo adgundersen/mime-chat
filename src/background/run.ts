@@ -2,7 +2,7 @@
 
 import { createWindow } from './window';
 import { initSession } from './session';
-import { initRecorder } from './audio';
+import { initAudioIO } from './audio';
 
 let socket = false;
 
@@ -23,6 +23,6 @@ export async function main() {
     socket = true;
 
     // Begin audio stream.
-    // initRecorder();
+    initAudioIO();
 
 }

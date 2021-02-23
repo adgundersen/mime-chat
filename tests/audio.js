@@ -50,43 +50,90 @@ const ia = new portAudio.AudioIO({
     sampleRate: 16000,
     deviceId: -1,
     closeOnError: false,
-  }
+  },
 });
-ia.setEncoding('base64');
+// ia.setEncoding('base64');
 ia.start();
 ia.on('error', (e) => {
     console.log('error recording audio', + e);
 });
 ia.on('data', (chunk) => {
-  audioInput.push(chunk);
-  console.log('Got %d characters of string data:', chunk.length);
+    audioInput.push(chunk);
 });
 
+const ao = new portAudio.AudioIO({
+  outOptions: {
+    channelCount: 1,
+    sampleFormat: portAudio.SampleFormat16Bit,
+    sampleRate: 16000,
+    deviceId: -1, // Use -1 or omit the deviceId to select the default device
+    closeOnError: true // Close the stream if an audio error is detected, if set false then just log the error
+  }
+});
+
+ao.start();
+
+const callback = () => {
+    console.log('yayayay')
+}
+
+const play = (audio) => {
+
+    console.log('audio length', audio.length);
+    let i = 0;
+    write();
+
+    function write() {
+        let ok = true;
+         do {
+              const chunk = audio[i]
+                console.log(chunk, i)
+
+              i++;
+              if (i === audio.length - 1) {
+                // Last time!
+                ao.write(chunk, null, callback);
+              } else {
+                // See if we should continue, or wait.
+                // Don't pass the callback, because we're not done yet.
+                ok = ao.write(chunk, null);
+              }
+        } while (i < audio.length - 1 && ok);
+        if (i < audio.length - 1) {
+          // Had to stop early!
+          // Write some more once it drains.
+          ao.on('drain', write);
+        }
+    }
+
+}
+
 async function processAudio() {
-    audio = '';
-    audioInput.forEach(s => {
-        audio += s;
-    })
-    const buffer = Buffer.from(audio, 'base64');
+
+    const buf = Buffer.concat(audioInput);
+
+    play(audioInput);
+
     audioInput = [];
-    await transcribeSpeech({
-        content: buffer
-    });
+
+   transcribeSpeech({
+       content: buf
+   });
 }
 
 setTimeout(async () => {
     ia.pause();
-    await processAudio();
+    processAudio();
     // ia.resume();
 }, 3000);
 
 setTimeout(() => {
     ia.resume();
-}, 4000)
+}, 5000)
 
 setTimeout(async () => {
     ia.pause();
-    await processAudio();
+    processAudio();
     // ia.resume();
 }, 8000);
 

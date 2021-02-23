@@ -9,8 +9,12 @@ wss.on("connection", function connection(ws, req) {
 
     console.log(message)
     if (message === 'no-token' || message === 'undefined') {
-      console.log('no token to authenticate');
       ws.send('success');
+    } else if (message instanceof Buffer) {
+      // audio message
+
+    } else {
+      const parsed = JSON.parse(message);
     }
 
   });

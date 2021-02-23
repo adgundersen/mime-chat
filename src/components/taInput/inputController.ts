@@ -34,7 +34,7 @@ export default function useInputController() {
         emitter.emit("animate-send");
 
         // send message to backend
-        post('message', message);
+        if (input) post('message', message);
     }
 
     const {
