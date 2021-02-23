@@ -22,15 +22,13 @@
       </div>
     </div>
 
-    <input type="checkbox" id="checkbox" v-model="rememberMe" />
-    <label for="checkbox">Remember Me</label>
-
     <!-- submit button; position: fixed -->
-    <button class="submitButton button" @click.prevent="submit">Submit</button>
+    <button class="submitButton button" type="submit">Submit</button>
+
+  </form>
 
     <!-- back to login button: position: fixed  -->
     <button class="createAccountButton button" @click.prevent="switchView">Create account</button>
-  </form>
 </template>
 
 <script lang="ts">
