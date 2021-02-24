@@ -47,6 +47,17 @@ export default function useTransitions() {
         rendering.value = false;
     }
 
+    // const beforeEnter: VueTransitionCallback = () => {
+    //     const parentView = document.getElementById('messagesView');
+
+    //     if (parentView) {
+    //         const dimensions = parentView.getBoundingClientRect();
+
+    //     }
+    // }
+
+
+
     // Get height of messageView.
     const beforeEnter: VueTransitionCallback = () => {
         rendering.value = true;

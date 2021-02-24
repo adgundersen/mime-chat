@@ -7,7 +7,7 @@ export default function useComputedBubble(m: string, id: string) {
     const x = ref(0)
     const paddingLeft = 30;
 
-    const winW = 350;
+    let winW = 350;
     const messageWidth = ref(0);
     const messageMarginTop = 75;
 
@@ -28,6 +28,13 @@ export default function useComputedBubble(m: string, id: string) {
                 return "#fff";
         }
     });
+
+    const updatewinW = computed(() => {
+        const parentView = document.getElementById('messageView');
+        if (parentView) {
+            winW = parentView.getBoundingClientRect().width;
+        }
+    })
 
     const setMessageWidthRef = async () => {
         const msg = await document.getElementById(id);

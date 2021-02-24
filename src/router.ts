@@ -4,7 +4,7 @@ import {
   createWebHashHistory,
   RouteRecordRaw
 } from "vue-router";
-import Home from "@/views/home.vue";
+import Home from "@/views/messenger.vue";
 import Splash from "@/views/splash.vue";
 import { useAuth } from '@/modules/auth';
 

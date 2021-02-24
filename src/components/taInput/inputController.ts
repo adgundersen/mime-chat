@@ -29,6 +29,7 @@ export default function useInputController() {
             audio: 0,
             text: input
         };
+<<<<<<< Updated upstream
 
         // trigger send animation
         emitter.emit("animate-send");
@@ -39,6 +40,13 @@ export default function useInputController() {
 
     const {
         visualizeStreamAsPaths,
+=======
+        emitter.emit("animate-send", message);
+    }
+
+    const { 
+        visualizeStreamAsPaths, 
+>>>>>>> Stashed changes
         expandBubble
     } = useAudioVisualizer(visualizeStream);
 

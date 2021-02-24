@@ -35,6 +35,7 @@ export default defineComponent({
 
 <style lang="scss" scoped>
 .inputBubble {
+  position: fixed;
 
   max-width: 180px;
   min-height: 32px;
@@ -46,6 +47,9 @@ export default defineComponent({
   background-color: #B9B9B9;
 
   font-size: 14px;
+
+  bottom: 20px;
+  margin-left: 50%;
 
   p {
     max-width: 150px;
