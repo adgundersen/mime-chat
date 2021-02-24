@@ -24,7 +24,6 @@
 <script lang="ts">
 import TextBubble from "@/components/textBubble/index.vue";
 import { Message } from "@/types/message/index";
-import { useIpc } from "@/modules/ipc";
 import { Queue } from "@/modules/queue";
 import useTransitions from "./viewDetails/transitions";
 import useScrollView from "@/modules/scrollView";
@@ -39,8 +38,6 @@ export default defineComponent({
     const { emitter } = useMitt();
     const renderArr: Message[] = reactive([]);
     const renderQ = new Queue();
-
-    const { invoke } = useIpc("message");
 
     // Each method will be called on their respective lifecycle event.
     const { beforeEnter, enter, afterEnter, rendering } = useTransitions();
@@ -64,20 +61,11 @@ export default defineComponent({
     });
 
     onMounted(() => {
-      // Call render function on event "agent-message."
-      window.ipcRenderer.on("agent-message", (event, payload) => {
+      window.ipcRenderer.on("render-message", (event, payload) => {
         const m = payload.message;
         if (m.content) render(m);
       });
 
-      emitter.on("user-message", async (message) => {
-        try {
-          const res = await invoke(message);
-          render(res);
-        } catch (e) {
-          console.log("No response. Do not render.");
-        }
-      });
     });
 
     onUnmounted(() => {

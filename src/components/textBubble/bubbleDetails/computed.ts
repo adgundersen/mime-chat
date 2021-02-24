@@ -40,7 +40,7 @@ export default function useComputedBubble(m: string, id: string) {
     const calculateXoffset = async () => {
         switch (m) {
             case "sf":
-                x.value = 800 - messageWidth.value - selfMessageMarginRight;
+                x.value = winW - messageWidth.value - selfMessageMarginRight;
                 break;
             default:
                 x.value = paddingLeft;

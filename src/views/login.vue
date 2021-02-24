@@ -13,7 +13,7 @@
         <input class="input" type="text" v-model="email" />
         <div class="inputModifier">Email</div>
       </div>
-      
+
 
       <!-- password -->
       <div class="inputBox">
@@ -53,7 +53,7 @@ export default defineComponent({
     const password = ref("");
     const rememberMe = ref(true);
 
-    const {  data,  invoke  } = useIpc('auth-session');
+    const { invoke } = useIpc();
 
     const submit = async () => {
         const payload = {
@@ -62,8 +62,8 @@ export default defineComponent({
           password: password.value
         };
         try {
-            await invoke(payload);
-            setToken(data.value);
+            const res = await invoke('auth-session', payload);
+            setToken(res);
             router.push({ name: "home" });
         } catch(e){
             console.log('Error loging in.')

@@ -16,10 +16,9 @@ const AUTH_KEY = 'crimata_token';
 const token = window.localStorage.getItem(AUTH_KEY);
 
 const authToken = async () => {
-   const { data, invoke  } = useIpc('auth-session');
+   const { invoke  } = useIpc();
     try {
-        await invoke(token);
-        state.accessToken = data.value;
+        state.accessToken = await invoke('auth-session', token);
     }
     catch(e) {
         state.error = e;

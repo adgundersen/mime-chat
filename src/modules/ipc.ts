@@ -1,28 +1,15 @@
-import { ref, computed } from 'vue'
 
-export const useIpc = (endpoint: string) => {
-    const data = ref();
-    const error = ref();
-
-    const errorMessage = computed(() => {
-        console.log('ERROR', error.value);
-        if (error.value) {
-            return error.value.message
-        }
-    })
-
-    const invoke = async (payload: any) => {
-        error.value = undefined;
+export const useIpc = () => {
+    const invoke = async (endpoint: string, payload: any) => {
         try {
             const res = await window.ipcRenderer.invoke(endpoint, payload);
-            return data.value = res;
+            return res;
         } catch (e) {
-            error.value = e;
             throw e;
         }
     }
 
-    const post = (payload: any) => {
+    const post = (endpoint: string, payload: any) => {
         window.postMessage({
             endpoint: endpoint,
             content: payload
@@ -30,9 +17,6 @@ export const useIpc = (endpoint: string) => {
     };
 
     return {
-        data,
-        error,
-        errorMessage,
         invoke,
         post
     }

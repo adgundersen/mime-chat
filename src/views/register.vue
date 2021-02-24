@@ -49,7 +49,7 @@ export default defineComponent({
     const password = ref("");
     const password2 = ref("");
 
-    const { invoke, data,} = useIpc("auth-session");
+    const { invoke } = useIpc();
     const { setToken } = useAuth();
     const router = useRouter();
 
@@ -81,8 +81,8 @@ export default defineComponent({
 
       if (validate()) {
           try {
-              await invoke(payload);
-              setToken(data.value);
+              const res = await invoke('auth-session', payload);
+              setToken(res);
               router.push({ name: "home" });
           } catch(e) {
               console.log('Failed to register.')

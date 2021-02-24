@@ -1,10 +1,10 @@
 /**
  * Do stuff before, on, and after message enters the view.
- * Rendering Process consists of the execution of the above 
- * mentioned callbacks followed by the shift or stack animation. 
- * The animation called depends on the height of the message view 
+ * Rendering Process consists of the execution of the above
+ * mentioned callbacks followed by the shift or stack animation.
+ * The animation called depends on the height of the message view
  * relative to the window height. Additionally, the animation will
- * always be called on the after enter callback, after all the neccesary 
+ * always be called on the after enter callback, after all the neccesary
  * calculations have been completed. While all of this is hapenning,
  * the rendering state is updated throughout the process.
  */

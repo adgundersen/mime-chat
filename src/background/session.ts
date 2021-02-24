@@ -24,7 +24,7 @@ interface TextMessage {
 }
 
 const ip = 'ws://127.0.0.1';
-const port = 8760;
+const port = 8081;
 const reconnectTimeout = 3000; //ms
 let socket: WebSocket;
 let success = false;
@@ -66,46 +66,19 @@ const receiveMessage = (message: string): void => {
     }
 
     const parsed: RenderMessage = JSON.parse(message);
-    if (parsed.modifier === "sf") {
-        backgroundMitt.emit('message-res', parsed);
-    } else if (parsed.modifier === "ai") {
-        backgroundMitt.emit('ipc-renderer', {
-            endpoint: 'agent-message',
-            message: parsed
-        });
-    }
+    backgroundMitt.emit('ipc-renderer', {
+        endpoint: 'render-message',
+        message: parsed
+    });
 
 };
 
-const asyncSend = (_event?, payload: TextMessage | Buffer): Promise<RenderMessage> => {
-    return new Promise((resolve, reject) => {
-
-        backgroundMitt.once('message-res', (res: RenderMessage) => {
-            if (res.content) {
-                resolve(res);
-            } else {
-                reject('ERROR: NO MESSAGE');
-            }
-
-        });
-
-        if (payload instanceof Buffer) {
-            socket.send(payload);
-        } else if (payload) {
-            socket.send(JSON.stringify(payload));
-        }
-    });
-
+const sendMessage = (_event, payload: TextMessage): void => {
+    socket.send(JSON.stringify(payload));
 }
 
-export const sendAudio = async (content: Buffer) => {
-
-    const res = await asyncSend(null, content);
-
-    backgroundMitt.emit('ipc-renderer', {
-        endpoint: 'agent-message',
-        message: res
-    });
+export const sendAudio = (content: Buffer) => {
+    socket.send(content);
 }
 
 // Run every time we want to connect to backend.
@@ -127,9 +100,9 @@ export const initSession = () => {
     ipcMain.removeHandler('auth-session'); // avoid setting duplicate handlers
     ipcMain.handle('auth-session', authSession);
 
-    // handle renderer send-message event
-    ipcMain.removeHandler('message'); // avoid setting duplicate handlers
-    ipcMain.handle('message', asyncSend);
+    // handle user message event
+    ipcMain.removeAllListeners('message');
+    ipcMain.on('message', sendMessage);
 
     // Connect to the backend.
     socket.on('open', () => {

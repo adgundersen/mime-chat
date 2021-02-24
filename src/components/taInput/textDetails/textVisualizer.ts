@@ -35,7 +35,7 @@ export default function useTextVisualizer(input: Ref<string>) {
     }
 
     onMounted(() => {
-        emitter.on("user-message", () => {
+        emitter.on("animate-send", () => {
             const inputEl = document.getElementsByClassName("inputContainer");
             const foreignEl = inputEl[0] as HTMLElement;
             animateSend(foreignEl, inputHeight.value, input);
