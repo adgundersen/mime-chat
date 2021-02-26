@@ -9,9 +9,7 @@
 
   <TextInput 
     v-else 
-    :input="input" 
-    :textXoffset="textInputXoffset"
-    :textYoffset="textInputYoffset"
+    :input="input"
   />
 
 </template>
@@ -40,19 +38,12 @@ export default defineComponent({
     const {
       input,
       visualizeStream,
-
-      textInputXoffset,
-      textInputYoffset,
-
       audioBubbleWidth,
       paths,
     } = useInputController();
 
     return {
       input,
-      
-      textInputXoffset,
-      textInputYoffset,
 
       visualizeStream,
       audioBubbleWidth,

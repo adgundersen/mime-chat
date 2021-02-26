@@ -6,6 +6,7 @@ import { ipcMain } from "electron";
 
 interface RenderMessage {
     content: string;
+    avatar: string;
     context: string;
     subContext: string;
     modifier: string;

@@ -53,12 +53,17 @@
     border: none;
     outline: none;
 
+    z-index: 1;
+
   }
 
   .menu {
     position: fixed;
     margin-left: 20px;
     margin-top: 20px;
+
+    z-index: 2;
+
   }
 
   .menuButton {

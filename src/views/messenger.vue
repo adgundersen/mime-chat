@@ -24,9 +24,20 @@
           </div>
 
           <!-- message context -->
-          <div class="context">
+          <span class="context">
+
+            <!-- Render Crimata icon or initials. -->
+            <div v-if="message.avatar == 'crimata'" class="photo">
+              <img src="@/assets/crimata.svg"/>
+            </div>
+
+            <div v-else class="photo">
+              {{ message.avatar }}
+            </div>
+
             {{ message.context }}
-          </div>
+
+          </span>
 
         </div>
 
@@ -59,7 +70,7 @@ export default defineComponent({
     // Render a message.
     const render = (message: Message) => {
       messages.push(message)
-      console.log(`Pushing: ${message.modifier}: ${message.content}`)
+      console.log(`Pushing: ${message.modifier}: ${message.avatar}, ${message.content}`)
     }
 
     onMounted(() => {
@@ -93,10 +104,12 @@ export default defineComponent({
 
     background-color: #EBEBEB;
 
-    top: 0;
     bottom: 0;
 
-    z-index: -1px;
+  }
+
+  #messenger::-webkit-scrollbar {
+    display: none;
   }
 
   .message {
@@ -158,11 +171,30 @@ export default defineComponent({
   }
 
   .context {
+    display: flex;
+    align-items: center;
+
     font-family: "SF Compact Display";
     font-size: 12px;
     font-weight: bold;
     margin-left: 7px;
     margin-top: 5px;
+  }
+
+  .photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-right: 5px;
+
+    width: 30px;
+    height: 30px;
+
+    font-size: 14px;
+
+    background-color: white;
+    border-radius: 15px;
   }
 
 

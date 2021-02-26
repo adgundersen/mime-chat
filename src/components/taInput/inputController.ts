@@ -96,8 +96,6 @@ export default function useInputController() {
     return {
         input,
         visualizeStream,
-        textInputXoffset,
-        textInputYoffset,
         audioBubbleWidth,
         paths
     }
