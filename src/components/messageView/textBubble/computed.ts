@@ -65,8 +65,8 @@ export default function useComputedBubble(m: string, id: string) {
         if (parentView) {
             const dimensions = parentView.getBoundingClientRect();
 
-            let X = calculateXoffset(dimensions.width);
-            let Y = calculateYoffset(dimensions.height);
+            const X = calculateXoffset(dimensions.width);
+            const Y = calculateYoffset(dimensions.height);
 
             return `translate(${X} ${Y})`;
         }

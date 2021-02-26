@@ -2,38 +2,56 @@
 
     <TextAudioInput />
 
-    <!-- List of text bubbles. -->
-    <div id="messenger" v-for="message in messages">
-      <!-- <TextBubble :message="message"/> -->
-      <div>Hello</div>
+    <!-- List of message bubbles. -->
+    <div id="messenger">
+      
+      <MessageBubble id="message" v-for="(message, index) in messages"
+        :message="message" 
+        :anchor="getAnchor(index)"  
+      />
+
     </div>
 
 </template>
 
 <script lang="ts">
 
-import { defineComponent, reactive, onMounted } from "vue";
+import { defineComponent, computed, reactive, onMounted, ref } from "vue";
 
 import TextAudioInput from "@/components/taInput/index.vue";
-// import TextBubble from "@/components/messageView/textBubble.vue";
+import MessageBubble from "@/components/messageView/message/message.vue";
 import { Message } from "@/types/message/index";
 
 export default defineComponent({
   name: "Messenger",
 
-  components: { 
-    // TextBubble
+  components: {
+    MessageBubble,
     TextAudioInput 
   },
 
-  setup() {
+  setup(props) {
 
     // List of messages in the view.
+    // Oldest message first.
     const messages: Message[] = reactive([])
 
     // Render a message.
     const render = (message: Message) => {
       messages.push(message)
+      console.log(`Pushing: ${message.modifier}: ${message.content}`)
+    }
+
+    // Get the "anchor" message for a given message.
+    const getAnchor = (index: number) => {
+      let anchor = "none";
+
+      // If not the first message.
+      if (index > 0) {
+        anchor = messages[index - 1].id
+      }
+
+      return anchor
     }
 
     onMounted(() => {
@@ -46,7 +64,8 @@ export default defineComponent({
     })
 
     return {
-      messages
+      messages,
+      getAnchor
     }
 
   }
@@ -59,9 +78,15 @@ export default defineComponent({
 
   #messenger {
     width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
+
+    overflow: scroll;
 
     background-color: #EBEBEB;
+  }
+
+  #message {
+    position: absolute;
   }
 
 </style>
