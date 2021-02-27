@@ -7,8 +7,8 @@
 
         <!-- Menu -->
     <span class="menu">
-      <button class="menuButton exitButton"></button>
-      <button class="menuButton minimizeButton"></button>
+      <button class="menuButton exitButton" @click.prevent="callNavbar('close')"></button>
+      <button class="menuButton minimizeButton" @click.prevent="callNavbar('min')"></button>
     </span>
 
     <!-- Windows -->
@@ -16,6 +16,35 @@
 
   </div>
 </template>
+
+<script lang="ts">
+import {defineComponent} from 'vue';
+import { useIpc } from "@/modules/ipc";
+
+export default defineComponent({
+
+    setup() {
+
+    const { invoke } = useIpc();
+
+    const callNavbar = (action: string) => {
+        switch(action) {
+                case 'close':
+                    invoke('nav-bar', 'close');
+                    break;
+                case 'min':
+                    invoke('nav-bar', 'min');
+                    break;
+            }
+        }
+
+        return {
+            callNavbar
+        }
+    }
+})
+
+</script>
 
 <style lang="scss">
 
