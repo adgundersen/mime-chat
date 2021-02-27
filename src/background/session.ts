@@ -27,7 +27,7 @@ interface TextMessage {
     content: string;
 }
 
-const ip = 'ws://127.0. 0.1';
+const ip = 'ws://127.0.0.1';
 const port = 8760;
 const reconnectTimeout = 3000; //ms
 let socket: WebSocket;
