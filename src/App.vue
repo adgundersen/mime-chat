@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div id="app" v-if="!loading">
 
     <button class="titlebar">
 
@@ -15,33 +15,32 @@
     <router-view/>
 
   </div>
+  <Splash v-else />
 </template>
 
 <script lang="ts">
 import {defineComponent} from 'vue';
 import { useIpc } from "@/modules/ipc";
+import { useAuth } from "@/modules/auth";
+import Splash from "@/components/splash.vue"
 
 export default defineComponent({
+  components: { Splash },
 
-    setup() {
+  setup() {
 
     const { invoke } = useIpc();
+    const { loading } = useAuth();
 
     const callNavbar = (action: string) => {
-        switch(action) {
-                case 'close':
-                    invoke('nav-bar', 'close');
-                    break;
-                case 'min':
-                    invoke('nav-bar', 'min');
-                    break;
-            }
-        }
-
-        return {
-            callNavbar
-        }
+      invoke('nav-bar', action);
     }
+
+    return {
+        callNavbar,
+        loading
+    }
+  }
 })
 
 </script>

@@ -35,7 +35,9 @@ export const initAudioIO = () => {
     });
     ai.on('data', (chunk: string) => {
       // turn string base64 data into buffer object.
-      audioInput.push(Buffer.from(chunk, encoding));
+      console.log('received string chunk of length', chunk.length)
+      const buf = Buffer.from(chunk, encoding);
+      audioInput.push(buf);
     });
   }
 
@@ -54,7 +56,8 @@ export const updateRecorder = (_event, record: boolean): void => {
     } else {
         // stop mic data flow on space bar key up.
         ai.pause();
-        sendAudio(Buffer.concat(audioInput));
+        const audio = Buffer.concat(audioInput);
+        sendAudio(audio);
         audioInput = [];
     }
 }
