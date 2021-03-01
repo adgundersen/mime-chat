@@ -58,7 +58,7 @@ export const updateRecorder = (_event, record: boolean): void => {
         ai.pause();
         const audio = Buffer.concat(audioInput);
         sendAudio(audio);
-        audioInput = [];
+        while (audioInput.length) { audioInput.pop(); }
     }
 }
 
