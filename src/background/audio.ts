@@ -7,7 +7,7 @@ const portAudio = require('naudiodon');
 
 let ai: typeof portAudio.AudioIO;
 let ao: typeof portAudio.AudioIO;
-let audioInput: Buffer[] = [];
+const audioInput: Buffer[] = [];
 const encoding = "base64";
 const audioOptions = {
     channelCount: 1,
@@ -57,7 +57,8 @@ export const updateRecorder = (_event, record: boolean): void => {
         // stop mic data flow on space bar key up.
         ai.pause();
         const audio = Buffer.concat(audioInput);
-        sendAudio(audio);
+        play(audioInput);
+        // sendAudio(audio);
         while (audioInput.length) { audioInput.pop(); }
     }
 }
@@ -98,7 +99,7 @@ export const play = (input: Array<Buffer>) => {
 
 // utility function used by play func
 function bufSplit(input: Array<Buffer>): Array<Buffer> {
-    let result: Buffer[] = [];
+    const result: Buffer[] = [];
     input.forEach((b: Buffer) => {
         // split buffer into two.
         result.push(b.slice(0, b.length / 2), b.slice(b.length / 2, b.length));
