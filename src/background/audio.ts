@@ -3,6 +3,7 @@
 "use strict";
 
 import { sendAudio } from './session'
+import { ipcMain } from "electron";
 const portAudio = require('naudiodon');
 
 let ai: typeof portAudio.AudioIO;
@@ -17,39 +18,39 @@ const audioOptions = {
     closeOnError: false,
 }
 
-// run every time the main function launches.
-export const initAudioIO = () => {
-  // init portAudio readable stream once.
-  if (!ai) {
-    ai = new portAudio.AudioIO({ inOptions: audioOptions });
+// main function run by run.ts module.
+export function initAudioIO(): void {
+    // init portAudio readable stream once.
+    if (!ai) {
+        ai = new portAudio.AudioIO({ inOptions: audioOptions });
 
-    // base64 encoding needed for google speech to text.
-    ai.setEncoding(encoding);
+        // base64 encoding needed for google speech to text.
+        ai.setEncoding(encoding);
 
-    // pause the portAudio data flow as soon as stream is initiated.
-    ai.start();
-    ai.pause();
+        // pause the portAudio data flow as soon as stream is initiated.
+        ai.start();
+        ai.pause();
 
-    ai.on('error', (e: Error) => {
-      console.log('Error recording audio', + e);
-    });
-    ai.on('data', (chunk: string) => {
-      // turn string base64 data into buffer object.
-      console.log('received string chunk of length', chunk.length)
-      const buf = Buffer.from(chunk, encoding);
-      audioInput.push(buf);
-    });
-  }
+        ai.on('error', (e: Error) => {
+            console.log('Error recording audio', + e);
+        });
+        ai.on('data', (chunk: string) => {
+            // turn string base64 data into buffer object.
+            console.log('received string chunk of length', chunk.length)
+            const buf = Buffer.from(chunk, encoding);
+            audioInput.push(buf);
+        });
+    }
 
-  // init portAudio writable stream once.
-  if (!ao) {
-      ao = new portAudio.AudioIO({ outOptions: audioOptions });
-      ao.start();
-  }
+    // init portAudio writable stream once.
+    if (!ao) {
+        ao = new portAudio.AudioIO({ outOptions: audioOptions });
+        ao.start();
+    }
 }
 
 // run this function on space bar key up and down.
-export const updateRecorder = (_event, record: boolean): void => {
+const updateRecorder = (_event, record: boolean): void => {
     if (record) {
         // resume mic data flow on space bar key down.
         ai.resume();
@@ -58,12 +59,17 @@ export const updateRecorder = (_event, record: boolean): void => {
         ai.pause();
         const audio = Buffer.concat(audioInput);
         sendAudio(audio);
-        audioInput = [];
+        // clear audioInput.
+        while(audioInput.length) { audioInput.pop()}
     }
 }
 
+// listen for space key up/down event. 
+ipcMain.removeAllListeners('update-recorder');
+ipcMain.on('update-recorder', updateRecorder);
+
 // play audio buffers.
-export const play = (input: Array<Buffer>) => {
+export function play(input: Array<Buffer>): void {
     let i = 0;
     // format buffers into half their size to account for writable highwaterMark.
     const audio = bufSplit(input);
@@ -76,6 +82,7 @@ export const play = (input: Array<Buffer>) => {
     function write() {
         let chunk: Buffer;
         let ok = true;
+
         do {
             chunk = audio[i];
             if (i === audio.length - 1) {
@@ -96,7 +103,7 @@ export const play = (input: Array<Buffer>) => {
     }
 }
 
-// utility function used by play func
+// utility function used by play func.
 function bufSplit(input: Array<Buffer>): Array<Buffer> {
     let result: Buffer[] = [];
     input.forEach((b: Buffer) => {
