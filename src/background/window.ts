@@ -110,4 +110,4 @@ export async function createWindow(options: WindowSettings): Promise<void> {
     });
 
   });
-};
+}
