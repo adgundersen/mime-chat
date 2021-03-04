@@ -1,8 +1,10 @@
+
 "use strict";
 
 import { app } from "electron";
 import { main } from './run';
 import { backgroundMitt } from './emitter';
+import { stopStream } from './audio';
 
 let winActive: boolean;
 
@@ -19,12 +21,11 @@ export function initApp(dev: boolean): void {
     // Quit when all windows are closed.
     app.on("window-all-closed", () => {
       if (process.platform !== "darwin") {
+        stopStream();
         app.quit();
       }
     });
 
-    // TODO: Debug activate functionaity: currently not working.
-    // Might have to de-reference window object
     app.on("activate", () => {
       if (winActive === false) {
         main();
