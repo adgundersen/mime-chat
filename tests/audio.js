@@ -80,7 +80,7 @@ const ao = new portAudio.AudioIO({
 ao.start();
 
 let counter = 0;
-let tests = [];
+const tests = [];
 
 function testCallback() {
     tests.forEach(t => console.log(t))
