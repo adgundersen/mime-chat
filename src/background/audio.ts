@@ -54,7 +54,7 @@ export function initAudioIO(): void {
 
     if (ao != null) {
         ao.end();
-    } 
+    }
     ao = new portAudio.AudioIO({ outOptions: audioOptions });
     ao.start();
 }
@@ -77,7 +77,7 @@ const updateRecorder = (_event, record: boolean): void => {
     }
 }
 
-// listen for space key up/down event. 
+// listen for space key up/down event.
 ipcMain.removeAllListeners('update-recorder');
 ipcMain.on('update-recorder', updateRecorder);
 
