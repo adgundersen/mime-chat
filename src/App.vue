@@ -50,6 +50,7 @@ export default defineComponent({
   html, body {
     margin: 0;
     padding: 0;
+    background-color: #EBEBEB;
   }
 
   #app {
@@ -61,7 +62,6 @@ export default defineComponent({
     height: 100vh;
     width: 100vw;
 
-    background-color: #EBEBEB;
     border-radius: 15px;
    }
 

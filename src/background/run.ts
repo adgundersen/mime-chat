@@ -13,7 +13,7 @@ export async function main() {
 
     // create main window.
     await createWindow({
-        width: 350,
+        width: 600,
         height: 500,
         resizable: true
     });

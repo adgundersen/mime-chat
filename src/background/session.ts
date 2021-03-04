@@ -9,11 +9,8 @@ interface RenderMessage {
         text: string;
         audio: boolean | Buffer;
     };
-    avatar: string;
     context: string;
-    subContext: string;
     modifier: string;
-    time: string;
     id: string;
 }
 

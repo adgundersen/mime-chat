@@ -1,11 +1,11 @@
 export interface Message {
-    content: string;
-    avatar: string;
+    content: {
+        text: string;
+        audio: boolean | Buffer;
+    };
     context: string;
-    subContext: string;
     modifier: string;
     id: string;
-    time: string;
 }
 
 interface MessageTransform {

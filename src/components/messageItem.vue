@@ -5,6 +5,9 @@
     :key="message.id"
   >
 
+    <!-- Three types of messages: self (sf), friend (fr), and crimata (ai) -->
+    <!-- !denoted by the modifier attribute -->
+
     <!-- Includes bubble and context. -->
     <div class="messageBox" :id="`${message.modifier}MessageBox`">
 
@@ -13,19 +16,20 @@
         class="bubble"
         :id="`${message.modifier}Bubble`"
       >
-        {{ message.content }}
+        {{ message.content.text }}
       </div>
 
       <!-- message context -->
       <span class="context">
 
-        <!-- Render Crimata icon or initials. -->
-        <div v-if="message.avatar == 'crimata'" class="photo">
+        <!-- Render Crimata icon or friend's initials. -->
+        <div v-if="message.modifier == 'ai'" class="photo">
           <img src="@/assets/crimata.svg"/>
         </div>
 
-        <div v-else class="photo">
-          {{ message.avatar }}
+        <!-- Render Crimata icon or friend's initials. -->
+        <div v-if="message.modifier == 'fr'" class="photo">
+          {{ message.context[0] }}
         </div>
 
         {{ message.context }}
@@ -79,12 +83,28 @@
     align-items: flex-end;
   }
 
+  #frMessage {
+    align-items: flex-start;
+  }
+
+  .messageBox {
+    display: flex;
+    flex-direction: column;
+  }
+
   #aiMessageBox {
     margin-left: 20px;
+    align-items: flex-start;
   }
 
   #sfMessageBox {
     margin-right: 20px;
+    align-items: flex-end;
+  }
+
+  #frMessageBox {
+    margin-left: 20px;
+    align-items: flex-start;
   }
 
   .bubble {
@@ -110,6 +130,10 @@
     color: white;
   }
 
+  #frBubble {
+    background-color: white;
+  }
+
   .context {
     display: flex;
     align-items: center;
@@ -117,7 +141,6 @@
     font-family: "SF Compact Display";
     font-size: 12px;
     font-weight: bold;
-    margin-left: 7px;
     margin-top: 5px;
   }
 

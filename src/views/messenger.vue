@@ -1,6 +1,7 @@
 <template>
 
     <TextAudioInput />
+    <!-- <InputItem /> -->
 
     <!-- List of message bubbles. -->
     <div id="messenger" >
@@ -15,6 +16,7 @@ import { defineComponent, reactive, onMounted, ref, onUnmounted } from "vue";
 import TextAudioInput from "@/components/taInput/index.vue";
 import { Message } from "@/types/message/index";
 import MessageItem from '@/components/messageItem.vue'
+// import InputItem from "@/components/inputItem.vue";
 
 export default defineComponent({
   name: "Messenger",
@@ -22,6 +24,7 @@ export default defineComponent({
   components: {
     TextAudioInput,
     MessageItem,
+    // InputItem
   },
 
   setup() {
@@ -33,7 +36,7 @@ export default defineComponent({
     // Render a message.
     const render = (message: Message) => {
       messages.push(message);
-      console.log(`Pushing: ${message.modifier}: ${message.avatar}, ${message.content}`);
+      console.log(`Pushing: ${message.modifier}: ${message.content.text} ${message.context}`);
     }
 
     onMounted(() => {
