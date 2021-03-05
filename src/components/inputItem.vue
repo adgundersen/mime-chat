@@ -100,8 +100,8 @@ export default defineComponent({
     });
 
     // Initialize the coordinants.
-    inputItemX.value = 200
-    inputItemY.value = 200
+    inputItemX.value = 600 - 38 - 20
+    inputItemY.value = 500 - 38 - 20
 
     return {
       inputItemX,
