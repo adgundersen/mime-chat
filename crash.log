@@ -2,3 +2,42 @@ PID 335844 received SIGSEGV for address: 0xc
 /home/enrique/Developer/electron-app/node_modules/segfault-handler/build/Release/segfault-handler.node(+0x37a5)[0x7f1c071387a5]
 /lib/x86_64-linux-gnu/libpthread.so.0(+0x153c0)[0x7f1c10ffa3c0]
 /home/enrique/Developer/electron-app/node_modules/electron/dist/electron dist_electron(+0x72d9550)[0x55ccd61fe550]
+PID 60257 received SIGSEGV for address: 0x7fa04ceffff0
+0   segfault-handler.node               0x00000001131c6e60 _ZL16segfault_handleriP9__siginfoPv + 304
+1   libsystem_platform.dylib            0x00007fff2063fd7d _sigtramp + 29
+2   libc++abi.dylib                     0x00007fff205bf4ee _ZN10__cxxabiv112_GLOBAL__N_110construct_Ev + 0
+3   naudiodon.node                      0x000000011318a8c1 _ZN10streampunk9PaContext12readPaBufferEPKvjd + 75
+4   naudiodon.node                      0x000000011318a72e _ZN10streampunk10PaCallbackEPKvPvmPK24PaStreamCallbackTimeInfomS2_ + 98
+5   libportaudio.dylib                  0x00000001131b1bdd AdaptingInputOnlyProcess + 765
+6   libportaudio.dylib                  0x00000001131b0962 PaUtil_EndBufferProcessing + 514
+7   libportaudio.dylib                  0x00000001131b6c74 AudioIOProc + 1988
+8   CoreAudio                           0x0000000120d69e0f AUGenericOutputFactory + 8547
+9   CoreAudio                           0x00007fff21f870bb ___ZN19HALC_ProxyIOContextC2Ejj_block_invoke + 6591
+PID 60239 received SIGSEGV for address: 0x7fa80def9000
+0   segfault-handler.node               0x0000000111cf2e60 _ZL16segfault_handleriP9__siginfoPv + 304
+1   libsystem_platform.dylib            0x00007fff2063fd7d _sigtramp + 29
+2   ???                                 0x0000ffff00001fa0 0x0 + 281470681751456
+3   naudiodon.node                      0x0000000111cb68c1 _ZN10streampunk9PaContext12readPaBufferEPKvjd + 75
+4   naudiodon.node                      0x0000000111cb672e _ZN10streampunk10PaCallbackEPKvPvmPK24PaStreamCallbackTimeInfomS2_ + 98
+5   libportaudio.dylib                  0x0000000111cddbdd AdaptingInputOnlyProcess + 765
+6   libportaudio.dylib                  0x0000000111cdc962 PaUtil_EndBufferProcessing + 514
+7   libportaudio.dylib                  0x0000000111ce2c74 AudioIOProc + 1988
+8   CoreAudio                           0x0000000120fa7e0f AUGenericOutputFactory + 8547
+9   CoreAudio                           0x00007fff21f870bb ___ZN19HALC_ProxyIOContextC2Ejj_block_invoke + 6591
+10  CoreAudio                           0x00007fff22129f2a _ZN13HALB_IOThread5EntryEPv + 72
+11  libsystem_pthread.dylib             0x00007fff205fb950 _pthread_start + 224
+12  libsystem_pthread.dylib             0x00007fff205f747b thread_start + 15
+PID 60328 received SIGSEGV for address: 0x7f900fab4000
+0   segfault-handler.node               0x0000000116724e60 _ZL16segfault_handleriP9__siginfoPv + 304
+1   libsystem_platform.dylib            0x00007fff2063fd7d _sigtramp + 29
+2   libc++abi.dylib                     0x00007fff205bf4ee _ZN10__cxxabiv112_GLOBAL__N_110construct_Ev + 0
+3   naudiodon.node                      0x00000001166e88c1 _ZN10streampunk9PaContext12readPaBufferEPKvjd + 75
+4   naudiodon.node                      0x00000001166e872e _ZN10streampunk10PaCallbackEPKvPvmPK24PaStreamCallbackTimeInfomS2_ + 98
+5   libportaudio.dylib                  0x000000011670fbdd AdaptingInputOnlyProcess + 765
+6   libportaudio.dylib                  0x000000011670e962 PaUtil_EndBufferProcessing + 514
+7   libportaudio.dylib                  0x0000000116714c74 AudioIOProc + 1988
+8   CoreAudio                           0x000000011e8aee0f AUGenericOutputFactory + 8547
+9   CoreAudio                           0x00007fff21f870bb ___ZN19HALC_ProxyIOContextC2Ejj_block_invoke + 6591
+10  CoreAudio                           0x00007fff22129f2a _ZN13HALB_IOThread5EntryEPv + 72
+11  libsystem_pthread.dylib             0x00007fff205fb950 _pthread_start + 224
+12  libsystem_pthread.dylib             0x00007fff205f747b thread_start + 15
