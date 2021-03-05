@@ -16,13 +16,13 @@ export function calcPosition (inputItemPosition: number, percent: number,
     short: number, win: number) {
 
     // Is it close to the right/left side?
-    if (percent > 0.85) { 
+    if (percent > 0.75) { 
         inputItemPosition = win - short
     }
 
     // Is it not close to a side?
-    if (percent < 0.85 && percent > 0.15) {
-        inputItemPosition = inputItemPosition / win
+    if (percent < 0.75 && percent > 0.25) {
+        inputItemPosition = win * percent
     }
 
     return inputItemPosition

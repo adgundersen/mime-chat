@@ -50,13 +50,13 @@ export default defineComponent({
 
     // Update position references when user is done moving inputItem.
     const onMouseUp = (e: any) => {
-      window.removeEventListener('mousemove');
+      window.removeEventListener('mousemove', onMouseMove, true);
 
       const winW = window.innerWidth
       const winH = window.innerHeight
       
       xShort = calcSideProximity(inputItemX.value, winW)
-      yShort = calcSideProximity(inputItemX.value, winW)
+      yShort = calcSideProximity(inputItemY.value, winH)
 
       percentX = inputItemX.value / winW
       percentY = inputItemY.value / winH
