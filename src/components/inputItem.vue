@@ -16,8 +16,8 @@ export default defineComponent({
   setup() {
 
     // Cords of inputItem.
-    let inputItemX = ref(0)
-    let inputItemY = ref(0)
+    const inputItemX = ref(0)
+    const inputItemY = ref(0)
 
     // Position of inputItem on terms of percentage of window.
     let percentX: number
