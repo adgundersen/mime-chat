@@ -1,115 +1,26 @@
 <template>
   <div id=inputItem
     class="input-item playing"
-    :style="{ top: `${inputItemY}px`, left: `${inputItemX}px` }">
-    <span :style="{ top: `${inputItemY}px`, left: `${inputItemX}px` }" class="play"></span>
-    <span :style="{ top: `${inputItemY}px`, left: `${inputItemX}px` }" class="pause"></span>
+    :style="{ top: `${elementY}px`, left: `${elementX}px` }">
+    <span class="play"></span>
+    <span class="pause"></span>
   </div>
 </template>
 
 <script lang="ts">
 
-import { defineComponent, onMounted, ref, onUnmounted } from "vue";
-import { calcSideProximity, calcPosition } from "./helpers"
+import { defineComponent } from "vue";
+import draggify from '@/modules/draggify';
 
 export default defineComponent({
   name: "InputItem",
   setup() {
 
-    let element: HTMLElement | null;
-
-    // Cords of inputItem.
-    const inputItemX = ref(0);
-    const inputItemY = ref(0);
-
-    // Position of inputItem on terms of percentage of window.
-    let percentX: number;
-    let percentY: number;
-
-    // How close inputItem is to closest X or Y side.
-    let xShort: number;
-    let yShort: number;
-
-    //---Event Handlers-----------------------------------------------
-
-    // Update the position of inputItem on mouse dragging.
-    const onMouseMove = (e: any) => {
-      element = document.getElementById('inputItem');
-
-      if (element) {
-        const inputItemRect = element.getBoundingClientRect();
-        inputItemX.value = inputItemRect.left + e.movementX;
-        inputItemY.value = inputItemRect.top + e.movementY;
-      }
-
-    }
-
-    // Add an event listener for dragging.
-    const onMouseDown = (_e: any) => {
-      window.addEventListener('mousemove', onMouseMove, true);
-    }
-
-    // Update position references when user is done moving inputItem.
-    const onMouseUp = (_e: any) => {
-      window.removeEventListener('mousemove', onMouseMove, true);
-
-      const winW = window.innerWidth;
-      const winH = window.innerHeight;
-
-      xShort = calcSideProximity(inputItemX.value, winW);
-      yShort = calcSideProximity(inputItemY.value, winH);
-
-      percentX = inputItemX.value / winW;
-      percentY = inputItemY.value / winH;
-
-    }
-
-    // Update position of inputItem on windowResize.
-    const onWindowResize = (_e: any) => {
-      const winW = window.innerWidth;
-      const winH = window.innerHeight;
-
-      inputItemX.value = calcPosition(inputItemX.value, percentX, xShort, winW);
-      inputItemY.value = calcPosition(inputItemY.value, percentY, yShort, winH);
-
-    }
-
-    //---------------------------------------------------------------
-
-    onMounted(() => {
-      element = document.getElementById('inputItem');
-
-      if (element) {
-        element.addEventListener('mousedown', onMouseDown, false);
-      }
-
-      window.addEventListener("mouseup", onMouseUp, false);
-
-      // Initialize the positional references.
-      percentX = inputItemX.value / window.innerWidth;
-      percentY = inputItemY.value / window.innerHeight;
-
-      xShort = calcSideProximity(inputItemX.value, window.innerWidth);
-      yShort = calcSideProximity(inputItemX.value, window.innerHeight);
-
-      // Then, we can listen for window resize.
-      window.addEventListener('resize', onWindowResize, false);
-    });
-
-    // Initialize the coordinants.
-    inputItemX.value = 600 - 38 - 20;
-    inputItemY.value = 500 - 38 - 20;
-
-    // remove event listeners
-    onUnmounted(() => {
-        window.removeEventListener('resize', onWindowResize);
-        window.removeEventListener('mouseup', onMouseUp);
-        if (element) element.removeEventListener('mousedown', onMouseDown);
-    })
+    const { elementX, elementY } = draggify({ elementId: 'inputItem'})
 
     return {
-      inputItemX,
-      inputItemY
+      elementX,
+      elementY
     }
   }
 
