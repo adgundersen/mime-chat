@@ -35,7 +35,7 @@ ipcMain.on('update-recorder', updateRecorder);
 
 // Split Buffer into an array of len-sized Buffers.
 function bufSplit(buf: Buffer, len: number): Array<Buffer> {
-    let chunks = [];
+    const chunks = [];
     let i = 0;
     let L = len;
 
