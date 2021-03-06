@@ -7,11 +7,11 @@
     :paths="paths" 
   />
 
-  <TextInput 
+<!--   <TextInput 
     v-else 
     :input="input"
   />
-
+ -->
 </template>
 
 <script lang="ts">
