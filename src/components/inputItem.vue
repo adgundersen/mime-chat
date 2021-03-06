@@ -1,6 +1,7 @@
 <template>
   <div id=inputItem
-    class="input-item playing"
+    class="input-item"
+    :class="{ playing: isRecording }"
     :style="{ top: `${elementY}px`, left: `${elementX}px` }">
     <span class="play"></span>
     <span class="pause"></span>
@@ -9,18 +10,31 @@
 
 <script lang="ts">
 
-import { defineComponent } from "vue";
+import { defineComponent, onMounted, onUnmounted, ref } from "vue";
 import draggify from '@/modules/draggify';
+import useMitt from "@/modules/mitt";
 
 export default defineComponent({
   name: "InputItem",
   setup() {
 
-    const { elementX, elementY } = draggify({ elementId: 'inputItem'})
+    const isRecording = ref(false);
+    
+    const { emitter } = useMitt();
+    const { elementX, elementY } = draggify({ elementId: 'inputItem'});
+
+    onMounted(() => {
+      emitter.on('input-audio-record', (record) => isRecording.value = record);
+    })
+
+    onUnmounted(() => {
+      emitter.all.clear();
+    })
 
     return {
       elementX,
-      elementY
+      elementY,
+      isRecording
     }
   }
 
