@@ -1,10 +1,15 @@
 <template>
+
   <div id=inputItem
     class="input-item playing"
-    :style="{ top: `${elementY}px`, left: `${elementX}px` }">
+    :style="{ top: `${elementY}px`, left: `${elementX}px` }"
+  >
+
     <span class="play"></span>
     <span class="pause"></span>
+
   </div>
+  
 </template>
 
 <script lang="ts">
