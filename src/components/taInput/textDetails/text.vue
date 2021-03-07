@@ -25,17 +25,15 @@ export default defineComponent({
 <style lang="scss" scoped>
 
 .inputBox {
-  position: fixed;
-
-  width: 100vw;
+  position: absolute;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  bottom: 0;
+  // bottom: 0;
 
-  z-index: 1;
+  // z-index: 1;
 }
 
 .inputBubble {

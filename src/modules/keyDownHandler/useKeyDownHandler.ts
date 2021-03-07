@@ -9,7 +9,7 @@ interface KeyDownEvent {
 
 // This catches keys from a physical keyboard, a soft keyboard on a tablet, or a
 // scanner attached via USB
-export default function useKeyDownHandler(enterCallback: (input: string) => void | null) {
+export default function useKeyDownHandler(enterCallback?: (input: string) => void) {
 
   const input = ref("");
 
@@ -31,7 +31,7 @@ export default function useKeyDownHandler(enterCallback: (input: string) => void
     const cmd = keyboardNameMap[e.keyCode];
     switch (cmd) {
       case "ENTER":
-        enterCallback(input.value);
+        if (enterCallback) enterCallback(input.value);
         break;
       case "BACK_SPACE":
         input.value = input.value.slice(0, -1);

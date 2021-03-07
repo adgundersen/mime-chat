@@ -1,31 +1,54 @@
 <template>
 
   <div id=inputItem
-    class="input-item playing"
-    :style="{ top: `${elementY}px`, left: `${elementX}px` }"
-  >
-
+    class="input-item"
+    :class="{ playing: isRecording }"
+    :style="{ top: `${elementY}px`, left: `${elementX}px` }">
     <span class="play"></span>
     <span class="pause"></span>
-
+    <TextInput :input="input"/>
   </div>
   
 </template>
 
 <script lang="ts">
 
-import { defineComponent } from "vue";
+import { defineComponent, onMounted, onUnmounted, ref, watch } from "vue";
 import draggify from '@/modules/draggify';
+import useMitt from "@/modules/mitt";
+import TextInput from '@/components/taInput/textDetails/text.vue';
+import useInputController from "@/components/taInput/inputController";
 
 export default defineComponent({
   name: "InputItem",
+  components: { TextInput },
   setup() {
 
-    const { elementX, elementY } = draggify({ elementId: 'inputItem'})
+    const isRecording = ref(false);
+
+    const { emitter } = useMitt();
+    const { elementX, elementY } = draggify({ elementId: 'inputItem'});
+
+    const {
+      input,
+      visualizeStream,
+      audioBubbleWidth,
+      paths,
+    } = useInputController();
+
+    onMounted(() => {
+      emitter.on('input-audio-record', (record) => isRecording.value = record);
+    })
+
+    onUnmounted(() => {
+      emitter.all.clear();
+    })
 
     return {
       elementX,
-      elementY
+      elementY,
+      isRecording,
+      input
     }
   }
 
@@ -52,6 +75,8 @@ export default defineComponent({
 
     background-color: white;
     border: 4px solid #C3C3C3;
+
+    cursor: pointer;
 
    .play, .pause {
       z-index: 5;  
@@ -93,11 +118,6 @@ export default defineComponent({
             -webkit-animation: audio2 2.2s infinite ease-in-out;
             animation: audio2 2.2s infinite ease-in-out;
          }
-      }
-   }
-   &:hover {
-      .play::before {
-         box-shadow: 0 0 12px rgba(195, 195, 195, 0.8);
       }
    }
 }

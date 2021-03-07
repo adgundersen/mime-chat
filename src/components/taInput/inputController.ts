@@ -37,6 +37,13 @@ export default function useInputController() {
         if (input) post('message', message);
     }
 
+    function recordStream(record: boolean) {
+       // tell ipcMain to pause or resume stream recording.
+       post('update-recorder', record);
+       // toggle inputItem audio animation.
+       emitter.emit('input-audio-record', record);
+    }
+
     const {
         visualizeStreamAsPaths,
         expandBubble
@@ -54,7 +61,7 @@ export default function useInputController() {
     function keyupHandler(e: any) {
         if (e.key === " " && visualizeStream.value) {
 
-            post('update-recorder', false);
+            recordStream(false)
             visualizeStream.value = false;
             paths.value = []
             audioBubbleWidth.value = 10;
@@ -84,7 +91,7 @@ export default function useInputController() {
         }
         if (input === " " && visualizeStream.value === false) {
             visualizeStream.value = true;
-            post('update-recorder', true);
+            recordStream(true)
             expandBubble(audioBubbleWidth);
             visualizeStreamAsPaths(stream, paths, audioBubbleWidth);
             return;
