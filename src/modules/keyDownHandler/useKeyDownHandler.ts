@@ -1,10 +1,10 @@
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import keyboardNameMap from "./keyBoardMaps/keyboardNameMap";
 import keyboardCharMap from "./keyBoardMaps/keyboardCharMap";
 
 interface KeyDownEvent {
-    keyCode: number;
-    shiftKey: boolean;
+  keyCode: number;
+  shiftKey: boolean;
 }
 
 // This catches keys from a physical keyboard, a soft keyboard on a tablet, or a
@@ -13,6 +13,12 @@ export default function useKeyDownHandler(enterCallback?: (input: string) => voi
 
   const input = ref("");
 
+  let textInput: HTMLInputElement | null;
+
+  onMounted(() => {
+    textInput = document.getElementById('textInput') as HTMLInputElement;
+  })
+
   function keyDownHandler(e: KeyDownEvent) {
     // keyboardCharMap is an array of arrays, with each inner
     // array having 2 columns - un-shifted, and shifted values.
@@ -20,6 +26,8 @@ export default function useKeyDownHandler(enterCallback?: (input: string) => voi
     // See the "keyboardCharMap", below, for printable characters.
     // MODIFY keyboardCharMap to suit your needs if you want
     //    more/less/different characters to be considered "printable".
+    if (textInput) textInput.focus()
+
     let iCol = 0;
     if (e.shiftKey) {
       iCol = 1;
@@ -32,11 +40,14 @@ export default function useKeyDownHandler(enterCallback?: (input: string) => voi
     switch (cmd) {
       case "ENTER":
         if (enterCallback) enterCallback(input.value);
+        if (textInput) textInput.value = ''
+        input.value = " ";
         break;
       case "BACK_SPACE":
         input.value = input.value.slice(0, -1);
         break;
       case "ESCAPE":
+        if (textInput) textInput.value = ''
         input.value = "";
         break;
       default:
