@@ -63,7 +63,7 @@ export default function useInputController() {
             return;
         }
         if (input === " " && isRecording.value === false) {
-            // isTyping.value = false;
+            isTyping.value = false;
             isRecording.value = true;
             post('update-recorder', isRecording.value);
             return;
