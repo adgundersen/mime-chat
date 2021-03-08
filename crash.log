@@ -43,3 +43,5 @@ PID 60328 received SIGSEGV for address: 0x7f900fab4000
 12  libsystem_pthread.dylib             0x00007fff205f747b thread_start + 15
 PID 65740 received SIGSEGV for address: 0x7fbddef00000
 0   segfault-handler.node               0x0000000116e6ae60 _ZL16segfault_handleriP9__siginfoPv + 304
+PID 65817 received SIGSEGV for address: 0x7fe23f39d000
+0   segfault-handler.node               0x0000000110840e60 _ZL16segfault_handleriP9__siginfoPv + 304
