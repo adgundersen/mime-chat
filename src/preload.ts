@@ -25,8 +25,8 @@ process.once("loaded", () => {
       ipcRenderer.send("update-recorder", message.content);
     }
 
-    if (message.endpoint === "message") {
-      ipcRenderer.send("message", message.content);
+    if (message.endpoint === "client-message") {
+      ipcRenderer.send("client-message", message.content);
     }
 
   });

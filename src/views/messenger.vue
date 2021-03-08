@@ -3,15 +3,16 @@
 
   <!-- List of message bubbles. -->
   <div id="messenger">
-    <MessageItem v-for="message in messages" :message="message" :key="message.id" />
+    <MessageItem v-for="message in messages" :message="message[1]" :key="message[0]" />
   </div>
 </template>
 
 <script lang="ts">
 import { defineComponent, reactive, onMounted, onUnmounted } from "vue";
-import { Message } from "@/types/message/index";
+import { RenderMessage , Annotation } from "@/types/message/index";
 import MessageItem from "@/components/messageItem.vue";
 import InputItem from "@/components/inputItem/inputItem.vue";
+import useMitt from "@/modules/mitt";
 
 export default defineComponent({
   name: "Messenger",
@@ -22,32 +23,42 @@ export default defineComponent({
   },
 
   setup() {
+    const { emitter } = useMitt();
     // List of messages in the view.
     // Oldest message first.
-    const messages: Message[] = reactive([]);
-    const messages_ref: any = {};
+    const messages = reactive(new Map());
 
-    // Render a message.
-    // Called on "enter" instead of on "recv message"
-    const render = (message: Message) => {
-      messages.push(message);
-      messages_ref[message.id] = message;
-    };
+    let m: RenderMessage | Annotation;
 
-    // Annotate/update an existing message.
-    const annotate = (message: Message) => {
-      1 + 1;
-    };
+    const onRenderMessage = (event: any, payload: any) => { 
+
+      // render message if there is content.
+      if (payload.message.content) {
+        m = payload.message as RenderMessage;
+
+        messages.set(m.uid, m);
+
+      } else {
+        // must be an annotation, update messages.
+        m = payload.message as Annotation;
+
+        if (messages.has(m.uid)) {
+          messages.get(m.uid).context = m.context;
+          messages.get(m.uid).content.text = m.text;
+        }
+
+      }
+    }
 
     onMounted(() => {
+      emitter.on('self-message', (message) => messages.set(message.uid, message));
       // Listen for new messages to render.
-      window.ipcRenderer.on("render-message", (event, payload) => {
-        if (payload.message.content) render(payload.message);
-      });
+      window.ipcRenderer.on("render-message", onRenderMessage);
     });
 
     onUnmounted(() => {
       window.ipcRenderer.removeAllListeners("render-message");
+      emitter.all.clear();
     });
 
     return {

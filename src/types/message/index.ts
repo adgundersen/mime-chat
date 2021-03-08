@@ -1,18 +1,26 @@
-export interface Message {
+export interface UserCreds {
+    email: string;
+    password: string;
+}
+
+export interface RenderMessage {
     content: {
         text: string;
-        audio: boolean | Buffer;
+        audio: boolean | string;
     };
     context: string;
     modifier: string;
-    id: string;
+    uid: string;
 }
 
-interface MessageTransform {
-    initialTranslate: string;
-    finalTranslate: string;
+export interface ClientMessage {
+    text: string;
+    audio: boolean | string;
+    uid: string;
 }
 
-export interface MessageAnimeFunc {
-    (message: SVGElement, transform: MessageTransform, scrollHeight?: number | undefined, targetList?: NodeList | undefined): void;
+export interface Annotation {
+    text: string;
+    context: string;
+    uid: string;
 }

@@ -12,7 +12,7 @@ let record = false;
 const audioContainer = {
     input: '',
 }
-const encoding = "base64";
+const encoding = "hex";
 const audioOptions = {
     channelCount: 1,
     sampleFormat: 16,
@@ -22,10 +22,13 @@ const audioOptions = {
 }
 
 // callback run on space bar key up and down.
-const updateRecorder = (_event, payload: boolean): void => {
-    record = payload;
+const updateRecorder = (_event, payload: {
+    isRecording: boolean;
+    uid: string | null;
+}): void => {
+    record = payload.isRecording;
     if (!record) {
-        sendAudio(Buffer.from(audioContainer.input, 'base64'));
+        if (payload.uid) sendAudio(audioContainer.input, payload.uid);
     }
 };
 
