@@ -28,6 +28,7 @@ export default function useInputController() {
 
     // send message on ENTER.
     const onEnter = () => {
+
         if (input.value) {
             // remove first character of input.
             const text = input.value.substring(1);
@@ -48,10 +49,12 @@ export default function useInputController() {
             if (textInput) textInput.value = ''; 
             input.value = " ";
         }
+
     }
 
     // update input on keydown event & listen for special commands.
     const onKeyDown = (e: KeyboardEvent) => {
+
         if (textInput) textInput.focus();
 
         // keyboardCharMap is an array of arrays, with each inner
@@ -64,6 +67,7 @@ export default function useInputController() {
         if (e.shiftKey) {
           iCol = 1;
         }
+
         const ch = keyboardCharMap[e.keyCode][iCol];
 
         // Optionally do things with non-printables,
@@ -84,6 +88,7 @@ export default function useInputController() {
           default:
             input.value += ch;
         }
+        
     }
 
     // stop stream recording and render audio message on space key up event.
@@ -122,12 +127,16 @@ export default function useInputController() {
 
     // watch keyboard input & update current state.
     watch(input, (input, prevInput) => {
+
+        // 
         if (prevInput !== "" || prevInput.length > 0) {
             if (!isRecording.value) {
                 isTyping.value = true;
             }
             return;
         }
+
+        //
         if (input === " " && isRecording.value === false) {
             isTyping.value = false;
             isRecording.value = true;
@@ -137,7 +146,9 @@ export default function useInputController() {
             });
             return;
         }
+
         isTyping.value = true;
+
     });
 
     return {

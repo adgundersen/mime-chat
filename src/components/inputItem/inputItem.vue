@@ -5,16 +5,21 @@
     :class="{ playing: isRecording }"
     :style="{ top: `${elementY}px`, left: `${elementX}px` }"
   >
+
+    <!-- animations for recording and on-standby -->
     <span v-if="isRecording" class="play"></span>
-    <span v-if="isRecording" class="pause"></span>
-    <div class="text-input" v-show="isTyping && input.length > 0">
-      <div class="initials">A</div>
-      <input id="textInput" type="text" />
-    </div>
+    <span v-if="isRecording" class="pause">
+      <div class="rec-icon"></div>
+    </span>
+
+    <!-- Show text input on key-down -->
+    <input id="textInput" type="text" v-show="isTyping && input.length > 0"/>
+
   </div>
 </template>
 
 <script lang="ts">
+
 import { defineComponent } from "vue";
 import draggify from "@/modules/draggify";
 import useInputController from "./inputController";
@@ -22,7 +27,11 @@ import useInputController from "./inputController";
 export default defineComponent({
   name: "InputItem",
   setup() {
+
+    // Calculate position of inputItem on drag.
     const { elementX, elementY } = draggify({ elementId: "inputItem" });
+
+    // 
     const { input, isRecording, isTyping } = useInputController();
 
     return {
@@ -37,52 +46,69 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
-.text-input {
-  position: absolute;
-  top: 50%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  left: 50%;
-  background-color: #fff;
-  transform: translate(-12%, -50%);
-  border-radius: 25px;
-  input {
-    border-top-right-radius: 25px;
-    border-bottom-right-radius: 25px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    outline: none;
-    border: none;
-    pointer-events: none;
+
+#textInput {
+  width: 150px;
+  height: 36px;
+
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+
+  padding: 0;
+  margin-left: 18px;
+
+  outline: none;
+  border: none;
+  pointer-events: none;
+  animation-name: expand;
+  animation-duration: 0.5s;
+}
+
+@keyframes expand {
+  from {
+    width: 0px;
   }
-  .initials {
-    border-radius: 50%;
-    width: 35px;
-    height: 35px;
-    display: flex;
-    text-align: center;
-    justify-content: center;
-    align-items: center;
+  to {
+    width: 150px; 
+  }
+}
+
+.rec-icon {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: red;
+  transform: translate(14px);
+
+  animation-name: rec;
+  animation-duration: 0.5s;
+}
+
+@keyframes rec {
+  from {
+    transform: translate(14px) scale(0.3);
+  }
+  to {
+    transform: translate(14px) scale(1.0);
   }
 }
 
 .input-item {
   position: absolute;
 
-  width: 30px;
-  height: 30px;
+  display: flex;
+  align-items: center;
 
-  border-radius: 19px;
+  padding: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 18px;
 
   z-index: 20;
 
-  top: 200px;
-  right: 0px;
-
   background-color: white;
-  border: 4px solid #C3C3C3;
 
   cursor: pointer;
 
@@ -174,4 +200,5 @@ export default defineComponent({
     box-shadow: 0 0 0 0.55em rgba(195, 195, 195, 0.45);
   }
 }
+
 </style>
