@@ -75,7 +75,6 @@ export default defineComponent({
       router.push({ name: "login" });
     } 
 
-
     const { emitter } = useMitt();
 
     // List of messages in the view.
