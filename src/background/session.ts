@@ -129,7 +129,8 @@ export function initSession(): void {
     });
 
     socket.on('close', () => {
-        console.log('Connection droped! Restarting...')
+        console.log('Connection droped! Restarting...');
+        auth = false;
         initSession();
     });
 
