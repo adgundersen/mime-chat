@@ -1,14 +1,18 @@
 <template>
   <div id="app" v-if="ready">
 
-    <button class="titlebar">
+    <button class="titlebar" />
 
-    </button>
-
-        <!-- Menu -->
+    <!-- Minimize and exit buttons. -->
     <span class="menu">
-      <button class="menuButton exitButton" @click.prevent="callNavbar('close')"></button>
-      <button class="menuButton minimizeButton" @click.prevent="callNavbar('min')"></button>
+      <button 
+        class="menuButton exitButton" 
+        @click.prevent="callNavbar('close')" 
+      />
+      <button 
+        class="menuButton minimizeButton" 
+        @click.prevent="callNavbar('min')" 
+      />
     </span>
 
     <!-- Windows -->

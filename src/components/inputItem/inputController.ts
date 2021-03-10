@@ -74,6 +74,7 @@ export default function useInputController() {
         // like CR, ESC, Backspace, LF, Tab, Arrows, F1-F24, etc.
         // See the arrary "keyboardNameMap" module for possible keys.
         const cmd = keyboardNameMap[e.keyCode];
+        
         switch (cmd) {
           case "ENTER":
             onEnter();
@@ -88,7 +89,7 @@ export default function useInputController() {
           default:
             input.value += ch;
         }
-        
+
     }
 
     // stop stream recording and render audio message on space key up event.

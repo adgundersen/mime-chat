@@ -76,7 +76,7 @@ export default defineComponent({
 .rec-icon {
   width: 8px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 50%;
   background-color: red;
   transform: translate(14px);
 
@@ -106,7 +106,7 @@ export default defineComponent({
 
   border-radius: 18px;
 
-  z-index: 20;
+  z-index: 3;
 
   background-color: white;
 
