@@ -200,7 +200,7 @@ export default defineComponent({
 
   margin: 2px;
   border-radius: 2.5px;
-  background-color: #383838;
+  background-color: #9B9B9B;
 }
 
 .settingsOption {
