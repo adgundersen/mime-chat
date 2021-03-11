@@ -9,12 +9,14 @@ wss.on("connection", function connection(ws, req) {
 
     console.log(message)
     if (message === 'no-token' || message === 'undefined') {
-      ws.send('success');
-    } else if (message instanceof Buffer) {
+      ws.send('locked');
+    } else if (message instanceof String || typeof message === "string") {
       // audio message
-
+      console.log('caught the token', message)
+      ws.send('success');
     } else {
       const parsed = JSON.parse(message);
+      console.log('parsed', parsed)
     }
 
   });

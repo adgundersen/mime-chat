@@ -35,9 +35,9 @@ import { RenderMessage , Annotation } from "@/types/message/index";
 import MessageItem from "@/components/messageItem.vue";
 import InputItem from "@/components/inputItem/inputItem.vue";
 import useMitt from "@/modules/mitt";
-
 import { useRouter } from "vue-router";
 import { useAuth } from "@/modules/auth";
+import  { useIpc } from "@/modules/ipc";
 
 export default defineComponent({
   name: "Messenger",
@@ -49,6 +49,7 @@ export default defineComponent({
 
   setup() {
 
+    const { post } = useIpc();
     const { logout } = useAuth();
     const router = useRouter();
 
@@ -73,6 +74,7 @@ export default defineComponent({
     const onLogout = () => {
       logout();
       router.push({ name: "login" });
+      post("logout", "")
     } 
 
     const { emitter } = useMitt();

@@ -77,6 +77,11 @@ const onClientMessage = (_event, payload: ClientMessage): void => {
     socket.send(JSON.stringify(payload));
 }
 
+const restart = () => {    
+    auth = false;
+    initSession();
+}
+
 // Run every time we want to connect to backend.
 export function initSession(): void {
 
@@ -99,6 +104,10 @@ export function initSession(): void {
     // handle user message event
     ipcMain.removeAllListeners('client-message');
     ipcMain.on('client-message', onClientMessage);
+
+    // handle renderer logout event
+    ipcMain.removeAllListeners('logout');
+    ipcMain.on('logout', (_event, _payload: string) => restart());
 
     // Connect to the backend.
     socket.on('open', () => {
@@ -130,14 +139,15 @@ export function initSession(): void {
 
     socket.on('close', () => {
         console.log('Connection droped! Restarting...');
-        auth = false;
-        initSession();
+        restart();
     });
 
     socket.on("message", onMessage);
 }
 
+
 export function sendAudio(content: string, uid: string): void {
     const m = clientMessage("", content, uid);
     socket.send(JSON.stringify(m));
 }
+

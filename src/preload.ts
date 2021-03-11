@@ -29,6 +29,10 @@ process.once("loaded", () => {
       ipcRenderer.send("client-message", message.content);
     }
 
+    if (message.endpoint === "logout") {
+      ipcRenderer.send("logout", message.content);
+    }
+
   });
 
 });
