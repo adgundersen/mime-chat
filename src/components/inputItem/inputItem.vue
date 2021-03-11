@@ -143,28 +143,22 @@ export default defineComponent({
     .pause {
       opacity: 1;
       &::before {
-        -moz-animation: audio1 1.5s infinite ease-in-out;
-        -o-animation: audio1 1.5s infinite ease-in-out;
-        -webkit-animation: audio1 1.5s infinite ease-in-out;
-        animation: audio1 1.5s infinite ease-in-out;
+        -moz-animation: circle1 1.5s infinite ease-in-out;
+        -o-animation: circle1 1.5s infinite ease-in-out;
+        -webkit-animation: circle1 1.5s infinite ease-in-out;
+        animation: circle1 1.5s infinite ease-in-out;
       }
       &::after {
-        -moz-animation: audio2 2.2s infinite ease-in-out;
-        -o-animation: audio2 2.2s infinite ease-in-out;
-        -webkit-animation: audio2 2.2s infinite ease-in-out;
-        animation: audio2 2.2s infinite ease-in-out;
+        -moz-animation: circle2 2.2s infinite ease-in-out;
+        -o-animation: circle2 2.2s infinite ease-in-out;
+        -webkit-animation: circle2 2.2s infinite ease-in-out;
+        animation: circle2 2.2s infinite ease-in-out;
       }
     }
   }
 }
 
-.animate-audio1 {
-  -moz-animation: audio1 1.5s infinite ease-in-out;
-  -o-animation: audio1 1.5s infinite ease-in-out;
-  -webkit-animation: audio1 1.5s infinite ease-in-out;
-  animation: audio1 1.5s infinite ease-in-out;
-}
-@keyframes audio1 {
+@keyframes circle1 {
   0%,
   100% {
     box-shadow: 0 0 0 0.4em rgba(195, 195, 195, 0.4);
@@ -179,13 +173,8 @@ export default defineComponent({
     box-shadow: 0 0 0 0.25em rgba(195, 195, 195, 0.25);
   }
 }
-.animate-audio2 {
-  -moz-animation: audio2 2.2s infinite ease-in-out;
-  -o-animation: audio2 2.2s infinite ease-in-out;
-  -webkit-animation: audio2 2.2s infinite ease-in-out;
-  animation: audio2 2.2s infinite ease-in-out;
-}
-@keyframes audio2 {
+
+@keyframes circle2 {
   0%,
   100% {
     box-shadow: 0 0 0 0.25em rgba(195, 195, 195, 0.15);
