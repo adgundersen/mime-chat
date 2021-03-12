@@ -50,7 +50,9 @@
         </div>
 
         <!-- Render Crimata icon or friend's initials. -->
-        <div v-if="message.modifier == 'fr'" class="photo">
+        <div v-if="message.modifier == 'fr'" class="photo"
+          :class="{ playing: isPlaying }"
+        >
           {{ message.context[0] }}
         </div>
 
@@ -65,7 +67,7 @@
 
 <script lang='ts'>
 
- import {defineComponent} from 'vue';
+ import {defineComponent, ref, onMounted} from 'vue';
 
  export default defineComponent({
   name: "MessageItem",
@@ -75,6 +77,29 @@
         type: Object,
         required: true
       } 
+  },
+
+  setup(props) {
+    const isPlaying = ref(false);
+
+    const onStopPlayback = (e: any) => {
+      window.ipcRenderer.removeAllListeners("stop-playback-anim");
+      isPlaying.value = false
+    }
+
+    onMounted(() => {
+
+      // Turn on audio playback animation if audio.
+      if (props.message.content.audio === true) {
+        window.ipcRenderer.on("stop-playback-anim", onStopPlayback);
+        isPlaying.value = true
+      }
+
+    })
+
+    return {
+      isPlaying
+    }
   }
 
  })
@@ -152,6 +177,15 @@
     animation-duration: 0.25s;
   }
 
+  @keyframes appear {
+    from {
+      transform: scale(0.3);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
   #aiBubble {
     background-color: white;
   }
@@ -191,12 +225,26 @@
     border-radius: 15px;
   }
 
-  @keyframes appear {
-    from {
-      transform: scale(0.3);
+  // Apply for audio message playback.
+  .playing {
+    animation-name: circle1;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes circle1 {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0.4em rgba(195, 195, 195, 0.4), 0 0 0 0.25em rgba(195, 195, 195, 0.15);
     }
-    to {
-      transform: scale(1);
+    25% {
+      box-shadow: 0 0 0 0.15em rgba(195, 195, 195, 0.15), 0 0 0 0.4em rgba(195, 195, 195, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 0 0.55em rgba(195, 195, 195, 0.55), 0 0 0 0.15em rgba(195, 195, 195, 0.05);
+    }
+    75% {
+      box-shadow: 0 0 0 0.25em rgba(195, 195, 195, 0.25), 0 0 0 0.55em rgba(195, 195, 195, 0.45);
     }
   }
 

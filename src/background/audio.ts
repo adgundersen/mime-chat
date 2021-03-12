@@ -4,6 +4,8 @@
 
 import { sendAudio } from './session'
 import { ipcMain } from "electron";
+import { backgroundMitt } from './emitter';
+
 const portAudio = require('naudiodon');
 
 let ai: typeof portAudio.AudioIO | null = null;
@@ -83,9 +85,14 @@ export function play(input: Buffer): void {
 
     const audio = bufSplit(input, 8192);
 
-    // call this fuction after last audio chunk has been written.
+    // Called on end of write.
     const callback = () => {
-        // TODO: clear portAudio writable buffer on write end.
+
+        // We stop audio playback anim.
+        backgroundMitt.emit('ipc-renderer', {
+            endpoint: 'stop-playback-anim'
+        });
+
     }
 
     write();
