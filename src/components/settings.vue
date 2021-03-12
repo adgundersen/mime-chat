@@ -35,18 +35,11 @@
     name: "Settings",
 
     setup() {
-      let toggleSettings = ref(false);
+      const toggleSettings = ref(false);
 
       const { post } = useIpc();
       const { logout } = useAuth();
       const router = useRouter();
-
-
-      // When settings is showing.
-      const onActive = () => {
-        toggleSettings.value = true;
-        window.addEventListener("keydown", onEscape);
-      }
 
       // Listen for escape key to close settings.
       const onEscape = (e: any) => {
@@ -54,6 +47,12 @@
           toggleSettings.value = false;
         }
         window.removeEventListener("keydown", onEscape);
+      }
+
+      // When settings is showing.
+      const onActive = () => {
+        toggleSettings.value = true;
+        window.addEventListener("keydown", onEscape);
       }
 
       // When user clicks logout button in settings.

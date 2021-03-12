@@ -10,14 +10,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted, onUnmounted } from "vue";
+import { defineComponent, onMounted, onUnmounted } from "vue";
 import MessageItem from "@/components/messageItem.vue";
 import InputItem from "@/components/inputItem/inputItem.vue";
 import Settings from "@/components/settings.vue";
 import useMitt from "@/modules/mitt";
-import { useRouter } from "vue-router";
-import { useAuth } from "@/modules/auth";
-import  { useIpc } from "@/modules/ipc";
 import useMessages from '@/modules/messages';
 
 export default defineComponent({
@@ -29,35 +26,8 @@ export default defineComponent({
   },
   setup() {
 
-    const { post } = useIpc();
-    const { logout } = useAuth();
-    const router = useRouter();
     const { emitter } = useMitt();
     const { messages, addMessage, updateMessage } = useMessages();
-
-    // controls settings rendering. 
-    const toggleSettings = ref(false);
-
-    // Listen for escape key to close settings.
-    const onEscape = (e: KeyboardEvent) => {
-      if(e.key === "Escape") {
-        toggleSettings.value = false;
-      }
-      window.removeEventListener("keydown", onEscape);
-    }
-
-    // When user clicks settings button.
-    const onSettings = () => {
-      toggleSettings.value = true;
-      window.addEventListener("keydown", onEscape);
-    }
-
-    // When user clicks logout button in settings.
-    const onLogout = () => {
-      logout();
-      router.push({ name: "login" });
-      post("logout", "");
-    } 
 
     const onRenderMessage = (_event: any, payload: any) => { 
 
