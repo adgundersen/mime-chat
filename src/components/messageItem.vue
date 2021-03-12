@@ -80,7 +80,7 @@
   },
 
   setup(props) {
-    let isPlaying = ref(false);
+    const isPlaying = ref(false);
 
     const onStopPlayback = (e: any) => {
       window.ipcRenderer.removeAllListeners("stop-playback-anim");
