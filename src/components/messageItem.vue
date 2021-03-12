@@ -42,7 +42,7 @@
       </div>
 
       <!-- message context -->
-      <span class="context">
+      <span v-if="message.isChild === false" class="context">
 
         <!-- Render Crimata icon or friend's initials. -->
         <div v-if="message.modifier == 'ai'" class="photo">
@@ -68,6 +68,7 @@
 <script lang='ts'>
 
  import {defineComponent, ref, onMounted} from 'vue';
+
 
  export default defineComponent({
   name: "MessageItem",
