@@ -29,22 +29,62 @@ export default defineComponent({
     const { emitter } = useMitt();
     const { messages, addMessage, updateMessage } = useMessages();
 
-    const onRenderMessage = (_event: any, payload: any) => { 
+    let prevRef: string; // ref to previous message
+    let activeGroup = false; // if active group exists.
 
-      // render message if there is content.
-      if (payload.message.content) {
-        addMessage(payload.message);
+    // When backend has new message.
+    const onRenderMessage = (_event: any, payload: any) => { 
+      let message = payload.message; // cleaner
+
+      // Check type and handle accordingly.
+      if (message.content) {
+        addMessage(message);
       } else {
-        // must be an annotation, update message.
-        updateMessage(payload.message);
+        message = updateMessage(message);
       }
+
+      // Check for grouping.
+      if (prevRef) {
+        const prev = messages.value.get(prevRef)
+        const current = messages.value.get(message.uid)
+
+        console.log(`${message.modifier}, ${prev.modifier}`)
+        console.log(`${message.context}, ${prev.context}`)
+        
+        // If last two messages go together...group accordingly.
+        if (current.time < prev.time + 20000 && current.modifier === prev.modifier && current.context === prev.context) {
+
+          if (activeGroup) {
+            prev.isChild = "middle"
+          } else {
+            prev.isChild = "first"
+          }
+
+          // Current always last child.
+          current.isChild = "last"
+          activeGroup = true
+        }
+
+        // Else...reset activeGroup.
+        else {
+          activeGroup = false
+        }
+
+      }
+
+      // Set previous message for next time.
+      prevRef = message.uid
 
     }
 
     onMounted(() => {
-      // Listen for new messages to render.
+
+      // Front end listener.
       emitter.on('self-message', (message) => addMessage(message));
+
+      // Back end listener.
       window.ipcRenderer.on("render-message", onRenderMessage);
+
     });
 
     onUnmounted(() => {

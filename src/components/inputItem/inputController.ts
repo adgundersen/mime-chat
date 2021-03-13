@@ -10,14 +10,10 @@ import useMitt from "@/modules/mitt";
 import { useIpc } from '@/modules/ipc';
 import keyboardNameMap from "./keyBoardMaps/keyboardNameMap";
 import keyboardCharMap from "./keyBoardMaps/keyboardCharMap";
-import { RenderMessage, ClientMessage } from "@/types/message/index";
-import { v4 as uuidv4 } from 'uuid';
-import {clientMessage, renderMessage} from '@/modules/message';
 import anime from "animejs";
+import { clientMessage, renderMessage } from '@/modules/message';
 
 let textInput: HTMLInputElement | null;
-let m: RenderMessage | ClientMessage;
-let uid: string;
 
 // Animation functions for text input element.
 function expandInput() {
@@ -50,24 +46,27 @@ export default function useInputController() {
     const input = ref("");
     const capsLock = ref(false);
 
+    // Utility function to render message.
+    const render = (text: string, audio: boolean | string, context: string, modifier: string): string => {
+        const m = renderMessage({ text, audio, context, modifier });
+        emitter.emit("self-message", m);
+        console.log(m.time)
+        return m.uid;
+    }
+
     // send message on ENTER.
     const onEnter = () => {
 
         if (input.value) {
 
-            uid = uuidv4();
+            // Render the message immediately and get its unique id.
+            const uid = render(input.value, false, "", "sf");
 
-            m = renderMessage(input.value, false, "sf", uid);
+            // Then send it to the backend for processing.
+            const clientM = clientMessage(input.value, false, uid);
+            post('client-message', clientM);
 
-            // render user message.
-            emitter.emit("self-message", m);
-
-            m = clientMessage(m.content.text, m.content.audio, uid);
-
-            // send message to main process.
-            post('client-message', m);
-
-            // reset text input.
+            // Reset the text input.
             if (textInput) textInput.value = ''; 
             input.value = " ";
         }
@@ -127,18 +126,15 @@ export default function useInputController() {
 
             isRecording.value = false;
 
-            uid = uuidv4();
-
-            // render audio message.
-            m = renderMessage("", false, "sf", uid);
-            emitter.emit("self-message", m);
-
-            // stop stream recording.
+            // // Render the message immediately and get its unique id.
+            const uid = render("", "", "", "sf");
+            // Notify main process to stop recording and send send audio to backend for analysis.
             post('update-recorder', {
                 isRecording: isRecording.value,
                 uid
             }); 
 
+            // Reset input.
             input.value = ''
         }
         else if (e.code === "CapsLock") {
@@ -157,7 +153,6 @@ export default function useInputController() {
         window.removeEventListener("keydown", onKeyDown);
         window.removeEventListener("keyup", onKeyUp);
     });
-
 
     // watch keyboard input & update inputItem state.
     watch(input, (input, prevInput) => {

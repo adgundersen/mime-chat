@@ -28,18 +28,21 @@ function deleteOldest() {
 export default function useMessages() {
 
     const addMessage = (m: RenderMessage) => {
+      console.log(`Adding message: ${m.content.text}`)
+
       // check for message limit before setting a new message.
       if (messages.value.size >= sizeLimit) deleteOldest();
       
       messages.value.set(m.uid, m);
     }
 
-    const updateMessage = (m: Annotation) => {
+    const updateMessage = (a: Annotation) => {
         // update message if in the map.
-        if (messages.value.has(m.uid)) {
-            messages.value.get(m.uid).context = m.context;
-            messages.value.get(m.uid).content.text = m.text;
-        }
+        const m = messages.value.get(a.uid)
+        m.context = a.context
+        m.text = a.text
+
+        return m
     }
 
     const saveMessages = () => {
