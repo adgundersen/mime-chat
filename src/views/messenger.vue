@@ -11,7 +11,6 @@
 
 <script lang="ts">
 import { defineComponent, onMounted, onUnmounted } from "vue";
-import { RenderMessage } from "@/types/message/index";
 import MessageItem from "@/components/messageItem.vue";
 import InputItem from "@/components/inputItem/inputItem.vue";
 import Settings from "@/components/settings.vue";
@@ -30,35 +29,62 @@ export default defineComponent({
     const { emitter } = useMitt();
     const { messages, addMessage, updateMessage } = useMessages();
 
-    // Reference to previous message for grouping purposes.
-    let prevMessage: RenderMessage;
+    let prevRef: string; // ref to previous message
+    let activeGroup = false; // if active group exists.
 
+    // When backend has new message.
     const onRenderMessage = (_event: any, payload: any) => { 
-      const message = payload.message; // cleaner
+      let message = payload.message; // cleaner
 
-      // render message if there is content.
+      // Check type and handle accordingly.
       if (message.content) {
         addMessage(message);
-      } 
-
-      // must be an annotation, update message.
-      else {
-        updateMessage(message);
+      } else {
+        message = updateMessage(message);
       }
 
-      // Also want to check if message should be grouped.
-      // Message context and modifier needs to be same as previous message while also having close times (20s).
-      if (message.time < prevMessage.time + 20000 && message.context == prevMessage.context && message.modifier == prevMessage.modifier) {
+      // Check for grouping.
+      if (prevRef) {
+        const prev = messages.value.get(prevRef)
+        const current = messages.value.get(message.uid)
 
-        prevMessage.isChild = true;
+        console.log(`${message.modifier}, ${prev.modifier}`)
+        console.log(`${message.context}, ${prev.context}`)
+        
+        // If last two messages go together...group accordingly.
+        if (current.time < prev.time + 20000 && current.modifier === prev.modifier && current.context === prev.context) {
+
+          if (activeGroup) {
+            prev.isChild = "middle"
+          } else {
+            prev.isChild = "first"
+          }
+
+          // Current always last child.
+          current.isChild = "last"
+          activeGroup = true
+        }
+
+        // Else...reset activeGroup.
+        else {
+          activeGroup = false
+        }
+
       }
+
+      // Set previous message for next time.
+      prevRef = message.uid
 
     }
 
     onMounted(() => {
-      // Listen for new messages to render.
+
+      // Front end listener.
       emitter.on('self-message', (message) => addMessage(message));
+
+      // Back end listener.
       window.ipcRenderer.on("render-message", onRenderMessage);
+
     });
 
     onUnmounted(() => {

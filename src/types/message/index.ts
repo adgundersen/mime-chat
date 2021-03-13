@@ -12,7 +12,7 @@ export interface RenderMessage {
     modifier: string;
     time: number;
     uid: string;
-    isChild: boolean;
+    isChild: string;
 }
 
 export interface ClientMessage {

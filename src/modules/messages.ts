@@ -16,14 +16,20 @@ if (messagesString) {
 
 export default function useMessages() {
 
-    const addMessage = (m: RenderMessage) => messages.value.set(m.uid, m);
+    // Add new message and update previous message if nessesary.
+    const addMessage = (m: RenderMessage) => {
+      console.log(`Adding message: ${m.content.text}`)
+      messages.value.set(m.uid, m);
+    }
 
-    const updateMessage = (m: Annotation) => {
-        // update message if in the map.
-        if (messages.value.has(m.uid)) {
-            messages.value.get(m.uid).context = m.context;
-            messages.value.get(m.uid).content.text = m.text;
-        }
+    const updateMessage = (a: Annotation) => {
+        console.log("Updating message...")
+
+        const m = messages.value.get(a.uid)
+        m.context = a.context
+        m.text = a.text
+
+        return m
     }
 
     const saveMessages = () => {
