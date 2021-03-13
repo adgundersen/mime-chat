@@ -119,6 +119,8 @@
 
   z-index: 2;
   background-color: #EBEBEB;
+
+  cursor: pointer;
 }
 
 .settingsButtonDot {
@@ -128,6 +130,7 @@
   margin: 2px;
   border-radius: 2.5px;
   background-color: #9B9B9B;
+
 }
 
 .settingsOption {
