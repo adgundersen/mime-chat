@@ -101,17 +101,10 @@ export default defineComponent({
 
 <style lang="scss" scoped>
 #messenger {
-  position: fixed;
-
   width: 100vw;
+  height: 100vh;
 
-  overflow-y: scroll;
-
-  bottom: 0;
-
-  overflow-y: scroll;
-
-  bottom: 0;
+  overflow: auto;
 }
 
 #messenger::-webkit-scrollbar {
