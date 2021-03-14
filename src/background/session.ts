@@ -5,8 +5,7 @@ import { backgroundMitt } from './emitter';
 import { ipcMain } from "electron";
 import { play } from './audio';
 import { UserCreds, ClientMessage, RenderMessage, Annotation } from "@/types/message/index";
-import { clientMessage, initRenderMessageFromString } from '@/modules/message';
-import { v4 as uuidv4 } from 'uuid';
+import { clientMessage, renderMessage } from '@/modules/message';
 
 const ip = 'ws://127.0.0.1';
 const port = 8760;
@@ -43,20 +42,25 @@ const onAuthSession = async (e: any, payload: string | UserCreds | null): Promis
     });
 };
 
-const onMessage = (message_str: string): void => {
+const onMessage = (messageStr: string): void => {
 
     while (!auth) {
-        backgroundMitt.emit('auth-res', message_str);
+        backgroundMitt.emit('auth-res', messageStr);
         return;
     }
 
     // Decode the message.
-    const m = JSON.parse(message_str)
+    const m = JSON.parse(messageStr)
     let message: RenderMessage | Annotation;
 
     // Check to see if this is a Render Message.
     if (m.content) {
-        message = initRenderMessageFromString(message_str)
+         message = renderMessage({
+            text: m.content.text,
+            audio: m.content.audio,
+            context: m.context,
+            modifier: m.modifier,
+        });
 
         // Play audio if any.
         if (message.content.audio) {
