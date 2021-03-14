@@ -25,22 +25,52 @@ function deleteOldest() {
    messages.value.delete(lastKey);
 }
 
+// Is the message div scrolled to the bottom?
+let isScrolledToBottom: boolean;
+
+// Update isScrolledToBottom
+const updateScrollRef = () => {
+  const e = document.getElementById("messenger")
+  if (e) {
+    isScrolledToBottom = e.scrollHeight - e.clientHeight <= e.scrollTop + 1
+  }
+}
+
+// Adjust scroll after we add content to the messenger.
+const adjustScroll = () => {
+  const e = document.getElementById("messenger")
+  if (e) {
+    if (isScrolledToBottom) {
+      e.scrollTo({
+        top: e.scrollHeight - e.clientHeight,
+        behavior: 'smooth'
+      });
+    }
+  }
+}
+
 export default function useMessages() {
 
     const addMessage = (m: RenderMessage) => {
-      console.log(`Adding message: ${m.content.text}`)
+      updateScrollRef() // must update before we add new elements.
 
       // check for message limit before setting a new message.
       if (messages.value.size >= sizeLimit) deleteOldest();
-      
+
       messages.value.set(m.uid, m);
+
+      setTimeout(adjustScroll, 10);
     }
 
     const updateMessage = (a: Annotation) => {
+        updateScrollRef()
+
         // update message if in the map.
         const m = messages.value.get(a.uid)
         m.context = a.context
         m.text = a.text
+
+        setTimeout(adjustScroll, 10);
 
         return m
     }

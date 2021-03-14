@@ -114,12 +114,15 @@
   display: flex;
   flex-direction: row;
 
+  padding: 5px;
   margin-right: 20px;
-  margin-top: 24px;
+  margin-top: 19px;
 
   z-index: 2;
-  background-color: #EBEBEB;
+  background-color: Transparent;
+}
 
+.settingsIcon:hover {
   cursor: pointer;
 }
 

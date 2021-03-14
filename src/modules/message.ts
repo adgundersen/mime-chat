@@ -1,4 +1,4 @@
-// import { RenderMessage, ClientMessage } from "@/types/message/index";
+import { RenderMessage, ClientMessage } from "@/types/message/index";
 import { v4 as uuidv4 } from 'uuid';
 
 interface RenderParams {

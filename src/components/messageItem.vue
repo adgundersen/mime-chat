@@ -161,6 +161,10 @@
   .messageBox {
     display: flex;
     flex-direction: column;
+
+    // Animate on render.
+    animation-name: appear;
+    animation-duration: 0.25s;
   }
 
   #aiMessageBox {
@@ -190,17 +194,13 @@
     padding: 10px;
 
     border-radius: 18px;
-
-    // Animate on render.
-    animation-name: appear;
-    animation-duration: 0.25s;
   }
 
   @keyframes appear {
-    from {
+    10% {
       transform: scale(0.3);
     }
-    to {
+    100% {
       transform: scale(1);
     }
   }
