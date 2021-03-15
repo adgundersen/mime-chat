@@ -13,7 +13,7 @@
     </span>
 
     <!-- Show text input on key-down -->
-    <input id="textInput" type="text" />
+    <TextInput />
 
   </div>
 </template>
@@ -23,9 +23,13 @@
 import { defineComponent } from "vue";
 import draggify from "@/modules/draggify";
 import useInputController from "./inputController";
+import TextInput from "@/components/inputItem/textInput.vue"
 
 export default defineComponent({
   name: "InputItem",
+  components: {
+    TextInput
+  },
   setup() {
 
     // Calculate position of inputItem on drag.
