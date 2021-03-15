@@ -3,7 +3,7 @@
   <div
     class="text-input"
   >
-    <input
+    <input id="textInput" type="text" />
   </div>
 
 </template>

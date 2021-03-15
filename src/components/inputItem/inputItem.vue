@@ -15,6 +15,9 @@
     <!-- Show text input on key-down -->
     <TextInput />
 
+    <!-- Show suggestions menu on click -->
+    <!-- <SuggestionsMenu /> -->
+
   </div>
 </template>
 
@@ -49,21 +52,6 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
-
-#textInput {
-  width: 0px;
-  height: 36px;
-
-  border-top-right-radius: 18px;
-  border-bottom-right-radius: 18px;
-
-  padding: 0;
-  margin-left: 18px;
-
-  outline: none;
-  border: none;
-  pointer-events: none;
-}
 
 .rec-icon {
   width: 8px;
