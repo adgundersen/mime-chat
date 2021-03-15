@@ -3,7 +3,7 @@
     id="inputItem"
     class="input-item"
     :class="{ playing: isRecording }"
-    :style="{ top: `${elementY}px`, left: `${elementX}px` }"
+    :style="{ top: `${position.y}px`, left: `${position.x}px` }"
   >
 
     <!-- animations for recording and on-standby -->
@@ -15,12 +15,13 @@
     <!-- Show text input on key-down -->
     <input id="textInput" type="text" />
 
+    <div @mousedown.prevent="toggleMenu" id="helpMenu" v-if="!isDragging"></div>
+
   </div>
 </template>
 
 <script lang="ts">
-
-import { defineComponent } from "vue";
+import { defineComponent, watch, ref } from "vue";
 import draggify from "@/modules/draggify";
 import useInputController from "./inputController";
 
@@ -29,22 +30,57 @@ export default defineComponent({
   setup() {
 
     // Calculate position of inputItem on drag.
-    const { elementX, elementY } = draggify({ elementId: "inputItem" });
+    const { position, isDragging } = draggify({ elementId: "inputItem" });
 
     // determine whether the user is typing or recording.
     const { isRecording, isTyping } = useInputController();
 
+    const canOpen = ref(true);
+
+    const toggleMenu = (e: any) => {
+      if(isDragging.value === false) {
+        setImmediate(() => {
+          console.log('yuh yeet')
+        })
+        return;
+      }
+    }
+
+    watch(isDragging, (current, prev) => {
+      if (current) {
+        console.log('is dragging')
+        canOpen.value = false;
+      } else {        
+        console.log('not dragging')
+        canOpen.value = true;
+      }
+    })
+
+
     return {
-      elementX,
-      elementY,
+      position,
       isRecording,
       isTyping,
+      toggleMenu,
+      isDragging,
+      canOpen
     };
   },
 });
 </script>
 
 <style lang="scss" scoped>
+#helpMenu {
+  width: 150px;
+  height: 150px;
+  border: 1px solid red;
+  background-color: transparent;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  border-radius: 18px;
+}
 
 #textInput {
   width: 0px;
