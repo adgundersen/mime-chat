@@ -5,6 +5,7 @@
     :class="{ playing: isRecording }"
     :style="{ top: `${elementY}px`, left: `${elementX}px` }"
   >
+    AG
 
     <!-- animations for recording and on-standby -->
     <span v-if="isRecording" class="play"></span>
@@ -13,7 +14,7 @@
     </span>
 
     <!-- Show text input on key-down -->
-    <TextInput />
+    <TextInput :position="elementX"/>
 
     <!-- Show suggestions menu on click -->
     <!-- <SuggestionsMenu /> -->
@@ -53,44 +54,28 @@ export default defineComponent({
 
 <style lang="scss" scoped>
 
-.rec-icon {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: red;
-  transform: translate(14px);
-
-  animation-name: rec;
-  animation-duration: 0.5s;
-}
-
-@keyframes rec {
-  from {
-    transform: translate(14px) scale(0.3);
-  }
-  to {
-    transform: translate(14px) scale(1.0);
-  }
-}
-
 .input-item {
   position: absolute;
 
   display: flex;
   align-items: center;
+  justify-content: center;
 
   padding: 0;
 
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
 
-  border-radius: 18px;
+  border: 4px solid #C6C6C6;
+  border-radius: 24px;
 
   z-index: 3;
 
   background-color: white;
 
   cursor: pointer;
+
+  box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.15);
 
   .play,
   .pause {
@@ -135,6 +120,26 @@ export default defineComponent({
         animation: circle2 2.2s infinite ease-in-out;
       }
     }
+  }
+}
+
+.rec-icon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: red;
+  transform: translate(14px);
+
+  animation-name: rec;
+  animation-duration: 0.5s;
+}
+
+@keyframes rec {
+  from {
+    transform: translate(14px) scale(0.3);
+  }
+  to {
+    transform: translate(14px) scale(1.0);
   }
 }
 

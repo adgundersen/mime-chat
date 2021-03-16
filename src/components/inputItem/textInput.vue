@@ -2,6 +2,7 @@
 
   <div
     class="text-input"
+    :class="`text-input-${updateSide}`"
   >
     <input id="textInput" type="text" />
   </div>
@@ -9,22 +10,30 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, ref, watch } from "vue";
 
 export default defineComponent({
   name: "TextInput",
 
-  props: {
+  data: {
 
     // Where is avatar?
-    left: Boolean
+    position: Number
 
   },
 
-  setup(props) {
+  setup(data) {
+
+    const side = ref("")
+    side.value = "left"
+    
+    // Watch the position of parent.
+    // watch(data.position, (position, prevPosition) => {
+    //   console.log("position moved")
+    // })
 
     return {
-
+      side
     }
   }
 })
