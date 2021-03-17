@@ -8,7 +8,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, watch } from "vue";
+import { defineComponent } from "vue";
 
 export default defineComponent({
   name: "TextInput",
@@ -44,17 +44,6 @@ export default defineComponent({
 
   transform: translateX(50px) scale(0.3);
 
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateX(50px) scale(0.3);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(110px) scale(1.0);
-  }
 }
 
 </style>

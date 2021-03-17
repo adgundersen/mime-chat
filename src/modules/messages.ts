@@ -66,13 +66,16 @@ export default function useMessages() {
         updateScrollRef()
 
         // update message if in the map.
-        const m = messages.value.get(a.uid)
-        m.context = a.context
-        m.text = a.text
+        const message = messages.value.get(a.uid)
+        message.context = a.context
+        message.content.text = a.text
 
         setTimeout(adjustScroll, 10);
 
-        return m
+        console.log(`Annotation: ${a.text}`)
+        console.log(`Annotation: ${a.context}`)
+
+        return message
     }
 
     const saveMessages = () => {

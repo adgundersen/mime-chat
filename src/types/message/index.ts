@@ -5,7 +5,7 @@ export interface UserCreds {
 
 export interface RenderMessage {
     content: {
-        text: string;
+        text: boolean | string;
         audio: boolean | string;
     };
     context: string;

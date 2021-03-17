@@ -2,6 +2,8 @@
   <InputItem />
   <Settings />
 
+  <div id="recIcon" />
+
   <!-- List of message bubbles. -->
   <div id="messenger">
     <MessageItem v-for="message in messages" :message="message[1]" :key="message[0]" />
@@ -109,4 +111,26 @@ export default defineComponent({
 #messenger::-webkit-scrollbar {
   display: none;
 }
+
+#recIcon {
+  position: fixed;
+  right: 0;
+
+  opacity: 0;
+  transform: scale(0.0);
+
+  margin-top: 24px;
+  margin-right: 66px;
+
+
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #FF3B3B;
+
+  z-index: 2;
+
+}
+
+
 </style>

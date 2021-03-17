@@ -7,14 +7,9 @@
   >
     AG
 
-    <!-- Show audio input on spacebar -->
-    <AudioInput />
-
-
+    <!-- Recording animation on space bar -->
     <span v-if="recording" class="play"></span>
-    <span v-if="recording" class="pause">
-      <div class="rec-icon"></div>
-    </span>
+    <span v-if="recording" class="pause"></span>
 
     <!-- Show text input on key-down -->
     <TextInput />
@@ -43,12 +38,19 @@ export default defineComponent({
   },
   setup() {
 
+    // Initial position.
+    const xStart = 15;
+    const yStart = window.innerHeight - 200;
+
     // Calculate position of inputItem on drag.
-    const { elementX, elementY } = draggify({ elementId: "inputItem" });
+    const { elementX, elementY } = draggify(
+      { elementId: "inputItem" }, 
+      { x: xStart, y: yStart }
+    );
 
     // Controllers for text and audio.
-    useTextInputController(elementX)
-    const { recording } = useAudioInputController()
+    const { typing } = useTextInputController(elementX)
+    const { recording } = useAudioInputController(typing)
 
     return {
       elementX,
@@ -64,8 +66,6 @@ export default defineComponent({
 .input-item {
   position: absolute;
 
-  opacity: 1.0;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,7 +80,8 @@ export default defineComponent({
   // border: 4px solid #C6C6C6;
   border-radius: 20px;
 
-  background-color: #EBEBEB;
+  // Set opacity here to not affect child.
+  background-color: rgba(235, 235, 235, 0.75);
 
   cursor: pointer;
 

@@ -55,12 +55,7 @@ const onMessage = (messageStr: string): void => {
 
     // Check to see if this is a Render Message.
     if (m.content) {
-         message = renderMessage({
-            text: m.content.text,
-            audio: m.content.audio,
-            context: m.context,
-            modifier: m.modifier,
-        });
+         message = renderMessage(m.content.text, m.content.audio, m.context, m.modifier);
 
         // Play audio if any.
         if (message.content.audio) {
