@@ -2,22 +2,25 @@
   <div
     id="inputItem"
     class="input-item"
-    :class="{ playing: isRecording }"
+    :class="{ playing: recording }"
     :style="{ top: `${elementY}px`, left: `${elementX}px` }"
   >
     AG
 
-    <!-- animations for recording and on-standby -->
-    <span v-if="isRecording" class="play"></span>
-    <span v-if="isRecording" class="pause">
+    <!-- Show audio input on spacebar -->
+    <AudioInput />
+
+
+    <span v-if="recording" class="play"></span>
+    <span v-if="recording" class="pause">
       <div class="rec-icon"></div>
     </span>
 
     <!-- Show text input on key-down -->
-    <TextInput :position="elementX"/>
+    <TextInput />
 
     <!-- Show suggestions menu on click -->
-    <!-- <SuggestionsMenu /> -->
+    <!-- <Menu /> -->
 
   </div>
 </template>
@@ -26,8 +29,12 @@
 
 import { defineComponent } from "vue";
 import draggify from "@/modules/draggify";
-import useInputController from "./inputController";
+
 import TextInput from "@/components/inputItem/textInput.vue"
+import useTextInputController from 
+  "@/components/inputItem/controllers/textCtrl"
+import useAudioInputController from 
+  "@/components/inputItem/controllers/audioCtrl"
 
 export default defineComponent({
   name: "InputItem",
@@ -39,14 +46,14 @@ export default defineComponent({
     // Calculate position of inputItem on drag.
     const { elementX, elementY } = draggify({ elementId: "inputItem" });
 
-    // determine whether the user is typing or recording.
-    const { isRecording, isTyping } = useInputController();
+    // Controllers for text and audio.
+    useTextInputController(elementX)
+    const { recording } = useAudioInputController()
 
     return {
       elementX,
       elementY,
-      isRecording,
-      isTyping,
+      recording
     };
   },
 });
@@ -57,6 +64,8 @@ export default defineComponent({
 .input-item {
   position: absolute;
 
+  opacity: 1.0;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -66,12 +75,12 @@ export default defineComponent({
   width: 40px;
   height: 40px;
 
-  border: 4px solid #C6C6C6;
-  border-radius: 24px;
-
   z-index: 3;
 
-  background-color: white;
+  // border: 4px solid #C6C6C6;
+  border-radius: 20px;
+
+  background-color: #EBEBEB;
 
   cursor: pointer;
 

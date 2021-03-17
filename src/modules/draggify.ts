@@ -113,8 +113,8 @@ export default function draggify(input: { elementId: string }) {
     });
 
     // Initialize the coordinants.
-    elementX.value = 20;
-    elementY.value = 200 - 38 - 20;
+    elementX.value = 15;
+    elementY.value = 300;
 
     // remove event listeners on component dismount.
     onUnmounted(() => {

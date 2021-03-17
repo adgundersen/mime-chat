@@ -1,11 +1,9 @@
 <template>
 
-  <div
-    class="text-input"
-    :class="`text-input-${updateSide}`"
-  >
-    <input id="textInput" type="text" />
-  </div>
+  <input 
+    id="textInput" 
+    type="text" 
+  />
 
 </template>
 
@@ -15,39 +13,24 @@ import { defineComponent, ref, watch } from "vue";
 export default defineComponent({
   name: "TextInput",
 
-  data: {
-
-    // Where is avatar?
-    position: Number
-
-  },
-
-  setup(data) {
-
-    const side = ref("")
-    side.value = "left"
-    
-    // Watch the position of parent.
-    // watch(data.position, (position, prevPosition) => {
-    //   console.log("position moved")
-    // })
-
-    return {
-      side
-    }
-  }
 })
 </script>
 
 <style lang="scss" scoped>
 
-.text-input {
+#textInput {
   position: absolute;
 
+  opacity: 0;
+
   min-width: 150px;
-  height: 36px;
+  height: 16px;
 
   border-radius: 18px;
+
+  padding: 10px;
+  margin-right: 10px;
+  margin-left: 10px;
 
   outline: none;
   border: none;
@@ -55,14 +38,23 @@ export default defineComponent({
 
   background-color: white;
 
+  z-index: -1;
+
   box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.15);
-}
 
-// Activate if we need 
-.text-input-left {
-
-  left: -200px;
-  background-color: red;
+  transform: translateX(50px) scale(0.3);
 
 }
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateX(50px) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(110px) scale(1.0);
+  }
+}
+
 </style>
