@@ -6,7 +6,7 @@ import { ipcMain } from "electron";
 import { play } from './audio';
 
 import { 
-    AuthMessage, 
+    Creds,
     Profile, 
     Annotation, 
     StandardMessage, 
@@ -22,7 +22,7 @@ let socket: WebSocket;
 let success = false;
 let auth = false;
 
-const onAuthSession = async (e: any, payload: string | null): Promise<string> => {
+const onAuthSession = async (e: any, payload: string | Creds) => {
 
     return new Promise((resolve, reject) => {
 
@@ -41,12 +41,12 @@ const onAuthSession = async (e: any, payload: string | null): Promise<string> =>
 
         });
 
-        // payload == token
-        if (payload) {
-            socket.send(payload);
-        } else {
-            socket.send("no-token");
+        if (typeof payload !== "string") {
+            payload = JSON.stringify(payload)
         }
+
+        // Send token to backend
+        socket.send(payload);
 
     });
 };
@@ -59,9 +59,10 @@ const handleAuthMessage = (message: string) => {
 }
 
 const handleProfileMessage = (message: Profile) => {
+    console.log("Updating profile...")
     backgroundMitt.emit('ipc-renderer', {
         endpoint: 'update-profile',
-        message: message 
+        message: message
     });
 }
 
@@ -85,6 +86,7 @@ const handleStandardMessage = (m: StandardMessage) => {
 }
 
 const handleAnnotationMessage = (message: Annotation) => {
+    console.log("Annotation message")
     backgroundMitt.emit('ipc-renderer', {
         endpoint: 'annotate-message',
         message: message 

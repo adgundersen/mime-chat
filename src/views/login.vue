@@ -36,45 +36,46 @@
 </template>
 
 <script lang="ts">
+
 import { defineComponent, ref } from "vue";
 import { useAuth } from "@/modules/auth";
 import { useIpc } from "@/modules/ipc";
 import { useRouter } from "vue-router";
 
-interface LoginPayload {
-  email: string;
-  password: string;
-  rememberMe: boolean;
-}
-
 export default defineComponent({
   name: "Login",
+
   setup() {
+
     const { setToken } = useAuth();
     const router = useRouter();
 
     const email = ref("");
     const password = ref("");
-    const rememberMe = ref(true);
     const invalid = ref(false);
 
     const { invoke } = useIpc();
 
     const submit = async () => {
+
         const payload = {
           request: "login",
           email: email.value,
           password: password.value
         };
+
         try {
             const res = await invoke('auth-session', payload);
             setToken(res);
             invalid.value = false;
             router.push({ name: "home" });
-        } catch(e){
+        } 
+
+        catch(e) {
             invalid.value = true;
             console.log('Error loging in.');
         }
+
     };
 
     const switchView = () => {
@@ -85,10 +86,10 @@ export default defineComponent({
       submit,
       email,
       password,
-      rememberMe,
       switchView,
       invalid
-    };
+    }
+
   },
 });
 </script>

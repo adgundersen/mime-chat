@@ -16,15 +16,22 @@ export interface ClientMessage {
     uid: string;
 }
 
-// Possible messages from server:
-
-export interface AuthMessage {
-    key: string;
+export interface Creds {
+    email: string;
+    password: string;
 }
 
+// Possible messages from server:
+
 export interface Profile {
+    crimata_id: string;
+    title: string;
     first: string;
+    middle: string;
     last: string;
+    suffix: string | number;
+    nickname: string;
+    full: string;
 }
 
 export interface Annotation {

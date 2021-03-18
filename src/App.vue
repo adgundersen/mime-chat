@@ -19,7 +19,9 @@
     <router-view/>
 
   </div>
+
   <Splash v-else />
+  
 </template>
 
 <script lang="ts">
