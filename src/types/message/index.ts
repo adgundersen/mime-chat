@@ -1,8 +1,3 @@
-export interface UserCreds {
-    email: string;
-    password: string;
-}
-
 export interface RenderMessage {
     content: {
         text: boolean | string;
@@ -21,8 +16,28 @@ export interface ClientMessage {
     uid: string;
 }
 
+// Possible messages from server:
+
+export interface AuthMessage {
+    key: string;
+}
+
+export interface Profile {
+    first: string;
+    last: string;
+}
+
 export interface Annotation {
     text: string;
     context: string;
     uid: string;
+}
+
+export interface StandardMessage {
+    content: {
+        text: boolean | string;
+        audio: boolean | string;
+    };
+    context: string;
+    modifier: string;
 }
