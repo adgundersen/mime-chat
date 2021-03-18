@@ -22,7 +22,7 @@ let socket: WebSocket;
 let success = false;
 let auth = false;
 
-const onAuthSession = async (e: any, token: string) => {
+const onAuthSession = async (e: any, payload: string | null): Promise<string> => {
 
     return new Promise((resolve, reject) => {
 
@@ -41,8 +41,9 @@ const onAuthSession = async (e: any, token: string) => {
 
         });
 
-        if (token) {
-            socket.send(token);
+        // payload == token
+        if (payload) {
+            socket.send(payload);
         } else {
             socket.send("no-token");
         }
@@ -95,9 +96,13 @@ const handleAnnotationMessage = (message: Annotation) => {
 const onMessage = (messageStr: string): void => {
 
     // Auth messages are strings.
-    if (!auth) handleAuthMessage(messageStr)
+    if (!auth) {
+        handleAuthMessage(messageStr)
+        return
+    }
 
     const message = JSON.parse(messageStr)
+    console.log(message)
 
     if (message.content) {
         handleStandardMessage(message)
