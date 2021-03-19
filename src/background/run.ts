@@ -12,11 +12,7 @@ let socket = false;
 export async function main() {
 
     // create main window.
-    await createWindow({
-        width: 600,
-        height: 500,
-        resizable: true
-    });
+    await createWindow();
 
     // Instantiate socket session with crimata-platorm.
     if (!socket) initSession();
