@@ -48,7 +48,7 @@ export default defineComponent({
     const yStart = window.innerHeight - 200;
 
     // Calculate position of inputItem on drag.
-    const { elementX, elementY } = draggify("inputItem", xStart, yStart);
+    const { elementX, elementY } = draggify("inputItem", xStart, yStart, 15);
 
     // Controllers for text and audio.
     const { typing } = useTextInputController(elementX)
