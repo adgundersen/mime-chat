@@ -20,6 +20,7 @@
 
   </div>
 
+  <!-- Show spash screen if not ready -->
   <Splash v-else />
   
 </template>
@@ -34,34 +35,29 @@ export default defineComponent({
   components: { Splash },
 
   setup() {
-    const { invoke } = useIpc();
+
+    // Show spash screen til true.
     const ready = ref(false);
-    const { saveMessages } = useMessages();
+
+    const { invoke } = useIpc();
+
+    // Post navbar action to backend.
+    const callNavbar = (action: string) => {
+      console.log("Calling navbar")
+      invoke('nav-bar', action);
+    }
+
+    const onWindowReady = (_event: any, payload: any) => {
+      ready.value = true;
+    }
 
     onMounted(() => {
-        window.ipcRenderer.on('window-ready', (_event, payload: {message: boolean}) => {
-            ready.value = payload.message;
-        })
+        window.ipcRenderer.on("window-ready", onWindowReady);
     });
 
     onUnmounted(() => {
-        window.ipcRenderer.removeAllListeners('window-ready')
+        window.ipcRenderer.removeAllListeners("window-ready")
     })
-
-    const saveWindowState = async () => {
-      await invoke('window-save', "");
-    }
-
-    const callNavbar = async (action: string) => {
-
-      // save messages before closing.
-      if (action === 'close') {
-        saveMessages();
-        await saveWindowState();
-      }
-
-      invoke('nav-bar', action);
-    }
 
     return {
         callNavbar,
@@ -77,7 +73,7 @@ export default defineComponent({
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #EBEBEB;
+  // Background color set in window.ts
 }
 
 #app {

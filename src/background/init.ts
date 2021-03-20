@@ -9,7 +9,7 @@ import { stopStream } from './audio';
 let winActive: boolean;
 
 backgroundMitt.on('window-active', (state: boolean) => {
-    winActive =  state;
+    winActive = state;
 });
 
 export function initApp(dev: boolean): void {

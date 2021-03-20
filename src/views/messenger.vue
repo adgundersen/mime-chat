@@ -32,7 +32,12 @@ export default defineComponent({
     const { emitter } = useMitt();
 
     // Handle messages in view.
-    const { messages, addMessage, updateMessage } = useMessages();
+    const { 
+      messages, 
+      addMessage, 
+      updateMessage,
+      saveMessages
+    } = useMessages();
 
     // Alter existing message.
     const onAnnotateMessage = (_event: any, payload: any) => {
