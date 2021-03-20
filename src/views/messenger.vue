@@ -36,7 +36,6 @@ export default defineComponent({
       messages, 
       addMessage, 
       updateMessage,
-      saveMessages
     } = useMessages();
 
     // Alter existing message.
