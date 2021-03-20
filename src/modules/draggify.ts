@@ -69,7 +69,6 @@ export default function draggify(elementId: string, xStart: number,
           }, 16) // 60fps
 
         }
-
     }
 
     //---Event Handlers-----------------------------------------------
@@ -130,6 +129,12 @@ export default function draggify(elementId: string, xStart: number,
       percentX = elementX.value / winW;
       percentY = elementY.value / winH;
 
+      // Save position.
+      const position = {
+        x: elementX.value,
+        y: elementY.value
+      }
+      window.localStorage.setItem("inputItem_position", JSON.stringify(position));
     }
 
     // Update position of targetEl on windowResize.
@@ -166,9 +171,18 @@ export default function draggify(elementId: string, xStart: number,
       window.addEventListener('resize', onWindowResize, false);
     });
 
-    // Initialize the coordinants.
-    elementX.value = xStart;
-    elementY.value = yStart;
+    // Try loading initPosition, otherwise set default values
+    let initPosition: any;
+    const rawData = window.localStorage.getItem("inputItem_position")
+
+    if (rawData) {
+      initPosition = JSON.parse(rawData)
+    } else {
+      initPosition = {x: xStart, y: yStart}
+    }
+
+    elementX.value = initPosition.x;
+    elementY.value = initPosition.y;
 
     // remove event listeners on component dismount.
     onUnmounted(() => {

@@ -72,6 +72,12 @@ export default function useMessages() {
     // Control the scrolling.
     const { updateScrollRef, adjustScroll } = useScroll("messenger");
 
+    // Save message to local storage.
+    const saveMessages = () => {
+        const messageData = Object.fromEntries(messages.value);
+        window.localStorage.setItem(messagesKey, JSON.stringify(messageData));
+    }
+
     // Add a new message to the view.
     const addMessage = (message: RenderMessage) => {
       updateScrollRef()
@@ -84,6 +90,7 @@ export default function useMessages() {
 
       setTimeout(adjustScroll, 20);
       updateGrouping(message.uid)
+      saveMessages()
     }
 
     // Update an existing message in the view.
@@ -96,13 +103,7 @@ export default function useMessages() {
         message.content.text = a.text
 
         setTimeout(adjustScroll, 20);
-    }
-
-    // Used in App.vue on shutdown.
-    const saveMessages = () => {
-        // de-reactivate message data before saving.
-        const messageData = Object.fromEntries(messages.value);
-        window.localStorage.setItem(messagesKey, JSON.stringify(messageData));
+        saveMessages()
     }
 
     return {
