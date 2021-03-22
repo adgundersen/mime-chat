@@ -42,6 +42,10 @@ export default defineComponent({
     // Mark input item with user's initials.
     const initials = ref("")
 
+    // Set initials.
+    const initialData = window.localStorage.getItem("initials")
+    if (initialData) initials.value = initialData
+
     // Default values for position.
     const xStart = 15;
     const yStart = window.innerHeight - 200;
@@ -56,6 +60,7 @@ export default defineComponent({
     // Update profile functionality.
     const onUpdateProfile = (_event: any, payload: any) => {
       initials.value = payload.message.first[0] + payload.message.last[0]
+      window.localStorage.setItem("initials", initials.value)
     }
 
     onMounted(() => {

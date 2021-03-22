@@ -32,30 +32,20 @@ export default defineComponent({
     const { emitter } = useMitt();
 
     // Handle messages in view.
-    const { 
-      messages, 
-      addMessage, 
-      updateMessage,
-    } = useMessages();
+    const { messages, updateMessageView } = useMessages();
 
-    // Alter existing message.
-    const onAnnotateMessage = (_event: any, payload: any) => {
-      updateMessage(payload.message);
-    }
-
-    // Render new message.
-    const onRenderMessage = (_event: any, payload: any) => { 
-      addMessage(payload.message);
+    // Update message view on new content.
+    const onNewContent = (_event: any, payload: any) => {
+      updateMessageView(payload.message)
     }
 
     onMounted(() => {
 
       // Front end listener.
-      emitter.on('self-message', (message) => addMessage(message));
+      emitter.on('self-message', (message) => updateMessageView(message));
 
       // Back end listener.
-      window.ipcRenderer.on("render-message", onRenderMessage);
-      window.ipcRenderer.on("annotate-message", onAnnotateMessage);
+      window.ipcRenderer.on("render-message", onNewContent);
 
     });
 

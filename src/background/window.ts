@@ -54,7 +54,7 @@ const saveWindowState = () => {
           if (err) throw err;      
           return;
        });
-    }    
+    }
 }
 
 // Do this on window mount.

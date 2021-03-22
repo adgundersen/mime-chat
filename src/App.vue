@@ -34,6 +34,7 @@ export default defineComponent({
   components: { Splash },
 
   setup() {
+    
 
     // Show spash screen til true.
     const ready = ref(false);
