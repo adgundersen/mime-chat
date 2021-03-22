@@ -97,6 +97,14 @@ export default function useTextInputController(elementX: Ref) {
         }
     }
 
+    // Keys that are capable of opening the text input.
+    const hotKeyRange = keyboardNameMap.slice(47, 91)
+    const isHotKey = (key: string) => {
+        if (hotKeyRange.includes(key)) {
+            return true
+        }
+    }
+
     //---Callbacks-----------------------------------------------
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -104,16 +112,20 @@ export default function useTextInputController(elementX: Ref) {
         
         if (textInput) {
            
-            // First-key handler.
+            // Only runs on firstKey.
             if (firstKey) {
-                if (key == "SPACE") return
+
+                if (!isHotKey(key)) {
+                    return
+                }
+
                 prepInput()
             }
 
             textInput.focus();
 
             // Close input when no text or on ESC.
-            if (textInput.value == "" && !firstKey) {
+            if ((textInput.value == "") && (!firstKey) && (key === "BACK_SPACE")) {
                 clearInput()
                 return
             }
@@ -138,7 +150,7 @@ export default function useTextInputController(elementX: Ref) {
     //-----------------------------------------------------------
 
     // Watch parent position and update side.
-    watch(elementX, (elementX, previous) => {
+    watch(elementX, (elementX, _previous) => {
         const winW = window.innerWidth
 
         // Logic depends on the side we are on.

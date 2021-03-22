@@ -83,7 +83,7 @@ export default function useMessages() {
       if (messages.value.size >= 200) {
         const oldest = Array.from(messages.value.keys()).shift();
         messages.value.delete(oldest);
-      };
+      }
 
       // Step 4: Update grouping.
       updateGrouping()
@@ -100,4 +100,4 @@ export default function useMessages() {
       messages,
       updateMessageView
     }
-};
+}
