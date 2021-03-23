@@ -41,6 +41,7 @@ import { defineComponent, ref } from "vue";
 import { useAuth } from "@/modules/auth";
 import { useIpc } from "@/modules/ipc";
 import { useRouter } from "vue-router";
+import useMessages from "@/modules/messages";
 
 export default defineComponent({
   name: "Login",
@@ -48,6 +49,7 @@ export default defineComponent({
   setup() {
 
     const { setToken } = useAuth();
+    const { resetMessages } = useMessages();
     const router = useRouter();
 
     const email = ref("");
@@ -65,8 +67,13 @@ export default defineComponent({
         };
 
         try {
-            const res = await invoke('auth-session', payload);
-            setToken(res);
+            const response = await invoke('auth-session', payload);
+
+            // On login without token, we clear localStorage and messages.
+            window.localStorage.clear();
+            resetMessages();
+
+            setToken(response);
             invalid.value = false;
             router.push({ name: "home" });
         } 

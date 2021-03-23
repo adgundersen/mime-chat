@@ -96,8 +96,13 @@ export default function useMessages() {
 
     }
 
+    const resetMessages = () => {
+      messages.value.clear()
+    }
+
     return {
       messages,
-      updateMessageView
+      updateMessageView,
+      resetMessages
     }
 }

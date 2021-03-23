@@ -1,28 +1,72 @@
-"use strict";
-
-import WebSocket from 'ws';
 import { backgroundMitt } from './emitter';
-import { ipcMain } from "electron";
-import { play } from './audio';
 
-import { 
-    Creds,
-    Profile, 
-    Annotation, 
-    StandardMessage, 
-    ClientMessage
-} from "@/types/message/index";
+import { handleAuthMessage, handleStandardMessage, handleProfileMessage, handleAnnotation } from "./handlers";
 
-import { clientMessage, renderMessage } from '@/modules/message';
 
-const ip = 'ws://127.0.0.1';
-const port = 8760;
-const reconnectTimeout = 3000; //ms
-let socket: WebSocket;
-let success = false;
-let auth = false;
+// Handle messages from server.
+const onServerMessage = (data: string): void => {
+    const message = JSON.parse(data)
 
-const onAuthSession = async (e: any, payload: string | Creds) => {
+    if (message.key) {
+        handleAuthMessage(message)
+    }
+
+    else if (message.content) {
+        handleStandardMessage(message)
+    }
+
+    else if (message.first) {
+        handleProfileMessage(message)
+    }
+
+    else {
+        handleAnnotationMessage(message)
+    }
+
+};
+
+// Handle messages from client.
+const onClientMessage = (_event: IpcMainEvent, payload: any) {
+    sendMessage(JSON.stringify(payload))
+}
+
+export default function agentInterface() {
+
+    const { createSocket, sendMessage } = useWebSockets(onServerMessage)
+ 
+    const initSession = () => {
+
+        ipcMain.removeAllListeners()
+        ipcMain.removeHandler('auth-session');
+
+        ipcMain.handle('auth-request', onAuthRequest);
+        ipcMain.on('client-message', onClientMessage);
+
+        createSocket()
+    }
+
+    return {
+        initSession
+    }
+
+}
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Attempt an authenticaion, either with Token or with Creds.
+const onAuthRequest = async (e: any, payload: string | Creds) => {
 
     return new Promise((resolve, reject) => {
 
@@ -51,8 +95,6 @@ const onAuthSession = async (e: any, payload: string | Creds) => {
     });
 };
 
-
-//---Message Handlers-----------------------------------------------
 
 const handleAuthMessage = (message: string) => {
     backgroundMitt.emit('auth-res', message);
@@ -91,8 +133,6 @@ const handleAnnotationMessage = (message: Annotation) => {
     });
 }
 
-//------------------------------------------------------------------
-
 const onMessage = (messageStr: string): void => {
 
     // Auth messages are strings.
@@ -122,77 +162,4 @@ const onMessage = (messageStr: string): void => {
 const onClientMessage = (e: any, payload: ClientMessage): void => {
     console.log('sending message');
     socket.send(JSON.stringify(payload));
-}
-
-const restart = () => {    
-    auth = false;
-    initSession();
-}
-
-// Run every time we want to connect to backend.
-export function initSession(): void {
-
-    // Close existing sockets.
-    if (socket) {
-        socket.removeAllListeners();
-        socket.terminate();
-        socket.close();
-        success = false;
-    }
-
-    // Init new socket.
-    socket = new WebSocket(`${ip}:${port}`);
-    socket.binaryType = 'arraybuffer';
-
-    // handle renderer auth-token event
-    ipcMain.removeHandler('auth-session'); // avoid setting duplicate handlers
-    ipcMain.handle('auth-session', onAuthSession);
-
-    // handle user message event
-    ipcMain.removeAllListeners('client-message');
-    ipcMain.on('client-message', onClientMessage);
-
-    // handle renderer logout event
-    ipcMain.removeAllListeners('logout');
-    ipcMain.on('logout', (_event, _payload: string) => restart());
-
-    // Connect to the backend.
-    socket.on('open', () => {
-        console.log('Connected to Crimata Servers.');
-
-        // Try to authenticate token right away.
-        backgroundMitt.emit('ipc-renderer', {
-            endpoint: 'auth',
-            message: null
-        });
-
-        success = true;
-
-    });
-
-    // Handle for failed connect, try again.
-    socket.on('error', (_e) => {
-        console.log('ERROR: Failed to connect.');
-        socket.removeAllListeners();
-        socket.close();
-        setTimeout(() => {
-            if (!success) {
-                console.log('Reconnecting...');
-                initSession();
-            }
-        }, reconnectTimeout);
-
-    });
-
-    socket.on('close', () => {
-        console.log('Connection droped! Restarting...');
-        restart();
-    });
-
-    socket.on("message", onMessage);
-}
-
-export function sendAudio(audio: string, uid: string): void {
-    const m = clientMessage("", audio, uid);
-    socket.send(JSON.stringify(m));
 }

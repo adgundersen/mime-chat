@@ -97,7 +97,7 @@ export default function useTextInputController(elementX: Ref) {
         }
     }
 
-    // Keys that are capable of opening the text input.
+    // Keys that are capable of opening the text input (numbers and letters).
     const hotKeyRange = keyboardNameMap.slice(47, 91)
     const isHotKey = (key: string) => {
         if (hotKeyRange.includes(key)) {

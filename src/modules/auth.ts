@@ -23,7 +23,7 @@ if (token) {
 
 // Load key and invoke onAuthSession to try key-login.
 const authToken = async () => {
-    console.log("Calling auth token.")
+    console.log("Calling auth token!!")
     const { invoke  } = useIpc();
     try {
         token = window.localStorage.getItem(AUTH_KEY);

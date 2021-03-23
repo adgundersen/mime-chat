@@ -1,7 +1,7 @@
 "use strict";
 
 import { createWindow } from './window';
-import { initSession } from './session';
+import useWebSockets from './session';
 import { initAudioIO } from './audio';
 
 let socket = false;
@@ -11,11 +11,16 @@ let socket = false;
  */
 export async function main() {
 
+    const { initSession } = useWebSockets()
+
     // create main window.
     await createWindow();
 
     // Instantiate socket session with crimata-platorm.
-    if (!socket) initSession();
+    if (!socket) {
+        initSocketSession();
+    }
+
     socket = true;
 
     // Begin audio stream.
