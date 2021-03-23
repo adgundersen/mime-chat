@@ -24,7 +24,7 @@
     </div>
 
     <!-- submit button; position: fixed -->
-    <button class="submitButton button" type="submit">Submit</button>
+    <button class="submitButton button" type="submitForm">Submit</button>
 
     <div class="invalid" v-if="invalid">
         Incorrect Credentials
@@ -48,57 +48,31 @@ export default defineComponent({
 
   setup() {
 
+    const { post } = useIpc();
     const { setToken } = useAuth();
     const { resetMessages } = useMessages();
+
     const router = useRouter();
 
-    const email = ref("");
-    const password = ref("");
-    const invalid = ref(false);
+    const form = ref({
+      email: "",
+      password: "",
+    })
 
-    const { invoke } = useIpc();
-
-    const submit = async () => {
-
-        const payload = {
-          request: "login",
-          email: email.value,
-          password: password.value
-        };
-
-        try {
-            const response = await invoke('auth-session', payload);
-
-            // On login without token, we clear localStorage and messages.
-            window.localStorage.clear();
-            resetMessages();
-
-            setToken(response);
-            invalid.value = false;
-            router.push({ name: "home" });
-        } 
-
-        catch(e) {
-            invalid.value = true;
-            console.log('Error loging in.');
-        }
-
-    };
-
-    const switchView = () => {
-      router.push({ name: "register" });
-    };
+    // Submit login credentials to the backend.
+    const submitForm = () => {
+      post("auth-message", form)
+    }
 
     return {
-      submit,
-      email,
-      password,
-      switchView,
-      invalid
+      form,
+      submitForm
     }
 
   },
+
 });
+
 </script>
 
 <style lang="scss" scoped>

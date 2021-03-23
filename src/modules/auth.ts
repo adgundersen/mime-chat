@@ -21,7 +21,7 @@ if (token) {
     window.localStorage.setItem(AUTH_KEY, token);
 }
 
-// Load key and invoke onAuthSession to try key-login.
+// Token authentication.
 const authToken = async () => {
     console.log("Calling auth token!!")
     const { invoke  } = useIpc();

@@ -1,48 +1,24 @@
-import { backgroundMitt } from './emitter';
+import { backgroundMitt } from "./emitter";
+import { renderMessage } from "@/modules/message";
+import { Profile, StandardMessage, Annotation } from "@/types/message/index";
+import { play } from "./audio";
 
-// Attempt an authenticaion, either with Token or with Creds.
-const onAuthRequest = async (e: any, payload: string | Creds) => {
 
-    return new Promise((resolve, reject) => {
-
-        console.log('Authenticating...');
-
-        // Handle auth response from server.
-        backgroundMitt.once('auth-res', (res: string) => {
-
-            if (res == "locked") {
-                reject(res);
-            } else {
-                console.log('Success!');
-                auth = true;
-                resolve(res);
-            }
-
-        });
-
-        if (typeof payload !== "string") {
-            payload = JSON.stringify(payload)
-        }
-
-        // Send token to backend
-        socket.send(payload);
-
+export const handleAuthMessage = (message: string) => {
+    backgroundMitt.emit('ipc-renderer', {
+        endpoint: 'auth-response',
+        message: message
     });
-};
-
-
-const handleAuthMessage = (message: string) => {
-    backgroundMitt.emit('auth-res', message);
 }
 
-const handleProfileMessage = (message: Profile) => {
+export const handleProfileMessage = (message: Profile) => {
     backgroundMitt.emit('ipc-renderer', {
         endpoint: 'update-profile',
         message: message
     });
 }
 
-const handleStandardMessage = (m: StandardMessage) => {
+export const handleStandardMessage = (m: StandardMessage) => {
 
     // Create a render message object.
     const message = renderMessage(
@@ -61,7 +37,7 @@ const handleStandardMessage = (m: StandardMessage) => {
     });
 }
 
-const handleAnnotationMessage = (message: Annotation) => {
+export const handleAnnotation = (message: Annotation) => {
     backgroundMitt.emit('ipc-renderer', {
         endpoint: 'render-message',
         message: message 

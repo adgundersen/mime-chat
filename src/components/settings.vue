@@ -55,19 +55,17 @@
         window.addEventListener("keydown", onEscape);
       }
 
-      // When user clicks logout button in settings.
+      // We ask server to log us out.
       const onLogout = () => {
-        logout();
-        router.push({ name: "login" });
-        post("logout", "")
-      } 
+        post("auth-request", "logout")
+      }
 
       return {
         onActive, 
         toggleSettings,
         onLogout
       }
-    }   
+    }
   })
 
 </script>

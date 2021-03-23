@@ -15,8 +15,9 @@
       />
     </span>
 
-    <!-- Windows -->
-    <router-view/>
+    <!-- Main Pages -->
+    <Messenger v-if="auth"/>
+    <Login v-else />
 
   </div>
 
@@ -26,7 +27,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted, onUnmounted, ref } from 'vue';
+import { defineComponent, onMounted, onUnmounted, ref } from "vue";
 import { useIpc } from "@/modules/ipc";
 import Splash from "@/components/splash.vue"
 
@@ -34,33 +35,48 @@ export default defineComponent({
   components: { Splash },
 
   setup() {
-    
 
-    // Show spash screen til true.
     const ready = ref(false);
 
-    const { invoke } = useIpc();
+    // Whether user is logged in.
+    let auth = ref(false);
+
+    // Attempt token login
+    const key = window.localStorage.getItem(AUTH_KEY);
+    
+    if (key) {
+      post("client-message", key)
+    }
+
+    // onAuthResponse
+    const onAuthResponse = (_event: IpcMainEvent, payload: Auth) => {
+      if (payload.token) {
+        auth.value = true;
+      }
+    }
 
     // Post navbar action to backend.
     const callNavbar = (action: string) => {
-      invoke('nav-bar', action);
+      post('nav-bar', action);
     }
 
-    const onWindowReady = (_event: any, _payload: any) => {
-      ready.value = true;
-    }
 
     onMounted(() => {
-        window.ipcRenderer.on("window-ready", onWindowReady);
+        window.ipcRenderer.on("auth-response", onAuthResponse)
+
+
+        window.ipcRenderer.on("window-ready", () => ready.value = true);
     });
 
     onUnmounted(() => {
         window.ipcRenderer.removeAllListeners("window-ready")
+        window.ipcRenderer.removeAllListeners("auth-response")
     })
 
     return {
         callNavbar,
-        ready
+        ready,
+        auth,
     }
   }
 })

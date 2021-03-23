@@ -2,19 +2,24 @@
 
 "use strict";
 
-import { sendAudio } from './session'
 import { ipcMain } from "electron";
 import { backgroundMitt } from './emitter';
 
 const portAudio = require('naudiodon');
 
+// Audio in and out stream objects.
 let ai: typeof portAudio.AudioIO | null = null;
 let ao: typeof portAudio.AudioIO | null = null;
+
+// Whether activly recording.
 let record = false;
+
 const audioContainer = {
     input: '',
 }
+
 const encoding = "hex";
+
 const audioOptions = {
     channelCount: 1,
     sampleFormat: 16,
@@ -24,14 +29,15 @@ const audioOptions = {
 }
 
 // callback run on space bar key up and down.
-const updateRecorder = (_event, payload: {
-    isRecording: boolean;
-    uid: string | null;
+const updateRecorder = (_event, payload: { isRecording: boolean; uid: string | null;
+    
 }): void => {
+
     record = payload.isRecording;
     if (!record) {
         if (payload.uid) sendAudio(audioContainer.input, payload.uid);
     }
+
 };
 
 // listen for space key up/down event.
@@ -53,7 +59,7 @@ function bufSplit(buf: Buffer, len: number): Array<Buffer> {
     return chunks;
 }
 
-// main audio function run by run.ts module.
+// Main audio function run by run.ts module.
 export function initAudioIO(): void {
 
     if (!ai) {
@@ -79,7 +85,7 @@ export function initAudioIO(): void {
     }
 }
 
-// play audio buffers.
+// Audio playback.
 export function play(input: Buffer): void {
     let i = 0;
 
@@ -122,6 +128,7 @@ export function play(input: Buffer): void {
     }
 }
 
+// Get's called on window close.
 export function stopStream() {
     if(ai != null) {
         ai.quit();

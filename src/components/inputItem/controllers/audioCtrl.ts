@@ -72,7 +72,7 @@ export default function useAudioInputController (typing: Ref) {
             const message = renderMessage("", "", "", "sf")
             emitter.emit("self-message", message);
 
-            post('update-recorder', {
+            const audio = invoke('update-recorder', {
                 isRecording: false,
                 uid: message.uid
             });
