@@ -1,5 +1,5 @@
 <template>
-  <form id="login" @submit.prevent="submit">
+  <form id="login" @submit.prevent="submitForm">
 
 
     <!-- login title -->
@@ -11,24 +11,21 @@
     <div id="loginBox">
       <!-- username -->
       <div class="inputBox">
-        <input class="input" type="text" v-model="email" />
+        <input class="input" type="text" v-model="usr" />
         <div class="inputModifier">Email</div>
       </div>
 
 
       <!-- password -->
       <div class="inputBox">
-        <input class="input" type="password" v-model="password" />
+        <input class="input" type="password" v-model="pwd" />
         <div class="inputModifier">Password</div>
       </div>
     </div>
 
     <!-- submit button; position: fixed -->
-    <button class="submitButton button" type="submitForm">Submit</button>
-
-    <div class="invalid" v-if="invalid">
-        Incorrect Credentials
-    </div>
+    <button class="submitButton button" type="submit">Submit</button>
+    
   </form>
 
     <!-- back to login button: position: fixed  -->
@@ -40,8 +37,8 @@
 import { defineComponent, ref } from "vue";
 import { useAuth } from "@/modules/auth";
 import { useIpc } from "@/modules/ipc";
-import { useRouter } from "vue-router";
 import useMessages from "@/modules/messages";
+import { authRequest } from '@/modules/message'; 
 
 export default defineComponent({
   name: "Login",
@@ -52,20 +49,18 @@ export default defineComponent({
     const { setToken } = useAuth();
     const { resetMessages } = useMessages();
 
-    const router = useRouter();
-
-    const form = ref({
-      email: "",
-      password: "",
-    })
+    let usr = ref("");
+    let pwd = ref("");
 
     // Submit login credentials to the backend.
     const submitForm = () => {
-      post("auth-message", form)
+      console.log(`Submitting login form: ${usr.value}, ${pwd.value}`)
+      post("client-message", authRequest(false, usr.value, pwd.value))
     }
 
     return {
-      form,
+      usr,
+      pwd,
       submitForm
     }
 

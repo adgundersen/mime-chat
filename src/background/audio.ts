@@ -18,8 +18,6 @@ const audioContainer = {
     input: '',
 }
 
-const encoding = "hex";
-
 const audioOptions = {
     channelCount: 1,
     sampleFormat: 16,
@@ -28,21 +26,73 @@ const audioOptions = {
     closeOnError: false,
 }
 
-// callback run on space bar key up and down.
-const updateRecorder = (_event, payload: { isRecording: boolean; uid: string | null;
-    
-}): void => {
 
-    record = payload.isRecording;
-    if (!record) {
-        if (payload.uid) sendAudio(audioContainer.input, payload.uid);
-    }
+// Returns recorded audio to frontend and sets record to false.
+const onRecordingEnd = async (_event: any, payload: any) => {
 
+    return new Promise((resolve, reject) => {
+
+        try {
+            resolve(audioContainer.input);
+            record = false; 
+        } catch (e) {
+            reject()
+        }
+
+    });
 };
 
-// listen for space key up/down event.
-ipcMain.removeAllListeners('update-recorder');
-ipcMain.on('update-recorder', updateRecorder);
+
+// Main audio function run by run.ts module.
+export function initAudioIO(): void {
+    console.log("AUDIO:Starting io streams.")
+
+    if (!ai) {
+
+        // Initialize and start input stream.
+        ai = new portAudio.AudioIO({ inOptions: audioOptions });
+        ai.setEncoding("hex");
+        ai.start();
+
+        // On each data chunk...
+        ai.on('data', (chunk: string) => {
+
+            // If recording, we capture the data.
+            if (record) {
+                console.log('Recording...')
+                audioContainer.input += chunk;
+            }
+
+            // Else, we don't capture and also clear audioContainer.
+            else {
+                if (audioContainer.input.length) {
+                    audioContainer.input = "";
+                }
+            }
+
+        });
+    }
+
+    if (!ao) {
+
+        // Initialize and start input stream.
+        ao = new portAudio.AudioIO({ outOptions: audioOptions });
+        ao.start();
+
+    }
+
+    // Listen to record.
+    console.log("AUDIO:Adding recording listeners.")
+
+    ipcMain.removeAllListeners('start-recording');
+    ipcMain.on('start-recording', () => record = true);
+
+    ipcMain.removeHandler('stop-recording');
+    ipcMain.handle('stop-recording', onRecordingEnd);
+}
+
+
+// ---Audio playback--------------------------------------------
 
 // Split Buffer into an array of len-sized Buffers.
 function bufSplit(buf: Buffer, len: number): Array<Buffer> {
@@ -57,32 +107,6 @@ function bufSplit(buf: Buffer, len: number): Array<Buffer> {
     }
 
     return chunks;
-}
-
-// Main audio function run by run.ts module.
-export function initAudioIO(): void {
-
-    if (!ai) {
-        ai = new portAudio.AudioIO({ inOptions: audioOptions });
-
-        // base64 encoding needed for google speech to text.
-        ai.setEncoding(encoding);
-        ai.start();
-
-        ai.on('data', (chunk: string) => {
-            if (record) {
-                console.log('recording...')
-                audioContainer.input += chunk;
-            } else {
-                if (audioContainer.input.length) audioContainer.input = "";
-            }
-        });
-    }
-
-    if (!ao) {
-        ao = new portAudio.AudioIO({ outOptions: audioOptions });
-        ao.start();
-    }
 }
 
 // Audio playback.
@@ -128,8 +152,11 @@ export function play(input: Buffer): void {
     }
 }
 
+// -------------------------------------------------------------
+
 // Get's called on window close.
 export function stopStream() {
+    console.log("AUDIO:Stopping audio stream.")
     if(ai != null) {
         ai.quit();
         ai = null;
@@ -139,4 +166,33 @@ export function stopStream() {
         ao = null;
     }
 }
+
+
+// // Returns recorded audio to frontend.
+// const getAudio = async (_event: any, payload: any) => {
+
+//     return new Promise((resolve, reject) => {
+
+//         // Handle auth response from server.
+//         backgroundMitt.once('auth-res', (res: string) => {
+
+//             if (res == "locked") {
+//                 reject(res);
+//             } else {
+//                 console.log('Success!');
+//                 auth = true;
+//                 resolve(res);
+//             }
+
+//         });
+
+//         if (typeof payload !== "string") {
+//             payload = JSON.stringify(payload)
+//         }
+
+//         // Send token to backend
+//         socket.send(payload);
+
+//     });
+// };
 

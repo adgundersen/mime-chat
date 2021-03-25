@@ -1,3 +1,12 @@
+/*
+ * Creates a websocket session with Crimata Servers.
+ * 
+ * Connects to Servers and attempts token authentication. Will send the result 
+ * of the authentication to the window. It will then serve as a communication
+ * interface between the window and the servers. It will automatically try to 
+ * reconnect on websocket disconnect.
+ */
+
 import { backgroundMitt } from './emitter';
 import { ipcMain, IpcMainEvent } from "electron";
 
@@ -5,13 +14,18 @@ import useWebSockets from "@/modules/ws";
 
 import { handleAuthMessage, handleStandardMessage, handleProfileMessage, handleAnnotation } from "./handlers";
 
+// Key for key-based auth.
+let key: string;
+
+
+
 
 // Calls appropriate endpoint for a server message.
-const onServerMessage = (data: string): void => {
+const onMessage = (data: string) => {
     const message = JSON.parse(data)
 
-    if (message.key) {
-        backgroundMitt.emit('auth-response', message);
+    if (message.hasOwnProperty("key")) {
+        handleAuthMessage(message)
     }
 
     else if (message.content) {
@@ -28,27 +42,43 @@ const onServerMessage = (data: string): void => {
 
 };
 
-const { createSocket, sendMessage } = useWebSockets(onServerMessage);
-
-// Handle messages from client.
-const onClientMessage = (_event: IpcMainEvent, payload: any) {
-    sendMessage(JSON.stringify(payload))
+// Attempt token authentication onOpen.
+const onOpen = () => {
+    if (key) {
+        sendMessage({
+            "key": key,
+            "usr": false,
+            "pwd": false
+        })
+    }
 }
 
-// Routes messages to and from Crimata Servers.
-export default function agentInterface() {
- 
-    const initSession = () => {
+const { createSocket, sendMessage } = useWebSockets(onMessage, onOpen);
 
-        ipcMain.removeAllListeners()
+// Handle messages from window/client.
+const onMessageFromWindow = (_event: IpcMainEvent, payload: any) => {
+    console.log("New client message")
 
-        ipcMain.on("client-message", onClientMessage);
+    const success = sendMessage(payload)
 
-        createSocket()
+    if (!success) {
+        console.log("Unable to send message: ", payload)
     }
+    
+}
 
-    return {
-        initSession
-    }
+// Call this to initialize session with Crimata servers.
+export const initSession = (key: string) => {
 
+    // Set the key.
+    key = key;
+
+    // Open socket connection.
+    createSocket()
+
+    // Attach listeners for frontend.
+    ipcMain.removeAllListeners("client-message")
+    ipcMain.on("client-message", onMessageFromWindow);
+
+    
 }

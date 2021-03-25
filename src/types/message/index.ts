@@ -16,9 +16,14 @@ export interface ClientMessage {
     uid: string;
 }
 
-export interface Creds {
-    email: string;
-    password: string;
+export interface AuthRequest {
+    key: boolean | string;
+    usr: boolean | string;
+    pwd: boolean | string;
+}
+
+export interface LogoutRequest {
+    logout: boolean;
 }
 
 // Possible messages from server:
