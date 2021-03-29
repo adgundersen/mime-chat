@@ -3,13 +3,13 @@
 "use strict";
 
 import { ipcMain } from "electron";
-import { backgroundMitt } from './emitter';
+import { backgroundMitt } from '@/modules/emitter';
 
 const portAudio = require('naudiodon');
 
 // Audio in and out stream objects.
-let ai: typeof portAudio.AudioIO | null = null;
-let ao: typeof portAudio.AudioIO | null = null;
+let ai: typeof portAudio.AudioIO | Boolean = false;
+let ao: typeof portAudio.AudioIO | Boolean = false;
 
 // Whether activly recording.
 let record = false;
@@ -26,9 +26,15 @@ const audioOptions = {
     closeOnError: false,
 }
 
+// Toggles record to true to begin capturing chunks.
+const onRecordingStart = (_event: any, _payload: any) => {
+    console.log("AUDIO: Beginning audio capture.")
+    record = true;
+}
 
 // Returns recorded audio to frontend and sets record to false.
 const onRecordingEnd = async (_event: any, payload: any) => {
+    console.log("AUDIO:Sending audio to browser.")
 
     return new Promise((resolve, reject) => {
 
@@ -59,7 +65,7 @@ export function initAudioIO(): void {
 
             // If recording, we capture the data.
             if (record) {
-                console.log('Recording...')
+                console.log('AUDIO:Recording...')
                 audioContainer.input += chunk;
             }
 
@@ -84,11 +90,11 @@ export function initAudioIO(): void {
     // Listen to record.
     console.log("AUDIO:Adding recording listeners.")
 
-    ipcMain.removeAllListeners('start-recording');
-    ipcMain.on('start-recording', () => record = true);
+    ipcMain.removeAllListeners("start-recording");
+    ipcMain.on("start-recording", onRecordingStart);
 
-    ipcMain.removeHandler('stop-recording');
-    ipcMain.handle('stop-recording', onRecordingEnd);
+    ipcMain.removeHandler("stop-recording");
+    ipcMain.handle("stop-recording", onRecordingEnd);
 }
 
 
@@ -110,10 +116,13 @@ function bufSplit(buf: Buffer, len: number): Array<Buffer> {
 }
 
 // Audio playback.
-export function play(input: Buffer): void {
-    let i = 0;
+export function play(input: string): void {
 
-    const audio = bufSplit(input, 8192);
+    // Format the audio.
+    const audio = bufSplit(
+        Buffer.from(input as string, 'hex'), 
+        8192
+    );
 
     // Called on end of write.
     const callback = () => {
@@ -131,6 +140,7 @@ export function play(input: Buffer): void {
     function write() {
         let chunk: Buffer;
         let ok = true;
+        let i = 0;
 
         do {
             chunk = audio[i];
@@ -157,42 +167,13 @@ export function play(input: Buffer): void {
 // Get's called on window close.
 export function stopStream() {
     console.log("AUDIO:Stopping audio stream.")
-    if(ai != null) {
-        ai.quit();
-        ai = null;
+    if (ai) {
+        ai.quit()
     }
-    if (ao != null) {
-        ao.quit();
-        ao = null;
+    if (ao) {
+        ao.quit()
     }
+    console.log("AUDIO:Audio closed.")
 }
 
-
-// // Returns recorded audio to frontend.
-// const getAudio = async (_event: any, payload: any) => {
-
-//     return new Promise((resolve, reject) => {
-
-//         // Handle auth response from server.
-//         backgroundMitt.once('auth-res', (res: string) => {
-
-//             if (res == "locked") {
-//                 reject(res);
-//             } else {
-//                 console.log('Success!');
-//                 auth = true;
-//                 resolve(res);
-//             }
-
-//         });
-
-//         if (typeof payload !== "string") {
-//             payload = JSON.stringify(payload)
-//         }
-
-//         // Send token to backend
-//         socket.send(payload);
-
-//     });
-// };
 

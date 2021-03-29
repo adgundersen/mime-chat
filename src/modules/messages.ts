@@ -14,7 +14,7 @@ const updateMessage = (annotation: Annotation) => {
   message.content.text = annotation.text
 }
 
-const loadMessages = () => {
+const loadSavedMessages = () => {
   const rawData = window.localStorage.getItem("crimata_messages");
   if (rawData) {
     const messageData = JSON.parse(rawData)
@@ -58,51 +58,61 @@ const updateGrouping = () => {
   }
 }
 
-const { setScroll, updateScrollRef, adjustScroll } = useScroll("messenger");
-
-loadMessages()
-setTimeout(setScroll, 1000);
-
 
 export default function useMessages() {
 
-    // Main function for updating the message view.
-    const updateMessageView = (message: RenderMessage | Annotation) => {
+  // Scroll controller.
+  const { setScroll, updateScrollRef, adjustScroll } = useScroll("messenger");
 
-      // Step 1: See if user is scrolled down.
-      updateScrollRef()
+  // Main function for updating the message view.
+  const updateMessageView = (message: RenderMessage | Annotation) => {
 
-      // Step 2: Add the new content to the view.
-      if ("content" in message) {
-        addMessage(message)
-      } else {
-        updateMessage(message)
-      }
+    // Step 1: See if user is scrolled down.
+    updateScrollRef()
 
-      // Step 3: Pop off oldest message (if > 200).
-      if (messages.value.size >= 200) {
-        const oldest = Array.from(messages.value.keys()).shift();
-        messages.value.delete(oldest);
-      }
-
-      // Step 4: Update grouping.
-      updateGrouping()
-
-      // Setp 5: Scroll the view (if scrolled down).
-      setTimeout(adjustScroll, 20);
-
-      // Step 6: Save the view data.
-      saveMessages()
-
+    // Step 2: Add the new content to the view.
+    if ("content" in message) {
+      addMessage(message)
+    } else {
+      updateMessage(message)
     }
 
-    const resetMessages = () => {
-      messages.value.clear()
+    // Step 3: Pop off oldest message (if > 200).
+    if (messages.value.size >= 200) {
+      const oldest = Array.from(messages.value.keys()).shift();
+      messages.value.delete(oldest);
     }
 
-    return {
-      messages,
-      updateMessageView,
-      resetMessages
+    // Step 4: Update grouping.
+    updateGrouping()
+
+    // Setp 5: Scroll the view (if scrolled down).
+    setTimeout(adjustScroll, 20);
+
+    // Step 6: Save the view data.
+    saveMessages()
+
+  }
+
+  // Seed message view with message history.
+  const prepMessageView = (newMessages: RenderMessage[]) => {
+    console.log("MSGR:Prepping messenger view.")
+
+    // Load and render saved messages and immediately scroll to bottom.
+    loadSavedMessages()
+    setTimeout(setScroll.bind(false), 10);
+
+    // Render new messages, then wait 1s to scroll.
+    if (newMessages.length) {
+      console.log("MSGR:Adding new messages")
+      newMessages.forEach(message => addMessage(message))
+      setTimeout(setScroll.bind(true), 1000);
     }
+  }
+
+  return {
+    messages,
+    prepMessageView,
+    updateMessageView
+  }
 }

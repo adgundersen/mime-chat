@@ -37,15 +37,10 @@ export function initApp(dev: boolean): void {
       main()
     });
 
-    // Quit app on window closed.
-    app.on("window-all-closed", () => {
-      console.log("MAIN:Quitting app.")
-      app.quit()
+    app.on("before-quit", () => {
     });
 
-    // Shutdown audio streams peacefully.
-    app.on("before-quit", () => {
-      stopStream()
+    app.on("window-all-closed", () => {
     });
 
     // When user clicks app icon (re-open)

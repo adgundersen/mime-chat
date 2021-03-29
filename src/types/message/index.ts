@@ -16,27 +16,30 @@ export interface ClientMessage {
     uid: string;
 }
 
+export interface SessionState {
+    key: string | boolean;
+    newMessages: RenderMessage[];
+}
+
 export interface AuthRequest {
     key: boolean | string;
     usr: boolean | string;
     pwd: boolean | string;
 }
 
-export interface LogoutRequest {
-    logout: boolean;
-}
-
-// Possible messages from server:
-
 export interface Profile {
     crimata_id: string;
-    title: string;
-    first: string;
-    middle: string;
-    last: string;
-    suffix: string | number;
-    nickname: string;
-    full: string;
+    alias: string;
+    initials: string;
+}
+
+export interface AuthProtocol {
+    key: boolean | string;
+    profile: boolean | Profile;
+}
+
+export interface LogoutRequest {
+    logout: boolean;
 }
 
 export interface Annotation {
