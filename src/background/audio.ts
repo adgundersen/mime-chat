@@ -8,8 +8,8 @@ import { backgroundMitt } from '@/modules/emitter';
 const portAudio = require('naudiodon');
 
 // Audio in and out stream objects.
-let ai: typeof portAudio.AudioIO | Boolean = false;
-let ao: typeof portAudio.AudioIO | Boolean = false;
+let ai: typeof portAudio.AudioIO | boolean = false;
+let ao: typeof portAudio.AudioIO | boolean = false;
 
 // Whether activly recording.
 let record = false;

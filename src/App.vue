@@ -34,9 +34,7 @@
 <script lang="ts">
 import { defineComponent, onMounted, onUnmounted, ref } from "vue";
 import { IpcRendererEvent } from "electron";
-import { authRequest } from '@/modules/message'; 
 import { useIpc } from "@/modules/ipc";
-import { Profile } from "@/types/message"; 
 
 import Splash from "@/components/splash.vue";
 import Messenger from "@/components/messenger.vue";
