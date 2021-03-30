@@ -17,7 +17,9 @@ export const renderMessage = (text: boolean | string, audio: boolean | string, c
     modifier: modifier,
     time: getTimeStamp(),
     uid: uuidv4(),
-    isChild: "none"
+    isChild: "none",
+    seen: false,
+    newMessage: false
   }
 )
 

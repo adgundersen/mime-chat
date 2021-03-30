@@ -2,8 +2,9 @@
 
 import { BrowserWindow, ipcMain } from "electron";
 import { createProtocol } from "vue-cli-plugin-electron-builder/lib";
-import { backgroundMitt } from './emitter';
-import { RenderMessage } from "@/types/message/index";
+import { backgroundMitt } from '@/modules/emitter';
+import { RenderMessage, WindowState } from "@/types/message/index";
+import { loadWinState, saveToJson } from "./helpers";
 import * as path from "path";
 import fs from 'fs';
 
@@ -13,6 +14,7 @@ interface IpcRendererPayload {
 }
 
 let win: BrowserWindow | null;
+let winState: WindowState;
 
 // Called when a NavBar button is pressed.
 const onNavBar = (_event: any, action: string): void => {
@@ -36,24 +38,21 @@ const renderMessage = (payload: IpcRendererPayload): void => {
 
 // Write a json with position and size of window.
 const saveWindowState = () => {
-    if (win) {
-       const bounds = win.getBounds();
-       const position = win.getPosition();
+  if (win) {
+    const bounds = win.getBounds();
+    const position = win.getPosition();
 
-       const state = JSON.stringify(
-         {
-           w: bounds.width, 
-           h: bounds.height,
-           x: position[0],
-           y: position[1]
-         }
-       );
+    if (winState) {
 
-       fs.writeFile('windowState.json', state, (err) => {
-          if (err) throw err;      
-          return;
-       });
+      winState.width = bounds.width;
+      winState.height = bounds.height;
+      winState.x = position[0];
+      winState.y = position[1]
+
+      saveToJson("window.json", winState)
+
     }
+  }
 }
 
 // Do this on window mount.
@@ -64,12 +63,12 @@ const onWindowMount = (): void => {
     backgroundMitt.emit('window-active', true);
 
     // Handle win nav-bar event.
-    ipcMain.removeHandler("nav-bar") // avoid setting duplicate handlers
-    ipcMain.handle("nav-bar", onNavBar);
+    ipcMain.removeAllListeners("nav-bar") // avoid setting duplicate handlers
+    ipcMain.on("nav-bar", onNavBar);
     
     // Gateway for messages to the frontend.
-    backgroundMitt.removeAllListeners('ipc-renderer')
-    backgroundMitt.on('ipc-renderer', renderMessage);
+    backgroundMitt.removeAllListeners("ipc-renderer")
+    backgroundMitt.on("ipc-renderer", renderMessage);
 
     console.log("BW:Listeners created.")
 }
@@ -84,20 +83,20 @@ const onWindowDismount = (): void => {
 // function used by run.ts to create the main window.
 export async function createWindow(): Promise<void> {
   return new Promise((resolve, _reject) => {
-    console.log("BW:Creating browser window. ")
 
     // avoid creating duplicate windows.
     if (win) resolve();
 
     // Load the saved window state.
-    const state = JSON.parse(fs.readFileSync('windowState.json').toString());
+    winState = loadWinState("window.json")
+    console.log(`BW:Creating window [${winState.width}, ${winState.height}].`)
 
     // Define the browser window.
     win = new BrowserWindow({
-      width: state.w,
-      height: state.h,
-      x: state.x,
-      y: state.y,
+      width: winState.width,
+      height: winState.height,
+      x: winState.x,
+      y: winState.y,
       resizable: true,
       backgroundColor: '#EBEBEB',
       frame: false,

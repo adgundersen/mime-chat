@@ -9,6 +9,14 @@
     <!-- Three types of messages: self (sf), friend (fr), and crimata (ai) -->
     <!-- !denoted by the modifier attribute -->
 
+    <!-- Shows when a new session is created with Crimata. -->
+    <div 
+      v-if="message.context === 'launch'"
+      class="divider"
+    >
+      <div>new session</div>
+    </div>
+
     <!-- Includes bubble and context. -->
     <div 
       :id="`${message.modifier}MessageBox`"
@@ -21,6 +29,12 @@
         :class="`${message.modifier}-${message.isChild}ChildBubble`"
         :id="`${message.modifier}Bubble`"
       >
+
+        <!-- Notification dot for new messages. -->
+        <div v-if="notify === true"
+          class="notify"
+        />
+
         <!-- Show loader when audio is being transcribed. -->
         <div 
           v-if="message.content.text === ''" 
@@ -73,20 +87,59 @@
 <script lang='ts'>
 
  import {defineComponent, ref, onMounted} from 'vue';
+ import { RenderMessage } from "@/types/message/index";
 
 
  export default defineComponent({
   name: "MessageItem",
 
-  props: {
-      message: {
-        type: Object,
-        required: true
-      } 
-  },
+  props: ["message"],
 
   setup(props) {
+
+    let addListener = false;
+
+    const notify = ref(false)
     const isPlaying = ref(false);
+
+    if (!props.message.seen) {
+
+      // newMessages always render with blue dot.
+      if (props.message.newMessage) {
+        console.log("MSG:New message, notifying.")
+        props.message.seen = true;
+        notify.value = true;
+      }
+
+      else {
+
+        // Do nothing if window is visible on setup.
+        if (document.visibilityState === "visible") {
+          props.message.seen = true;
+        } 
+
+        // We must listen for window visible event.
+        else {
+          console.log("MSG:Unseen, adding listener.")
+          addListener = true;
+        }
+
+      }
+
+    }
+
+    // Callback for window visibilityState.
+    const onVisibilityChange = (event: any) => {
+      if (document.visibilityState === "visible") {
+        console.log("MSG:Window visible, notifying.")
+
+        props.message.seen = true;
+        notify.value = true; // triggers blue dot anim.
+
+        // Once complete we can remove.
+        document.removeEventListener("visibilitychange", onVisibilityChange)
+      }
+    }
 
     const onStopPlayback = (e: any) => {
       window.ipcRenderer.removeAllListeners("stop-playback-anim");
@@ -95,6 +148,11 @@
 
     onMounted(() => {
 
+      // Listen for window focus event.
+      if (addListener) {
+        document.addEventListener("visibilitychange", onVisibilityChange)
+      }
+      
       // Turn on audio playback animation if audio.
       if (props.message.content.audio === true) {
         window.ipcRenderer.on("stop-playback-anim", onStopPlayback);
@@ -104,6 +162,7 @@
     })
 
     return {
+      notify,
       isPlaying
     }
   }
@@ -130,6 +189,20 @@
   }
 
   .message:last-child {
+    margin-bottom: 18px;
+  }
+
+  .divider {
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "SF Compact Display";
+    font-size: 12px;
+    font-weight: bold;
+    color: #9B9B9B;
+
     margin-bottom: 18px;
   }
 
@@ -183,6 +256,8 @@
   }
 
   .bubble {
+    position: relative;
+
     max-width: 66vw;
 
     display: flex;
@@ -242,6 +317,30 @@
 
   .ai-lastChildBubble, .fr-lastChildBubble {
     border-top-left-radius: 9px;
+  }
+
+  .notify {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #58D9FF;
+    top: -5px;
+    left: -5px;
+    border: 2px solid #EBEBEB;
+    transform: scale(0);
+
+    animation-name: notify-anim;
+    animation-duration: 5s;
+  }
+
+  @keyframes notify-anim {
+    0%, 90% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(0);
+    }
   }
 
   .context {

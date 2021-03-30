@@ -8,6 +8,8 @@ export interface RenderMessage {
     time: number;
     uid: string;
     isChild: string;
+    seen: boolean;
+    newMessage: boolean;
 }
 
 export interface ClientMessage {
@@ -16,27 +18,37 @@ export interface ClientMessage {
     uid: string;
 }
 
+export interface SessionState {
+    key: string | boolean;
+    newMessages: RenderMessage[];
+}
+
+export interface WindowState {
+    width: number;
+    height: number;
+    x: number | null;
+    y: number | null;
+}
+
 export interface AuthRequest {
     key: boolean | string;
     usr: boolean | string;
     pwd: boolean | string;
 }
 
-export interface LogoutRequest {
-    logout: boolean;
+export interface Profile {
+    crimataId: string;
+    alias: string;
+    initials: string;
 }
 
-// Possible messages from server:
+export interface AuthProtocol {
+    key: boolean | string;
+    profile: boolean | Profile;
+}
 
-export interface Profile {
-    crimata_id: string;
-    title: string;
-    first: string;
-    middle: string;
-    last: string;
-    suffix: string | number;
-    nickname: string;
-    full: string;
+export interface LogoutRequest {
+    logout: boolean;
 }
 
 export interface Annotation {
