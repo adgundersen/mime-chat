@@ -3,10 +3,9 @@
 import { BrowserWindow, ipcMain } from "electron";
 import { createProtocol } from "vue-cli-plugin-electron-builder/lib";
 import { backgroundMitt } from '@/modules/emitter';
-import { RenderMessage, WindowState } from "@/types/message/index";
+import { RenderMessage, WindowState } from "@/types";
 import { loadWinState, saveToJson } from "./helpers";
 import * as path from "path";
-import fs from 'fs';
 
 interface IpcRendererPayload {
   endpoint: string;

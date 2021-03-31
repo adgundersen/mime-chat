@@ -18,6 +18,13 @@ export interface ClientMessage {
     uid: string;
 }
 
+export interface ClientRequest {
+    intent: string, 
+    params: object,
+    epic: string | boolean,
+    confidence: number
+}
+
 export interface SessionState {
     key: string | boolean;
     newMessages: RenderMessage[];

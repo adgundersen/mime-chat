@@ -37,9 +37,11 @@ export function initApp(dev: boolean): void {
       main()
     });
 
+    // Must keep to ensure app doesn't quit on close.
     app.on("before-quit", () => {
     });
 
+    // Must keep to ensure app doesn't quit on close.
     app.on("window-all-closed", () => {
     });
 

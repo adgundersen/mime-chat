@@ -1,5 +1,9 @@
 import { inject } from "vue";
-import { Mitt } from "@/types/mitt/index";
+import { Emitter } from "mitt";
+
+// Frontend emitter
+
+type Mitt = Emitter;
 
 let emitter: Mitt;
 

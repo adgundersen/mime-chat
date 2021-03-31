@@ -16,7 +16,7 @@ import useWebSockets from "@/modules/websockets";
 
 import { play } from "./audio";
 import { renderMessage } from "@/modules/message";
-import { AuthProtocol, SessionState, Profile } from "@/types/message"; 
+import { AuthProtocol, SessionState, Profile } from "@/types"; 
 
 let win = true;
 

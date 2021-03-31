@@ -1,6 +1,6 @@
 import fs from 'fs';
 import { backgroundMitt } from "@/modules/emitter";
-import { SessionState, WindowState } from "@/types/message"; 
+import { SessionState, WindowState } from "@/types"; 
 
 
 export const ipcEmit = (channel: string, payload: any) => {

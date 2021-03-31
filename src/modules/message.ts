@@ -1,4 +1,4 @@
-import { RenderMessage, ClientMessage, AuthRequest, LogoutRequest } from "@/types/message/index";
+import { RenderMessage, ClientMessage, ClientRequest, AuthRequest, LogoutRequest } from "@/types";
 import { v4 as uuidv4 } from 'uuid';
 
 function getTimeStamp(): number {  
@@ -28,6 +28,15 @@ export const clientMessage = (text: string, audio: string | boolean, uid: string
     audio,
     text,
     uid
+  }
+)
+
+export const clientRequest = (intent: string, params: object, epic: string | boolean): ClientRequest => (
+  {
+    intent: intent,
+    params: params,
+    epic: epic,
+    confidence: 1.0
   }
 )
 

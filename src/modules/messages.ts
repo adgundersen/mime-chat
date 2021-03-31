@@ -1,6 +1,6 @@
 import { ref } from 'vue';
 import useScroll from "@/modules/scroll";
-import { RenderMessage, Annotation } from "@/types/message/index";
+import { RenderMessage, Annotation } from "@/types";
 
 const messages = ref(new Map());
 
