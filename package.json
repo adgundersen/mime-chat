@@ -1,8 +1,8 @@
 {
   "name": "Crimata",
-  "productName": "crimata-messenger",
+  "productName": "Crimata Messenger",
   "description": "Cross-platform messenger application built with electron, vue3, and TS.",
-  "version": "0.1.0",
+  "version": "0.9.0",
   "private": true,
   "author": {
     "name": "Enrique Hernandez"

@@ -21,7 +21,7 @@ module.exports = {
       builderOptions: {
         // TODO electron-builder config https://www.electron.build/configuration/configuration
         appId: "com.crimata.messenger",
-        productName: "Crimata-Messenger"
+        productName: "Crimata Messenger"
       },
       preload: "src/preload.ts"
     }
