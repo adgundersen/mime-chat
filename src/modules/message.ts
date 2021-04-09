@@ -1,4 +1,11 @@
-import { RenderMessage, ClientMessage, ClientRequest, AuthRequest, LogoutRequest } from "@/types";
+import { 
+  RenderMessage, 
+  ClientMessage, 
+  ClientRequest, 
+  AuthRequest, 
+  LogoutRequest 
+} from "@/types";
+
 import { v4 as uuidv4 } from 'uuid';
 
 function getTimeStamp(): number {  

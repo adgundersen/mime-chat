@@ -1,7 +1,7 @@
 import anime from "animejs";
-import { onMounted, onUnmounted, ref, Ref } from "vue";
 import useMitt from "@/modules/mitt";
 import { useIpc } from '@/modules/ipc';
+import { onMounted, onUnmounted, ref, Ref } from "vue";
 import keyboardNameMap from "../keyBoardMaps/keyboardNameMap";
 import { renderMessage, clientMessage } from '@/modules/message';
 
@@ -65,8 +65,15 @@ export default function useAudioInputController (typing: Ref) {
         // Stop recording on space up.
         if (cmd == "SPACE" && recording.value) {
 
-            // Render audio immediately.
-            const message = renderMessage("", "", "", "sf")
+            // Create a message.
+            const message = renderMessage(
+                "", 
+                "", 
+                "", 
+                "sf"
+            )
+
+            // Render it immediately.
             emitter.emit("self-message", message);
 
             // Stop recording and get audio from recorder.

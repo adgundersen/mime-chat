@@ -85,8 +85,14 @@ export default function useTextInputController(elementX: Ref) {
     const sendMessage = () => {
         if (textInput) {
 
-            // Render message
-            const message = renderMessage(textInput.value, false, "", "sf")
+            // Create the message.
+            const message = renderMessage(
+                textInput.value, 
+                false, 
+                "", 
+                "sf"
+            )
+
             emitter.emit("self-message", message);
 
             // Send it to the backend for processing.

@@ -11,7 +11,7 @@
 
     <!-- Shows when a new session is created with Crimata. -->
     <div 
-      v-if="message.context === 'launch'"
+      v-if="message.context === 'Crimata'"
       class="divider"
     >
       <div>new session</div>
@@ -22,14 +22,6 @@
       :id="`${message.modifier}MessageBox`"
       class="messageBox"
     >
-
-      <!-- Render undo button for messages to friends. -->
-      <button 
-        v-if="undoOption === true"
-        class="undoButton"
-      >
-        undo
-      </button>
 
       <!-- message bubble -->
       <div
@@ -72,7 +64,6 @@
       <span 
         v-if="message.isChild === 'last' || message.isChild === 'none'"
         class="context"
-        :class="{ 'context-undo-anim': undoOption }"
       >
 
         <!-- Render Crimata icon or friend's initials. -->
@@ -98,9 +89,7 @@
 
 <script lang='ts'>
 
- import { defineComponent, ref, onMounted, onBeforeUpdate } from 'vue';
- import { clientRequest } from "@/modules/message";
- import { useIpc } from "@/modules/ipc";
+ import { defineComponent, ref, onMounted } from 'vue';
 
  export default defineComponent({
   name: "MessageItem",
@@ -111,12 +100,8 @@
 
     let addListener = false;
 
-    const undoOption = ref(false);
-
     const notify = ref(false)
     const isPlaying = ref(false);
-
-    const { post } = useIpc()
 
     if (!props.message.seen) {
       console.log("MSG:Checking...")
@@ -146,7 +131,7 @@
     }
 
     // Callback for window visibilityState.
-    const onVisibilityChange = (event: any) => {
+    const onVisibilityChange = (_event: any) => {
       if (document.visibilityState === "visible") {
         console.log("MSG:Window visible, notifying.")
 
@@ -158,23 +143,10 @@
       }
     }
 
-    const onUndo = () => {
-      post("client-message", clientRequest("launch", {name: false}, "undo"))
-    }
-
-    const onStopPlayback = (e: any) => {
+    const onStopPlayback = (_event: any) => {
       window.ipcRenderer.removeAllListeners("stop-playback-anim");
       isPlaying.value = false
     }
-
-    onBeforeUpdate(() => {
-
-      if (props.message.context.substring(0, 3) === 'To ') {
-        console.log("MSG:Applying undo anim")
-        undoOption.value = true;
-      }
-      
-    })
 
     onMounted(() => {
 
@@ -192,10 +164,8 @@
     })
 
     return {
-      onUndo,
       notify,
-      isPlaying,
-      undoOption
+      isPlaying
     }
   }
 
@@ -389,20 +359,6 @@
     margin-top: 5px;
   }
 
-  .context-undo-anim {
-    animation-name: context-anim;
-    animation-duration: 3s;
-  }
-
-  @keyframes context-anim {
-    0%, 90% {
-      transform: translateX(-45px);
-    }
-    100% {
-      transform: translateX(0px);
-    }
-  }
-
   .photo {
     display: flex;
     justify-content: center;
@@ -460,48 +416,4 @@
     color: #357CA2;
   }
 
-  .undoButton {
-    position: absolute;
-
-    bottom: 0px;
-    right: 0px;
-
-    opacity: 0;
-
-    border: none;
-    outline: none;
-
-    margin: 0px;
-    padding: 0px;
-
-    background-color: Transparent;
-
-    font-family: "SF Compact Display";
-    font-size: 12px;
-    font-weight: bold;
-    color: #9B9B9B;
-
-    animation-name: undo-anim;
-    animation-duration: 3s;
-}
-
-.undoButton:hover {
-  cursor: pointer;
-}
-
-@keyframes undo-anim {
-  0%, 90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
 </style>
-<!-- 
-      // If this is a message to a friend, we render undo button.
-      if (props.message.context.substring(0, 3) === 'To ') {
-        console.log("MSG:Applying undo anim")
-        undoOption.value = true;
-      } -->

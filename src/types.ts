@@ -19,10 +19,10 @@ export interface ClientMessage {
 }
 
 export interface ClientRequest {
-    intent: string, 
-    params: object,
-    epic: string | boolean,
-    confidence: number
+    intent: string; 
+    params: object;
+    epic: string | boolean;
+    confidence: number;
 }
 
 export interface SessionState {
