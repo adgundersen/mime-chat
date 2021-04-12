@@ -58,7 +58,7 @@ export function initApp(dev: boolean): void {
     if (dev) {
         process.on("SIGTERM", () => {
            app.quit();
-        }); 
+        });
     }
 }
 
