@@ -4,7 +4,7 @@
 import { app } from "electron";
 import { createWindow } from './window';
 import { initSession } from './session';
-import { initAudioIO, stopStream } from './audio';
+import { initAudioIO } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
 
 let win: boolean;
