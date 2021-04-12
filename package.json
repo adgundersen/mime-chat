@@ -7,6 +7,7 @@
   "author": {
     "name": "Enrique Hernandez"
   },
+  "main": "background.js",
   "scripts": {
     "dev": "yarn electron:serve",
     "serve": "vue-cli-service serve",
@@ -18,7 +19,6 @@
     "postinstall": "electron-builder install-app-deps",
     "postuninstal": "electron-builder install-app-deps"
   },
-  "main": "background.js",
   "dependencies": {
     "@google-cloud/speech": "^4.2.0",
     "@types/animejs": "^3.1.2",
@@ -29,9 +29,11 @@
     "@types/ws": "^7.2.7",
     "animejs": "^3.2.0",
     "core-js": "^3.6.5",
+    "electron-is-dev": "^2.0.0",
     "mitt": "^2.1.0",
     "naudiodon": "^2.3.2",
     "node-record-lpcm16": "^1.0.1",
+    "update-electron-app": "^2.0.1",
     "uuid": "^8.3.2",
     "vue": "^3.0.0-0",
     "vue-router": "^4.0.0-0",

@@ -14,12 +14,12 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 // Load environment variable
-const isDevelopment = process.env.NODE_ENV !== "production";
+const isDev = require('electron-is-dev');
 
 // NOTE Program Begins Here
 (async () => {
 
     console.log('Starting Crimata electron app.');
-    initApp(isDevelopment);
+    initApp(isDev);
 
 })();

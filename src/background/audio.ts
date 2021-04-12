@@ -165,15 +165,15 @@ export function play(input: string): void {
 // -------------------------------------------------------------
 
 // Get's called on window close.
-export function stopStream() {
-    console.log("AUDIO:Stopping audio stream.")
-    if (ai) {
-        ai.quit()
-    }
-    if (ao) {
-        ao.quit()
-    }
-    console.log("AUDIO:Audio closed.")
-}
+// export function stopStream() {
+//     console.log("AUDIO:Stopping audio stream.")
+//     if (ai) {
+//         ai.quit()
+//     }
+//     if (ao) {
+//         ao.quit()
+//     }
+//     console.log("AUDIO:Audio closed.")
+// }
 
 
