@@ -17,11 +17,23 @@
     "url": "https://gitlab.com/crimata/electron-app.git",
     "release": "latest"
   },
-  "build": {
-    "artifactName": "${productName}-${version}.${ext}",
-    "publish": {
-      "provider": "generic",
-      "url": "https://gitlab.com/api/v4/projects/25637892/jobs/artifacts/master/raw/dist?job=build"
+  "vue": {
+    "plugin-options": {
+
+      // Electron builder options.
+      "electronBuilder": {
+        "builderOptions": {
+          "appId": "com.crimata.App",
+          "productName": "Crimata Messenger",
+          "artifactName": "${productName}-${version}.${ext}",
+          "publish": {
+            "provider": "generic",
+            "url": "https://gitlab.com/api/v4/projects/25637892/jobs/artifacts/master/raw/dist?job=build"
+          }
+        },
+        "preload": "src/preload.ts"
+      }
+
     }
   },
   "dependencies": {
