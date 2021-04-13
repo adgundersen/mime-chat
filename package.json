@@ -7,7 +7,7 @@
   "author": {
     "name": "Enrique Hernandez"
   },
-  "main": "background.js",
+  "main": "./src/background.ts",
   "scripts": {
     "dev": "yarn electron:serve",
     "serve": "vue-cli-service serve",
@@ -17,7 +17,8 @@
     "electron:build": "vue-cli-service electron:build",
     "electron:serve": "vue-cli-service electron:serve",
     "postinstall": "electron-builder install-app-deps",
-    "postuninstal": "electron-builder install-app-deps"
+    "postuninstal": "electron-builder install-app-deps",
+    "dist":"electron-builder --publish always"
   },
   "dependencies": {
     "@google-cloud/speech": "^4.2.0",
