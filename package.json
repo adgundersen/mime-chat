@@ -20,11 +20,30 @@
     "postuninstal": "electron-builder install-app-deps",
     "dist":"electron-builder --publish always",
     "dev": "vue-cli-service electron:serve",
-    "build": "vue-cli-service electron:build"
+    "build": "electron-builder --win"
   },
   "repository": {
     "type" : "git",
-    "url" : "https://gitlab.com/crimata/electron-app.git"
+    "url" : "https://gitlab.com/crimata/electron-app.git",
+    "release": "latest"
+  },
+  "build": {
+    "artifactName": "${productName}-${version}.${ext}",
+    "publish": {
+        "provider": "generic",
+        "url": "https://gitlab.com/api/v4/projects/25637892/jobs/artifacts/master/raw/dist?job=build"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "verifyUpdateCodeSignature": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
   },
   "dependencies": {
     "@google-cloud/speech": "^4.2.0",
