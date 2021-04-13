@@ -7,7 +7,7 @@
   "author": {
     "name": "Enrique Hernandez"
   },
-  "main": "./src/background.ts",
+  "main": "background.js",
   "scripts": {
     "dev": "vue-cli-service electron:serve",
     "build": "vue-cli-service electron:build"
@@ -18,9 +18,10 @@
     "release": "latest"
   },
   "vue": {
+    "lintOnSave": false,
     "pluginOptions": {
-
       "electronBuilder": {
+        "preload": "src/preload.ts",
         "builderOptions": {
           "appId": "com.crimata.App",
           "productName": "Crimata Messenger",
@@ -29,10 +30,8 @@
             "provider": "generic",
             "url": "https://gitlab.com/api/v4/projects/25637892/jobs/artifacts/master/raw/dist?job=build"
           }
-        },
-        "preload": "src/preload.ts"
+        }
       }
-
     }
   },
   "dependencies": {
