@@ -10,5 +10,5 @@ build:
     artifacts:
         paths:
             - $CI_PROJECT_DIR/dist/*.*
-        script:
-            - yarn dist
+    script:
+        - yarn dist
