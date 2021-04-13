@@ -18,9 +18,8 @@
     "release": "latest"
   },
   "vue": {
-    "plugin-options": {
+    "pluginOptions": {
 
-      // Electron builder options.
       "electronBuilder": {
         "builderOptions": {
           "appId": "com.crimata.App",
