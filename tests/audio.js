@@ -86,7 +86,7 @@ function testCallback() {
 }
 
 function splitArrayIntoChunksOfLen(buf, len) {
-  let chunks = [];
+  const chunks = [];
   let i = 0;
   let L = len;
   console.log(buf.byteLength)
