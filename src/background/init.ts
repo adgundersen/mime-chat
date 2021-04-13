@@ -6,6 +6,7 @@ import { createWindow } from './window';
 import { initSession } from './session';
 import { initAudioIO } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
+const { autoUpdater } = require('electron-updater');
 
 let win: boolean;
 

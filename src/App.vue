@@ -6,19 +6,19 @@
 
     <!-- Minimize and exit buttons. -->
     <span class="menu">
-      <button 
-        class="menuButton exitButton" 
-        @click.prevent="post('nav-bar', 'close')" 
+      <button
+        class="menuButton exitButton"
+        @click.prevent="post('nav-bar', 'close')"
       />
-      <button 
-        class="menuButton minimizeButton" 
-        @click.prevent="post('nav-bar', 'min')" 
+      <button
+        class="menuButton minimizeButton"
+        @click.prevent="post('nav-bar', 'min')"
       />
     </span>
 
     <!-- Main Pages -->
-    <Messenger 
-      v-if="profile" 
+    <Messenger
+      v-if="profile"
       :profile="profile"
       :newMessages="newMessages"
     />
@@ -28,7 +28,7 @@
 
   <!-- Show spash screen if ready is false -->
   <Splash v-else />
-  
+
 </template>
 
 <script lang="ts">
@@ -41,7 +41,7 @@ import Messenger from "@/components/messenger.vue";
 import Login from "@/components/login.vue";
 
 export default defineComponent({
-  components: { 
+  components: {
     Splash,
     Messenger,
     Login
@@ -82,6 +82,13 @@ export default defineComponent({
     onMounted(() => {
       console.log("APP:mounted.")
       window.ipcRenderer.on("update-state", updateState)
+      window.ipcRenderer.on("update_available", () => {
+          console.log('testing auto update');
+      })
+
+      window.ipcRenderer.on("update_downloaded", () => {
+          console.log('testing update download');
+      })
       post("app-mounted", "")
     });
 
