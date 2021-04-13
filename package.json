@@ -23,7 +23,10 @@
       "electronBuilder": {
         "preload": "src/preload.ts",
         "builderOptions": {
-          "appId": "com.crimata.App",
+          "mac": {
+            "target": "dmg"
+          },
+          "appId": "com.crimata.${name}",
           "productName": "Crimata Messenger",
           "artifactName": "${productName}-${version}.${ext}",
           "publish": {
