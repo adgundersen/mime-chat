@@ -10,15 +10,7 @@
   "main": "./src/background.ts",
   "scripts": {
     "dev": "vue-cli-service electron:serve",
-    "serve": "vue-cli-service serve",
-    "build": "electron-builder --mac",
-    "test:unit": "vue-cli-service test:unit",
-    "lint": "vue-cli-service lint",
-    "electron:build": "vue-cli-service electron:build",
-    "electron:serve": "vue-cli-service electron:serve",
-    "postinstall": "electron-builder install-app-deps",
-    "postuninstal": "electron-builder install-app-deps",
-    "dist": "electron-builder --publish always"
+    "build": "vue-cli-service electron:build",
   },
   "repository": {
     "type": "git",
