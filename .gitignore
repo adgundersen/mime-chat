@@ -28,6 +28,9 @@ pnpm-debug.log*
 #Electron-builder output
 /dist_electron
 
+#Electron-builder config
+electron-builder.yml
+
 #Window and session states
 session.json
 window.json
