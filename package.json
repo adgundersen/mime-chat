@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "vue-cli-service electron:serve",
     "serve": "vue-cli-service serve",
-    "build": "electron-builder --win",
+    "build": "electron-builder --mac",
     "test:unit": "vue-cli-service test:unit",
     "lint": "vue-cli-service lint",
     "electron:build": "vue-cli-service electron:build",
@@ -30,17 +30,6 @@
     "publish": {
       "provider": "generic",
       "url": "https://gitlab.com/api/v4/projects/25637892/jobs/artifacts/master/raw/dist?job=build"
-    },
-    "win": {
-      "target": [
-        "nsis"
-      ],
-      "verifyUpdateCodeSignature": false
-    },
-    "linux": {
-      "target": [
-        "AppImage"
-      ]
     }
   },
   "dependencies": {
