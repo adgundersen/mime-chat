@@ -19,7 +19,7 @@ build:
       dotenv: variables.env
     name: $CI_COMMIT_REF_SLUG
     paths:
-      - $CI_PROJECT_DIR/dist_electron/*.dmg
+      - $CI_PROJECT_DIR/dist_electron/*.*
     when: on_success
   only:
     - main
