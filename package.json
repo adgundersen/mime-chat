@@ -10,7 +10,7 @@
   "main": "./src/background.ts",
   "scripts": {
     "dev": "vue-cli-service electron:serve",
-    "build": "vue-cli-service electron:build",
+    "build": "vue-cli-service electron:build"
   },
   "repository": {
     "type": "git",
