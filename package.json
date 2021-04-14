@@ -73,11 +73,6 @@
         "builderOptions": {
           "appId": "com.crimata.${name}",
           "productName": "Crimata Messenger",
-          "artifactName": "${productName}-${version}.${ext}",
-          "publish": {
-            "provider": "github",
-            "token": "fSCN8xr4EgccV7z1UNaw"
-          }
         }
       }
     }
