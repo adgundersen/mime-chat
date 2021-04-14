@@ -5,7 +5,8 @@ stages:
 
 build:
   stage: Build
-  image: osx_11
+  tags:
+    - osx_11
   before_script:
     - yarn
   script:
