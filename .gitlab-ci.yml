@@ -13,7 +13,6 @@ build:
     - echo "VERSION=$VERSION" >> variables.env
     - export APPNAME=$(node -e "console.log(require('./package.json').productName)")
     - echo "APPNAME=$APPNAME" >> variables.env
-    - export 
     - yarn electron:build --macos dmg
   artifacts:
     reports:
