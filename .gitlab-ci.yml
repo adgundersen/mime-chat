@@ -6,7 +6,7 @@ stages:
 build:
   stage: Build
   tags:
-    - osx_11
+    - darwin
   before_script:
     - yarn
   script:
