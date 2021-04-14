@@ -70,10 +70,6 @@
     "pluginOptions": {
       "electronBuilder": {
         "preload": "src/preload.ts",
-        "builderOptions": {
-          "appId": "com.crimata.${name}",
-          "productName": "Crimata Messenger",
-        }
       }
     }
   },
@@ -86,7 +82,7 @@
       "git add"
     ]
   },
-  "productName": "Crimata Messenger",
+  "productName": "crimata-messenger",
   "repository": {
     "type": "git",
     "url": "https://gitlab.com/crimata/electron-app.git",
