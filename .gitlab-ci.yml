@@ -12,6 +12,7 @@ build:
     - echo "VERSION=$VERSION" >> variables.env
     - export APPNAME=$(node -e "console.log(require('./package.json').productName)")
     - echo "APPNAME=$APPNAME" >> variables.env
+    - cd ~/Documents/crimata-electron
     - yarn electron:build
   artifacts:
     reports:
