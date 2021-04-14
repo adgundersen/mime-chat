@@ -69,7 +69,7 @@
     "lintOnSave": false,
     "pluginOptions": {
       "electronBuilder": {
-        "preload": "src/preload.ts",
+        "preload": "src/preload.ts"
       }
     }
   },
