@@ -1,12 +1,11 @@
 
 "use strict";
 
-import { app } from "electron";
+import { app, dialog } from "electron";
 import { createWindow } from './window';
 import { initSession } from './session';
 import { initAudioIO } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
-const { autoUpdater } = require('electron-updater');
 
 let win: boolean;
 
@@ -14,6 +13,30 @@ let win: boolean;
 backgroundMitt.on('window-active', (state: boolean) => {
     win = state;
 });
+
+// Auto updating.
+const { autoUpdater } = require('electron-updater')
+autoUpdater.requestHeaders = { 'PRIVATE-TOKEN': 'seMF_apn237iUw8puG9a' }
+
+autoUpdater.on('update-available', (info: any) => {
+    console.log(`Update available: ${info.version}`)
+})
+
+autoUpdater.on('update-downloaded', (info: any) => {
+
+    const updateDialog = {
+        type: 'info',
+        buttons: ['Restart', 'Later'],
+        title: 'Application Update',
+        message: info.version,
+        detail: 'A new version has been downloaded. Restart the application to apply the updates.'
+    }
+
+    dialog.showMessageBox(updateDialog).then((returnValue) => {
+        if (returnValue.response === 0) autoUpdater.quitAndInstall()
+    })
+
+})
 
 // Run when electron app is initialized.
 async function main() {
@@ -35,7 +58,13 @@ export function initApp(dev: boolean): void {
 
     // On initial startup.
     app.on("ready", () => {
-      main()
+
+        // Check for updates every 2min.
+        setInterval(() => {
+            autoUpdater.checkForUpdates()
+        }, 5000) // 5s for development.
+
+        main()
     });
 
     // Must keep to ensure app doesn't quit on close.
@@ -49,16 +78,16 @@ export function initApp(dev: boolean): void {
     // When user clicks app icon (re-open)
     app.on("activate", () => {
 
-      if (!win) {
-        createWindow();
-      }
+        if (!win) {
+            createWindow();
+        }
 
     });
 
     // Exit cleanly on request from parent process in development mode.
     if (dev) {
         process.on("SIGTERM", () => {
-           app.quit();
+            app.quit();
         });
     }
 }
