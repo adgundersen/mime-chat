@@ -1,6 +1,6 @@
 {
   "name": "Crimata",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "private": true,
   "description": "Cross-platform messenger application built with electron, vue3, and TS.",
   "author": {
