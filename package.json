@@ -1,6 +1,6 @@
 {
   "name": "Crimata",
-  "version": "0.9.7",
+  "version": "0.9.6",
   "private": true,
   "description": "Cross-platform messenger application built with electron, vue3, and TS.",
   "author": {
@@ -75,7 +75,7 @@
           "artifactName": "${productName}-${version}.${ext}",
           "publish": {
             "provider": "generic",
-            "url": "https://gitlab.com/api/v4/projects/25637892/jobs/artifacts/master/dist_electron?job=build"
+            "url": "https://gitlab.com/api/v4/projects/25637892/jobs/artifacts/main/raw/dist_electron?job=build"
           }
         }
       }
