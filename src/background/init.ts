@@ -16,7 +16,7 @@ backgroundMitt.on('window-active', (state: boolean) => {
 
 // Auto updating.
 const { autoUpdater } = require('electron-updater')
-autoUpdater.requestHeaders = { 'PRIVATE-TOKEN': 'seMF_apn237iUw8puG9a' }
+autoUpdater.requestHeaders = { 'PRIVATE-TOKEN': 'mvvgWYwWnot4bisiQMh_' }
 
 autoUpdater.on('update-available', (info: any) => {
     console.log(`Update available: ${info.version}`)
