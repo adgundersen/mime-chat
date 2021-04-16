@@ -22,6 +22,7 @@ build:
     name: $CI_COMMIT_REF_SLUG
     paths:
       - dist_electron/*.dmg
+      - dist_electron/*.zip
       - dist_electron/*.yml
     when: on_success
   only:

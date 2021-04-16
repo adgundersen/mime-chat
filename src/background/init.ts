@@ -58,12 +58,7 @@ export function initApp(dev: boolean): void {
 
     // On initial startup.
     app.on("ready", () => {
-
-        // Check for updates every 2min.
-        setInterval(() => {
-            autoUpdater.checkForUpdates()
-        }, 5000) // 5s for development.
-
+        autoUpdater.checkForUpdates()
         main()
     });
 
