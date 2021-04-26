@@ -40,7 +40,7 @@ const onRecordingEnd = async (_event: any, payload: any) => {
 
         try {
             resolve(audioContainer.input);
-            record = false; 
+            record = false;
         } catch (e) {
             reject()
         }
@@ -120,7 +120,7 @@ export function play(input: string): void {
 
     // Format the audio.
     const audio = bufSplit(
-        Buffer.from(input as string, 'hex'), 
+        Buffer.from(input as string, 'hex'),
         8192
     );
 
@@ -165,15 +165,24 @@ export function play(input: string): void {
 // -------------------------------------------------------------
 
 // Get's called on window close.
-// export function stopStream() {
-//     console.log("AUDIO:Stopping audio stream.")
-//     if (ai) {
-//         ai.quit()
-//     }
-//     if (ao) {
-//         ao.quit()
-//     }
-//     console.log("AUDIO:Audio closed.")
-// }
+export async function stopStream() {
+    console.log("AUDIO:Stopping audio stream.")
+    if (ai) {
+        try {
+            await ai.quit()
+        } catch(e){
+            console.log('AUDIO: Failed to shutdown audio input.');
+            throw e;
+        }
+    }
+    if (ao) {
+        try {
+            await ao.quit()
+        } catch(e){
+            console.log('AUDIO: Failed to shutdown audio output.');
+            throw e;
+        }
+    }
+}
 
 

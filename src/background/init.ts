@@ -4,7 +4,7 @@
 import { app, dialog } from "electron";
 import { createWindow } from './window';
 import { initSession } from './session';
-import { initAudioIO } from './audio';
+import { initAudioIO, stopStream } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
 
 let win: boolean;
@@ -63,7 +63,8 @@ export function initApp(dev: boolean): void {
     });
 
     // Must keep to ensure app doesn't quit on close.
-    app.on("before-quit", () => {
+    app.on("before-quit", async () => {
+        await stopStream();
     });
 
     // Must keep to ensure app doesn't quit on close.
