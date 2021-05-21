@@ -52,8 +52,9 @@ export default function useWebSockets(receiveCallback: (s: string) => any, openC
         setTimeout(createSocket, 1000)
     }
 
-    const createSocket = () => {
-        socket = new WebSocket(`ws://crimata.com:8760`)
+    const createSocket = (url: string) => {
+
+        socket = new WebSocket(url)
 
         // Add listeners.
         socket.addEventListener("open", onOpen)

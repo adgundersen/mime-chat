@@ -137,7 +137,7 @@ const onClientMessage = (_event: IpcMainEvent, payload: any) => {
 }
 
 // Call this to initialize session with Crimata servers.
-export const initSession = () => {
+export const initSession = (dev: boolean) => {
     console.log("SESS:Creating new session.")
 
     // Load Json or createState.
@@ -148,7 +148,9 @@ export const initSession = () => {
                 `    new: ${state.newMessages}`)
 
     // Open socket connection.
-    createSocket()
+    let url = "ws://crimata.com:8760";
+    if (dev) url = "ws://localhost:8760";
+    createSocket(url)
 
     // Attack browser window init listener.
     ipcMain.removeAllListeners("app-mounted")

@@ -39,14 +39,14 @@ autoUpdater.on('update-downloaded', (info: any) => {
 })
 
 // Run when electron app is initialized.
-async function main() {
+async function main(dev: boolean) {
     console.log("MAIN:Initializing Electron App.")
 
     // Must wait til window is created.
     await createWindow();
 
     // Instantiate socket session with crimata-platorm.
-    initSession();
+    initSession(dev);
 
     // Begin audio stream.
     initAudioIO();
@@ -58,8 +58,8 @@ export function initApp(dev: boolean): void {
 
     // On initial startup.
     app.on("ready", () => {
-        autoUpdater.checkForUpdates()
-        main()
+        if (!dev) autoUpdater.checkForUpdates()
+        main(dev)
     });
 
     // Must keep to ensure app doesn't quit on close.
