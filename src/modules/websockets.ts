@@ -53,7 +53,7 @@ export default function useWebSockets(receiveCallback: (s: string) => any, openC
     }
 
     const createSocket = () => {
-        socket = new WebSocket(`ws://127.0.0.1:8760`)
+        socket = new WebSocket(`ws://crimata.com:8760`)
 
         // Add listeners.
         socket.addEventListener("open", onOpen)
