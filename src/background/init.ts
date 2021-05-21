@@ -1,7 +1,7 @@
 
 "use strict";
 
-import { app, dialog } from "electron";
+import { app, dialog, ipcMain } from "electron";
 import { createWindow } from './window';
 import { initSession } from './session';
 import { initAudioIO, stopStream } from './audio';
@@ -41,6 +41,11 @@ autoUpdater.on('update-downloaded', (info: any) => {
 // Run when electron app is initialized.
 async function main() {
     console.log("MAIN:Initializing Electron App.")
+
+    ipcMain.removeHandler('version');
+    ipcMain.handle('version', (_event: any, _payload: any) => {
+        return app.getVersion();
+    })
 
     // Must wait til window is created.
     await createWindow();

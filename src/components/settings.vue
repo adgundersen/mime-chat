@@ -27,7 +27,7 @@
 
 <script lang="ts">
 
-  import { defineComponent, ref } from "vue";
+  import { defineComponent, ref, onMounted } from "vue";
   import  { useIpc } from "@/modules/ipc";
   import { logoutRequest } from '@/modules/message';
 
@@ -37,7 +37,7 @@
     setup() {
       const toggleSettings = ref(false);
 
-      const { post } = useIpc();
+      const { post, invoke } = useIpc();
 
       // Listen for escape key to close settings.
       const onEscape = (e: any) => {
@@ -58,6 +58,11 @@
         console.log("Submitting logout request.")
         post("client-message", logoutRequest())
       }
+
+      onMounted(async () => {
+        const version = await invoke('version', true);
+        console.log(version);
+      })
 
       return {
         onActive,
