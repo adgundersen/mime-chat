@@ -41,6 +41,7 @@ import Messenger from "@/components/messenger.vue";
 import Login from "@/components/login.vue";
 
 export default defineComponent({
+
   components: {
     Splash,
     Messenger,
@@ -72,7 +73,8 @@ export default defineComponent({
       }
 
       // Set profile and newMessages.
-      profile.value = payload.message.profile;
+      // profile.value = payload.message.profile;
+      profile.value = true;
       newMessages.value = payload.message.newMessages;
 
       ready.value = true;

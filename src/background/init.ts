@@ -3,7 +3,7 @@
 
 import { app, dialog } from "electron";
 import { createWindow } from './window';
-import { initSession } from './session';
+import { initSession, updateState } from './session';
 import { initAudioIO, stopStream } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
 
@@ -15,7 +15,7 @@ backgroundMitt.on('window-active', (state: boolean) => {
 });
 
 // Auto updating.
-const { autoUpdater } = require('electron-updater')
+const { autoUpdater } = require('electron-updater');
 autoUpdater.requestHeaders = { 'PRIVATE-TOKEN': 'mvvgWYwWnot4bisiQMh_' }
 
 autoUpdater.on('update-available', (info: any) => {
@@ -38,12 +38,30 @@ autoUpdater.on('update-downloaded', (info: any) => {
 
 })
 
+
+interface Profile {
+    crimataId: string;
+    alias: string;
+    initials: string;
+}
+
 // Run when electron app is initialized.
 async function main() {
     console.log("MAIN:Initializing Electron App.")
 
     // Must wait til window is created.
     await createWindow();
+
+    // authenticate against business backend
+    const auth = async (crimataId: string): Promise<Profile | null> => {
+        updateState({key: "", profile: {
+            crimataId: "",
+            alias: "",
+            initials: ""
+        }});
+        return null
+    };
+    auth('');
 
     // Instantiate socket session with crimata-platorm.
     initSession();

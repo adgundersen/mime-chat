@@ -1,10 +1,10 @@
 /*
  * Creates a websocket session with Crimata Servers.
- * 
- * Connects to Servers and attempts key authentication. Server will respond 
- * with key and user profile. We send the profile to the browser. We also 
- * resend this information on new broser window. We then serve as a 
- * communication interface between the window and the servers. It will 
+ *
+ * Connects to Servers and attempts key authentication. Server will respond
+ * with key and user profile. We send the profile to the browser. We also
+ * resend this information on new broser window. We then serve as a
+ * communication interface between the window and the servers. It will
  * automatically try to reconnect on websocket disconnect.
  */
 
@@ -16,7 +16,7 @@ import useWebSockets from "@/modules/websockets";
 
 import { play } from "./audio";
 import { renderMessage } from "@/modules/message";
-import { AuthProtocol, SessionState, Profile } from "@/types"; 
+import { AuthProtocol, SessionState, Profile } from "@/types";
 
 let win = true;
 
@@ -27,7 +27,7 @@ let state: SessionState;
 let profile: Profile | boolean;
 
 // Called when server sends auth message.
-const updateState = (res: AuthProtocol) => {
+export const updateState = (res: AuthProtocol) => {
     console.log("SESS:Auth message received: \n" +
                 `    key: ${res.key}\n` +
                 `    alias: ${res.profile}`)
@@ -71,12 +71,10 @@ const onMessage = (data: string) => {
     let message = JSON.parse(data)
 
     // AuthProtocol message.
-    if (message.hasOwnProperty("key")) {
-        updateState(message)
-    }
+    updateState(message)
 
     // Standard message.
-    else if (message.content) {
+    if (message.content) {
 
         // Convert to render message
         message = renderMessage(
@@ -93,7 +91,7 @@ const onMessage = (data: string) => {
             }
             ipcEmit("render-message", message)
         }
-        
+
         else {
             console.log("SESS:No window: saving message.")
             state.newMessages.push(message);
@@ -110,14 +108,14 @@ const onMessage = (data: string) => {
 
 // When socket connects, we update state.
 const onOpen = () => {
-    console.log(`SESS:Sending key: ${state.key}`)
+    // console.log(`SESS:Sending key: ${state.key}`)
 
     if (state) {
-        sendMessage({
-            "key": state.key,
-            "usr": false,
-            "pwd": false
-        })
+        // sendMessage({
+        //     "key": state.key,
+        //     "usr": false,
+        //     "pwd": false
+        // })
     }
 }
 
@@ -128,12 +126,15 @@ const { createSocket, sendMessage } = useWebSockets(onMessage, onOpen);
 const onClientMessage = (_event: IpcMainEvent, payload: any) => {
     console.log("New client message")
 
-    const success = sendMessage(payload)
+    if (payload.hasOwnProperty("key")) {
+        return
+    }
+    const success = sendMessage(payload);
 
     if (!success) {
-        console.log("Unable to send message: ", payload)
+        console.log("Unable to send message: ", payload);
     }
-    
+
 }
 
 // Call this to initialize session with Crimata servers.
