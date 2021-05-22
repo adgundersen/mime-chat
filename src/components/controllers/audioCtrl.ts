@@ -4,6 +4,8 @@ import { useIpc } from '@/modules/ipc';
 import { onMounted, onUnmounted, ref, Ref } from "vue";
 import keyboardNameMap from "../keyBoardMaps/keyboardNameMap";
 import { renderMessage, clientMessage } from '@/modules/message';
+import { postMessage } from "@/ipcRend/session";
+import { invokeStopRecord } from "@/ipcRend/audio";
 
 
 function showRecIcon () {
@@ -13,7 +15,7 @@ function showRecIcon () {
         opacity: [0, 0.75],
         scale: [0.0, 1],
         duration: 250,
-        easing: 'linear', 
+        easing: 'linear',
     })
 
 }
@@ -25,7 +27,7 @@ function hideRecIcon () {
         opacity: [0.75, 0],
         scale: [1, 0],
         duration: 250,
-        easing: 'linear', 
+        easing: 'linear',
     })
 
 }
@@ -50,7 +52,7 @@ export default function useAudioInputController (typing: Ref) {
         if (cmd == "SPACE" && !recording.value && !typing.value) {
 
             console.log("INPT:Starting record.")
-            post("start-recording", "");
+            post("start-recording", null);
 
             showRecIcon()
             recording.value = true;
@@ -67,9 +69,9 @@ export default function useAudioInputController (typing: Ref) {
 
             // Create a message.
             const message = renderMessage(
-                "", 
-                "", 
-                "", 
+                "",
+                "",
+                "",
                 "sf"
             )
 
@@ -78,14 +80,19 @@ export default function useAudioInputController (typing: Ref) {
 
             // Stop recording and get audio from recorder.
             console.log("INPT:Stopping record.")
-            const audio = await invoke("stop-recording", "");
-            
-            // Send message to the backend for processing.
-            const clientM = clientMessage("", audio, message.uid);
-            post('client-message', clientM);
+            try {
+                const audio = await invokeStopRecord() as string;
+                // Send message to the backend for processing.
+                const clientM = clientMessage("", audio, message.uid);
+                postMessage(clientM);
+            } catch(e) {
+                console.log('Failed to fetch audio.')
+            } finally {
+                hideRecIcon();
+                recording.value = false;
+            }
 
-            hideRecIcon()
-            recording.value = false;
+
 
         }
 

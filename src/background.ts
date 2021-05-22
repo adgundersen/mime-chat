@@ -7,6 +7,7 @@
 
 import { initApp } from './background/init';
 import { protocol } from "electron";
+require('dotenv').config()
 
 // Scheme must be registered before the app is ready
 protocol.registerSchemesAsPrivileged([
