@@ -1,11 +1,12 @@
 
 "use strict";
 
-import { app, dialog } from "electron";
+import { app, dialog, ipcMain, IpcMainInvokeEvent } from "electron";
 import { createWindow } from './window';
-import { initSession, updateState } from './session';
+import { initSession, onAppMounted } from './session';
 import { initAudioIO, stopStream } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
+import { Profile } from "@/types";
 
 let win: boolean;
 
@@ -38,36 +39,53 @@ autoUpdater.on('update-downloaded', (info: any) => {
 
 })
 
-
-interface Profile {
-    crimataId: string;
-    alias: string;
-    initials: string;
+interface AccountAuth {
+    email: string;
+    password?: string;
+    key: string | null;
 }
 
-// Run when electron app is initialized.
-async function main() {
-    console.log("MAIN:Initializing Electron App.")
+const onUserAuth = async (_event: any, payload: AccountAuth)
+:Promise<Error | Profile> => (
+    new Promise((resolve, reject) => {
 
-    // Must wait til window is created.
-    await createWindow();
+        // check for login
+        if (payload.password) {
+            // await user login
 
-    // authenticate against business backend
-    const auth = async (crimataId: string): Promise<Profile | null> => {
-        updateState({key: "", profile: {
-            crimataId: "",
-            alias: "",
-            initials: ""
-        }});
-        return null
-    };
-    auth('');
+        } else {
+            // authenticate token
+        }
+    })
+)
 
+const onSessionInit = (_event: IpcMainInvokeEvent, payload: string) => {
     // Instantiate socket session with crimata-platorm.
     initSession();
 
     // Begin audio stream.
     initAudioIO();
+}
+
+
+
+// Run when electron app is initialized.
+async function main() {
+
+    console.log("MAIN:Initializing Electron App.");
+
+    // Attack browser window init listener.
+    ipcMain.removeAllListeners("app-mounted");
+    ipcMain.on("app-mounted", onAppMounted);
+
+    ipcMain.removeHandler("user-auth");
+    ipcMain.handle("user-auth", onUserAuth);
+
+    ipcMain.removeAllListeners("init-session");
+    ipcMain.on("init-session", onSessionInit);
+
+    // Must wait til window is created.
+    await createWindow();
 
 }
 
