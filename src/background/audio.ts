@@ -20,10 +20,10 @@ const audioContainer = {
 
 const audioOptions = {
     channelCount: 1,
-    sampleFormat: 16,
-    sampleRate: 16000,
+    sampleRate: 44100,
+    sampleFormat: portAudio.SampleFormat16Bit,
     deviceId: -1,
-    closeOnError: false,
+    closeOnError: false
 }
 
 // Toggles record to true to begin capturing chunks.
@@ -39,6 +39,8 @@ const onRecordingEnd = async (_event: any, payload: any) => {
     return new Promise((resolve, reject) => {
 
         try {
+            console.log("Resolving audio");
+            console.log(audioContainer.input);
             resolve(audioContainer.input);
             record = false;
         } catch (e) {
@@ -143,15 +145,21 @@ export function play(input: string): void {
         let i = 0;
 
         do {
+            
             chunk = audio[i];
+
+            // On last chunk
             if (i === audio.length - 1) {
-                // write last chunk.
                 ao.write(chunk, null, callback);
-            } else {
+            } 
+
+            else {
                 // check for backpreassure.
                 ok = ao.write(chunk, null);
             }
+
             i++;
+
         } while (i < audio.length && ok);
 
         if (i < audio.length) {
