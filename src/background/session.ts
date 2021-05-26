@@ -126,12 +126,12 @@ const { createSocket, sendMessage } = useWebSockets(onMessage, onOpen);
 
 // Handle messages from window/client.
 const onClientMessage = (_event: IpcMainEvent, payload: any) => {
-    console.log("New client message")
+    console.log("New client message");
 
-    const success = sendMessage(payload)
+    const success = sendMessage(payload);
 
     if (!success) {
-        console.log("Unable to send message: ", payload)
+        console.log("Unable to send message: ", payload);
     }
     
 }
@@ -150,14 +150,14 @@ export const initSession = (dev: boolean) => {
     // Open socket connection.
     let url = "ws://crimata.com:8760";
     if (dev) url = "ws://localhost:8760";
-    createSocket(url)
+    createSocket(url);
 
     // Attack browser window init listener.
-    ipcMain.removeAllListeners("app-mounted")
+    ipcMain.removeAllListeners("app-mounted");
     ipcMain.on("app-mounted", onNewBrowserWindow);
 
     // Attach listeners for frontend.
-    ipcMain.removeAllListeners("client-message")
+    ipcMain.removeAllListeners("client-message");
     ipcMain.on("client-message", onClientMessage);
 
     // Keep win up-to-date.
