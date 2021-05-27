@@ -12,9 +12,15 @@ export interface RenderMessage {
     newMessage: boolean;
 }
 
+export interface AudioData {
+    hex: string;
+    channels: number;
+    fs: number;
+} 
+
 export interface ClientMessage {
     text: string;
-    audio: boolean | string;
+    audio: AudioData | null;
     uid: string;
 }
 

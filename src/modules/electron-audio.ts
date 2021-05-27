@@ -2,6 +2,8 @@ const portAudio = require('naudiodon');
 const stream = require('stream');
 const fs = require('fs');
 
+import { AudioData } from "@/types";
+
 
 // split Buffer into an array of len-sized Buffers
 const bufSplit = (buf: Buffer, len: number) => {
@@ -34,6 +36,8 @@ export default function electronAudio () {
     let record = false;
     let readAudio = '';
 
+    console.log(portAudio.getHostAPIs());
+
     // get info for given host api
     const getHostInfo = (id: number) => {
         return portAudio.getHostAPIs().HostAPIs.filter((host: any) =>
@@ -48,6 +52,7 @@ export default function electronAudio () {
 
     // constructor to start audio streams
     const setup = () => {
+        console.log("Checking audio devices.");
 
         currentHost = portAudio.getHostAPIs().defaultHostAPI;
         const hostInfo = getHostInfo(currentHost);
@@ -84,6 +89,7 @@ export default function electronAudio () {
         .setEncoding("hex")
         .on('error', () => console.log("input stream error"))
         .on('data', (chunk: Buffer) => {
+            console.log("data")
             if (record) readAudio += chunk.toString();
         });
 
@@ -114,10 +120,18 @@ export default function electronAudio () {
     };
 
     // remove pipe and return audio contents
-    const stopRead = () => {
-        const audio = readAudio;
+    const stopRead = (): AudioData => {
+        const deviceInfo = getDeviceInfo(currentInputDevice);
+
+        const audio: AudioData = {
+            hex: readAudio,
+            channels: deviceInfo.maxInputChannels,
+            fs: deviceInfo.defaultSampleRate
+        }
+
         record = false;
         readAudio = '';
+
         return audio;
     };
 

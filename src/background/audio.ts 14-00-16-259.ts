@@ -6,7 +6,7 @@ export default function initAudioIO () {
     console.log('[AUDIO]initializing audio');
 
     // initialize the audio interface
-    const { 
+    const {
         read, 
         stopRead, 
         write, 

@@ -43,13 +43,13 @@ async function main(dev: boolean) {
     console.log("MAIN:Initializing Electron App.")
 
     // Must wait til window is created.
-    await createWindow();
+    // await createWindow();
 
     // Begin audio stream.
     initAudioIO();
 
     // Instantiate socket session with crimata-platorm.
-    initSession(dev);
+    // initSession(dev);
 
 }
 

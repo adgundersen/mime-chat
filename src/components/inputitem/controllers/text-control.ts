@@ -96,7 +96,7 @@ export default function useTextInputController(elementX: Ref) {
             emitter.emit("self-message", message);
 
             // Send it to the backend for processing.
-            const clientM = clientMessage(textInput.value, false, message.uid);
+            const clientM = clientMessage(textInput.value, null, message.uid);
             post('client-message', clientM);
 
             clearInput()
