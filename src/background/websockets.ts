@@ -27,7 +27,7 @@ export default function useWebSockets(
 
     }
 
-    const send = async (data: Record<string, any>):Promise<boolean> => (
+    const send = async (data: Record<string, any>): Promise<boolean> => (
         new Promise((resolve, reject) => {
             if (socket.readyState !== 1) {
                 reject(false);

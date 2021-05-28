@@ -25,7 +25,7 @@
 
     <!-- submit button; position: fixed -->
     <button class="submitButton button" type="submit">Submit</button>
-    
+
   </form>
 
     <!-- back to login button: position: fixed  -->
@@ -37,21 +37,32 @@
 import { defineComponent, ref } from "vue";
 import { useIpc } from "@/modules/ipc";
 import { authRequest } from '@/modules/message';
+import { useProfile } from '@/modules/auth';
 
 export default defineComponent({
   name: "Login",
 
   setup() {
 
-    const { post } = useIpc();
+    const { post, invoke } = useIpc();
+    const { setProfile } = useProfile();
 
     const usr = ref("");
     const pwd = ref("");
 
     // Submit login credentials to the backend.
-    const submitForm = () => {
-      console.log(`Submitting login form: ${usr.value}, ${pwd.value}`)
-      post("client-message", authRequest(false, usr.value, pwd.value))
+    const submitForm = async () => {
+      try {
+        const res = await invoke('user-login', JSON.stringify({
+                email: usr.value,
+                password: pwd.value
+            }));
+        setProfile(res);
+      } catch(e) {
+
+      }
+      // console.log(`Submitting login form: ${usr.value}, ${pwd.value}`)
+      // post("client-message", authRequest(false, usr.value, pwd.value))
     }
 
     return {

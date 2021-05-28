@@ -1,34 +1,23 @@
-import { ref, Ref} from "vue";
+import { ref } from "vue";
+import { Profile } from "@/types";
 
-interface UserState {
-    email: string | null;
-    password?: string;
-    key: string | null;
-}
 
-const user:Ref<UserState> = ref({
-    email: null,
-    key: "testing"
-});
+const profile = ref();
 
-const CRIMATA_KEY = "CRIMATA_KEY";
+export const useProfile = () => {
 
-const raw = window.localStorage.getItem(CRIMATA_KEY);
+    const setProfile = (payload: Profile) => {
+        profile.value = payload;
+    }
 
-if (raw) {
-    user.value = JSON.parse(raw);
-}
-
-export const useAuth = () => {
-
-    const setUser = (token: UserState) => {
-        window.localStorage.setItem(CRIMATA_KEY, JSON.stringify(token));
-        user.value = token;
+    const clearProfile = () => {
+        profile.value = null;
     }
 
     return {
-        setUser,
-        user
+        setProfile,
+        clearProfile,
+        profile
     }
 
 }

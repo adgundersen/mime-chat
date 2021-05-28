@@ -35,7 +35,7 @@
 import { defineComponent, onMounted, onUnmounted, ref } from "vue";
 import { IpcRendererEvent } from "electron";
 import { useIpc } from "@/modules/ipc";
-import { useAuth } from "@/modules/auth"
+import { useProfile } from "@/modules/auth"
 
 import Splash from "@/components/splash.vue";
 import Messenger from "@/components/messenger.vue";
@@ -54,13 +54,13 @@ export default defineComponent({
 
     const { post, invoke } = useIpc();
 
-    const { user } = useAuth();
+    const { profile, setProfile, clearProfile } = useProfile();
 
     // Whether browser has received user info yet.
     const ready = ref(false);
 
     // Information about current user.
-    const profile = ref(false);
+    // const profile = ref(false);
 
     // New messages that browser missed while closed.
     const newMessages = ref([]);
@@ -80,7 +80,7 @@ export default defineComponent({
 
       // Set profile and newMessages.
       // profile.value = payload.message.profile;
-      profile.value = true;
+      // profile.value = true;
       newMessages.value = payload.message.newMessages;
 
       ready.value = true;
@@ -100,23 +100,20 @@ export default defineComponent({
 
       post("app-mounted", "");
 
-      if(user.value.key) {
-          try {
-            const res = await invoke('user-auth', JSON.stringify(user.value));
-            profile.value = res;
-          } catch(e) {
-              profile.value = false;
-              console.log('[AUTH]', e);
-          } finally {
-              ready.value = true;
-              if (profile.value) {
-                  // start session
-                  post("init-session", user.value.email);
-              }
-          }
-      } else {
-          profile.value = false;
+      try {
+
+        const res = await invoke('user-profile', "");
+        console.log('auth response', res);
+        setProfile(res);
+      } catch(e) {
+          console.log('[AUTH]', e);
+      } finally {
           ready.value = true;
+          if (profile.value.crimataId) {
+              console.log('TESTING')
+              // start session
+              post("init-session", JSON.stringify(profile.value.crimataId));
+          }
       }
 
     });
@@ -127,9 +124,9 @@ export default defineComponent({
 
     return {
         ready,
-        profile,
         post,
-        newMessages
+        newMessages,
+        profile
     }
   }
 })

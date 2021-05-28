@@ -6,7 +6,7 @@ import { createWindow } from './window';
 import { initSession, onAppMounted } from './session';
 import { initAudioIO, stopStream } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
-import { Profile } from "@/types";
+import { initAccountListener } from "@/background/ipc/account";
 
 let win: boolean;
 
@@ -39,38 +39,18 @@ autoUpdater.on('update-downloaded', (info: any) => {
 
 })
 
-interface AccountAuth {
-    email: string;
-    password?: string;
-    key: string | null;
-}
 
-const onUserAuth = async (_event: any, payload: AccountAuth)
-:Promise<Error | Profile> => (
-    new Promise((resolve, reject) => {
-
-        // check for login
-        if (payload.password) {
-            // await user login
-
-        } else {
-            // authenticate token
-        }
-    })
-)
-
-const onSessionInit = (_event: IpcMainInvokeEvent, payload: string) => {
+const onSessionInit = (_event: IpcMainInvokeEvent, cid: string) => {
     // Instantiate socket session with crimata-platorm.
-    initSession();
+    initSession(cid);
 
     // Begin audio stream.
     initAudioIO();
 }
 
 
-
 // Run when electron app is initialized.
-async function main() {
+async function main(): Promise<void> {
 
     console.log("MAIN:Initializing Electron App.");
 
@@ -78,11 +58,11 @@ async function main() {
     ipcMain.removeAllListeners("app-mounted");
     ipcMain.on("app-mounted", onAppMounted);
 
-    ipcMain.removeHandler("user-auth");
-    ipcMain.handle("user-auth", onUserAuth);
-
     ipcMain.removeAllListeners("init-session");
     ipcMain.on("init-session", onSessionInit);
+
+    // handler user auth, login, and logout asynchrounously
+    initAccountListener();
 
     // Must wait til window is created.
     await createWindow();

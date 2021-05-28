@@ -16,57 +16,20 @@ import useWebSockets from "./websockets";
 
 import { play } from "./audio";
 import { renderMessage } from "@/modules/message";
-import { AuthProtocol, SessionState, Profile } from "@/types";
+import { SessionState } from "@/types";
 
 let win = true;
 
 // Info saved to json on quit (key, newMessages).
 let state: SessionState;
 
-// Profile of current user.
-let profile: Profile | boolean;
-
-// Called when server sends auth message.
-export const updateState = (res: AuthProtocol) => {
-    console.log("SESS:Auth message received: \n" +
-                `    key: ${res.key}\n` +
-                `    alias: ${res.profile}`)
-
-    if (state) {
-
-        // Update key.
-        state.key = res.key;
-
-        // Update the user profile.
-        profile = res.profile;
-
-        // Send upated profile to frontend.
-        console.log("SESS:Sending updated user profile to browser.")
-        ipcEmit("update-state", {
-            profile: profile,
-            newMessages: state.newMessages
-        })
-
-        // Save the updated state to json.
-        console.log("SESS:Saving session state.")
-        saveToJson("session.json", state)
-
-    }
-
-}
-
 // Send state on new window.
 export const onAppMounted = (_event: IpcMainInvokeEvent, _payload: any) => {
 
-    profile = true;
-    console.log('testing!!!', profile)
-    if (typeof profile !== 'undefined') {
-        console.log("SESS:Sending user profile to browser.");
-        ipcEmit("update-state", {
-            profile: profile,
-            newMessages: [],
-        });
-    }
+    ipcEmit("update-state", {
+        newMessages: state.newMessages,
+    });
+
 }
 
 // Calls appropriate endpoint for a server message.
@@ -112,7 +75,7 @@ const onMessage = (data: string) => {
 const { createSocket, send } = useWebSockets(onMessage);
 
 // Handle messages from window/client.
-const onClientMessage = async (_event: IpcMainEvent, payload: any):Promise<void> => {
+const onClientMessage = async (_event: IpcMainEvent, payload: any): Promise<void> => {
     console.log("New client message")
 
     if (payload.hasOwnProperty("key")) {
@@ -128,7 +91,7 @@ const onClientMessage = async (_event: IpcMainEvent, payload: any):Promise<void>
 
 
 // Call this to initialize session with Crimata servers.
-export const initSession = () => {
+export const initSession = (cid: string) => {
     console.log("SESS:Creating new session.")
 
     // Load Json or createState.
@@ -136,10 +99,6 @@ export const initSession = () => {
 
     // Open socket connection.
     createSocket();
-
-    // Attack browser window init listener.
-    // ipcMain.removeAllListeners("app-mounted");
-    // ipcMain.on("app-mounted", onAppMounted);
 
     // Attach listeners for frontend.
     ipcMain.removeAllListeners("client-message");
