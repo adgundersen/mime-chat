@@ -4,7 +4,6 @@
 import { app, dialog } from "electron";
 import { createWindow } from './window';
 import { initSession } from './session';
-import initAudioIO from './audio';
 import { backgroundMitt } from '@/modules/emitter';
 
 let win: boolean;
@@ -43,13 +42,10 @@ async function main(dev: boolean) {
     console.log("MAIN:Initializing Electron App.")
 
     // Must wait til window is created.
-    // await createWindow();
-
-    // Begin audio stream.
-    initAudioIO();
+    await createWindow();
 
     // Instantiate socket session with crimata-platorm.
-    // initSession(dev);
+    initSession(dev);
 
 }
 
@@ -64,7 +60,6 @@ export function initApp(dev: boolean): void {
 
     // Must keep to ensure app doesn't quit on close.
     app.on("before-quit", async () => {
-        await stopStream();
     });
 
     // Must keep to ensure app doesn't quit on close.

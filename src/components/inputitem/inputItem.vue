@@ -26,12 +26,10 @@
 import { defineComponent } from "vue";
 import draggify from "@/modules/draggify";
 
-import TextInput from "@/components/textInput.vue";
+import TextInput from "./textinput.vue";
 
-import useTextInputController from 
-  "@/components/controllers/text-control";
-import useAudioInputController from 
-  "@/components/controllers/audio-control";
+import useTextInputController from "./helpers/textcontrol";
+import useAudioInputController from "./helpers/audiocontrol";
 
 export default defineComponent({
   name: "InputItem",
