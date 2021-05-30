@@ -3,7 +3,7 @@
 
 import { Profile } from "@/types";
 import { submit, fetchProfile, logout } from "@/api/account";
-import { ipcMain } from "electron";
+import { ipcMain, IpcMainInvokeEvent } from "electron";
 import { store } from "@/background/store";
 
 
@@ -17,9 +17,10 @@ const parseAuthRes = (authRes: any) => {
 };
 
 
-const onProfile = async (_event: any, _payload: string) => (
+const onProfile = async (_event: IpcMainInvokeEvent, _payload: string) => (
 
     new Promise(async (resolve, reject) => {
+        console.log('[IPC]: user-profile');
 
         // get jwt token and crimataId from store
         const token = store.get('key');
@@ -43,9 +44,10 @@ const onProfile = async (_event: any, _payload: string) => (
 )
 
 
-const onLogin = async (_event: any, payload: string) => (
+const onLogin = async (_event: IpcMainInvokeEvent, payload: string) => (
 
     new Promise(async (resolve, reject) => {
+        console.log('[IPC]: user-login');
 
         const account = JSON.parse(payload);
 
@@ -69,9 +71,10 @@ const onLogin = async (_event: any, payload: string) => (
     })
 )
 
-const onLogout = async (_event: any, _payload: string) => (
+const onLogout = async (_event: IpcMainInvokeEvent, _payload: string) => (
 
     new Promise(async (resolve, reject) => {
+        console.log('[IPC]: user-logout');
 
         try {
             // post logout to backend
@@ -91,7 +94,7 @@ const onLogout = async (_event: any, _payload: string) => (
 )
 
 
-export const initAccountListener = () => {
+export default function useAccountListeners(): void {
 
     ipcMain.removeHandler("user-profile");
     ipcMain.handle("user-profile", onProfile);

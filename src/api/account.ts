@@ -23,7 +23,7 @@ export const logout =
 export const fetchProfile = async(email: string, token: string) => (
 
     await axios({
-      url: "http://127.0.0.1:3010/api/account/profile",
+      url: "http://127.0.0.1:3000/api/account/profile",
       headers: {
           Cookie: `jwt=${token}`
       },

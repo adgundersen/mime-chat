@@ -9,8 +9,7 @@
  */
 
 import { backgroundMitt } from "@/modules/emitter";
-import { ipcEmit, loadState, saveToJson } from './helpers';
-import { ipcMain, IpcMainEvent, IpcMainInvokeEvent } from "electron";
+import { ipcEmit, loadState } from './helpers';
 
 import useWebSockets from "./websockets";
 
@@ -23,17 +22,9 @@ let win = true;
 // Info saved to json on quit (key, newMessages).
 let state: SessionState;
 
-// Send state on new window.
-export const onAppMounted = (_event: IpcMainInvokeEvent, _payload: any) => {
-
-    ipcEmit("update-state", {
-        newMessages: state.newMessages,
-    });
-
-}
 
 // Calls appropriate endpoint for a server message.
-const onMessage = (data: string) => {
+const onMessage = (data: string): void => {
     let message = JSON.parse(data);
     console.log('received new message', message);
 
@@ -74,13 +65,18 @@ const onMessage = (data: string) => {
 // Websockets module.
 const { createSocket, send } = useWebSockets(onMessage);
 
-// Handle messages from window/client.
-const onClientMessage = async (_event: IpcMainEvent, payload: any): Promise<void> => {
-    console.log("New client message")
 
-    if (payload.hasOwnProperty("key")) {
-        return
+export const emitNewMessages = (): void => {
+    if (state) {
+        ipcEmit("update-state", {
+            newMessages: state.newMessages,
+        });
     }
+
+}
+
+
+export const sendMessage = (payload: Record<string, any>): void => {
     try {
         send(payload)
     } catch(e) {
@@ -91,7 +87,7 @@ const onClientMessage = async (_event: IpcMainEvent, payload: any): Promise<void
 
 
 // Call this to initialize session with Crimata servers.
-export const initSession = (cid: string) => {
+export const initSession = (cid: string): void => {
     console.log("SESS:Creating new session.")
 
     // Load Json or createState.
@@ -99,10 +95,6 @@ export const initSession = (cid: string) => {
 
     // Open socket connection.
     createSocket();
-
-    // Attach listeners for frontend.
-    ipcMain.removeAllListeners("client-message");
-    ipcMain.on("client-message", onClientMessage);
 
     // Keep win up-to-date.
     backgroundMitt.on('window-active', (state: boolean) => {

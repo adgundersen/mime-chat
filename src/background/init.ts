@@ -1,12 +1,12 @@
 
 "use strict";
 
-import { app, dialog, ipcMain, IpcMainInvokeEvent } from "electron";
+import { app, dialog } from "electron";
 import { createWindow } from './window';
-import { initSession, onAppMounted } from './session';
-import { initAudioIO, stopStream } from './audio';
+import { stopStream } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
-import { initAccountListener } from "@/background/ipc/account";
+import useIpc from "@/background/ipc/index";
+const { autoUpdater } = require('electron-updater');
 
 let win: boolean;
 
@@ -16,7 +16,6 @@ backgroundMitt.on('window-active', (state: boolean) => {
 });
 
 // Auto updating.
-const { autoUpdater } = require('electron-updater');
 autoUpdater.requestHeaders = { 'PRIVATE-TOKEN': 'mvvgWYwWnot4bisiQMh_' }
 
 autoUpdater.on('update-available', (info: any) => {
@@ -40,29 +39,13 @@ autoUpdater.on('update-downloaded', (info: any) => {
 })
 
 
-const onSessionInit = (_event: IpcMainInvokeEvent, cid: string) => {
-    // Instantiate socket session with crimata-platorm.
-    initSession(cid);
-
-    // Begin audio stream.
-    initAudioIO();
-}
-
 
 // Run when electron app is initialized.
 async function main(): Promise<void> {
 
     console.log("MAIN:Initializing Electron App.");
 
-    // Attack browser window init listener.
-    ipcMain.removeAllListeners("app-mounted");
-    ipcMain.on("app-mounted", onAppMounted);
-
-    ipcMain.removeAllListeners("init-session");
-    ipcMain.on("init-session", onSessionInit);
-
-    // handler user auth, login, and logout asynchrounously
-    initAccountListener();
+    useIpc();
 
     // Must wait til window is created.
     await createWindow();
@@ -74,7 +57,7 @@ export function initApp(dev: boolean): void {
 
     // On initial startup.
     app.on("ready", () => {
-        autoUpdater.checkForUpdates()
+        // autoUpdater.checkForUpdates()
         main()
     });
 

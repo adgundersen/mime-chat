@@ -1,7 +1,7 @@
 
 import axios, { AxiosRequestConfig } from 'axios';
 
-const baseURL = 'http://127.0.0.1:3010/api';
+const baseURL = 'http://127.0.0.1:3000/api';
 
 
 interface Request {
