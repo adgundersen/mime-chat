@@ -13,7 +13,7 @@ export interface RenderMessage {
 }
 
 export interface AudioData {
-    hex: string;
+    content: string;
     channels: number;
     fs: number;
 } 
