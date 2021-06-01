@@ -1,10 +1,12 @@
+
 "use strict";
 
 import WebSocket from 'ws';
+import { getAuthPayload } from "./authPayload";
 
 let socket: WebSocket;
 
-const socketUrl = process.env.PLATFORM_URL;
+const socketUrl = "ws://127.0.0.1:8760"
 
 // Run every time we want to connect to backend.
 export default function useWebSockets(
@@ -41,7 +43,8 @@ export default function useWebSockets(
     const onOpen = (_event: WebSocket.OpenEvent) => {
 
         console.log("WS:Connected to WS Server!");
-
+        const jwt = getAuthPayload();
+        socket.send(JSON.stringify(jwt));
         if (openCallback) openCallback();
 
     }
@@ -54,29 +57,30 @@ export default function useWebSockets(
 
     }
 
-    const onClose = (_event: WebSocket.CloseEvent) => {
-        console.log("WS:Socket closed normally.")
+    const onClose = (event: WebSocket.CloseEvent) => {
+        console.log("WS:Socket closed normally.", event.wasClean)
+        if (!event.wasClean) {
+            setTimeout(createSocket, 1000);
+        }
     }
 
     // Reconnect automatically on error.
     const onError = (event: WebSocket.ErrorEvent) => {
         console.log("WS:WebSocket error: ", event.message);
-
-        console.log("Attempting reconnect in 1s.")
-        setTimeout(createSocket, 1000)
     }
 
-    const createSocket = () => {
-        if (socketUrl)
-        socket = new WebSocket(socketUrl)
+    const createSocket = (): WebSocket => {
+
+        socket = new WebSocket(socketUrl);
 
         // Add listeners.
-        socket.addEventListener("open", onOpen)
-        socket.addEventListener("message", onServerMessage)
-        socket.addEventListener("close", onClose)
-        socket.addEventListener("error", onError)
+        socket.addEventListener("open", onOpen);
+        socket.addEventListener("message", onServerMessage);
+        socket.addEventListener("close", onClose);
+        socket.addEventListener("error", onError);
 
-        console.log("WS:New socket created.")
+        return socket;
+
     }
 
     return {

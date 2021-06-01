@@ -11,11 +11,13 @@ export const postMount = (): void => (
 );
 
 
-export const postInitSession = (cid: string): void => (
-    post("init-session", cid)
+export const postInitSession = (): void => (
+    post("init-session", null)
 );
 
 
 export const postMessage = (payload: ClientMessage): void => (
     post('client-message', payload)
 );
+
+

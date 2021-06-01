@@ -85,8 +85,14 @@ export default defineComponent({
 
     }
 
+    const onSessionAuthFail = (_event: IpcRendererEvent, _payload: null) => {
+        clearProfile();
+    }
+
     onMounted(async () => {
       console.log("APP:mounted.");
+
+      window.ipcRenderer.on("session-auth-fail", onSessionAuthFail)
       window.ipcRenderer.on("update-state", updateState)
       window.ipcRenderer.on("update_available", () => {
           console.log('testing auto update');
@@ -99,17 +105,16 @@ export default defineComponent({
       postMount();
 
       try {
-
         const profile = await invokeProfile() as Profile;
         setProfile(profile);
       } catch(e) {
-          console.log('[AUTH]', e);
+          console.log('[REND] Auth:', e);
           clearProfile();
       } finally {
           ready.value = true;
           if (profile.value.crimataId) {
               // start session
-              postInitSession(profile.value.crimataId);
+              postInitSession();
           }
       }
 
@@ -117,6 +122,7 @@ export default defineComponent({
 
     onUnmounted(() => {
       window.ipcRenderer.removeAllListeners("update-state");
+      window.ipcRenderer.removeAllListeners("session-auth-fail");
     })
 
     return {
