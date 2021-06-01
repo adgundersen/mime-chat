@@ -41,7 +41,6 @@ export default function useWebSockets(
     const onOpen = (_event: WebSocket.OpenEvent) => {
 
         console.log("WS:Connected to WS Server!");
-
         if (openCallback) openCallback();
 
     }
@@ -66,12 +65,20 @@ export default function useWebSockets(
         setTimeout(createSocket, 1000)
     }
 
-    const createSocket = () => {
+    const createSocket = (authPayload: {
+        token: string;
+        crimataId: string;
+    }) => {
         if (socketUrl)
         socket = new WebSocket(socketUrl)
 
         // Add listeners.
-        socket.addEventListener("open", onOpen)
+        socket.addEventListener("open", (_event: WebSocket.OpenEvent) => {
+            socket.send(JSON.stringify({
+                key: authPayload.token,
+                crimata_id: authPayload.crimataId
+            }));
+        })
         socket.addEventListener("message", onServerMessage)
         socket.addEventListener("close", onClose)
         socket.addEventListener("error", onError)
