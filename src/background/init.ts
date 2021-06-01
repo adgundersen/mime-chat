@@ -3,9 +3,10 @@
 
 import { app, dialog } from "electron";
 import { createWindow } from './window';
-import { initSession } from './session';
-import { initAudioIO, stopStream } from './audio';
+import { stopStream } from './audio';
 import { backgroundMitt } from '@/modules/emitter';
+import useIpc from "@/background/ipc/index";
+const { autoUpdater } = require('electron-updater');
 
 let win: boolean;
 
@@ -15,7 +16,6 @@ backgroundMitt.on('window-active', (state: boolean) => {
 });
 
 // Auto updating.
-const { autoUpdater } = require('electron-updater')
 autoUpdater.requestHeaders = { 'PRIVATE-TOKEN': 'mvvgWYwWnot4bisiQMh_' }
 
 autoUpdater.on('update-available', (info: any) => {
@@ -38,18 +38,17 @@ autoUpdater.on('update-downloaded', (info: any) => {
 
 })
 
+
+
 // Run when electron app is initialized.
-async function main(dev: boolean) {
-    console.log("MAIN:Initializing Electron App.")
+async function main(): Promise<void> {
+
+    console.log("MAIN:Initializing Electron App.");
+
+    useIpc();
 
     // Must wait til window is created.
     await createWindow();
-
-    // Instantiate socket session with crimata-platorm.
-    initSession(dev);
-
-    // Begin audio stream.
-    initAudioIO();
 
 }
 
@@ -58,8 +57,8 @@ export function initApp(dev: boolean): void {
 
     // On initial startup.
     app.on("ready", () => {
-        if (!dev) autoUpdater.checkForUpdates()
-        main(dev)
+        // autoUpdater.checkForUpdates()
+        main();
     });
 
     // Must keep to ensure app doesn't quit on close.
