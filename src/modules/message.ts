@@ -3,8 +3,7 @@ import {
   ClientMessage, 
   ClientRequest, 
   AuthRequest, 
-  LogoutRequest,
-  AudioData
+  LogoutRequest
 } from "@/types";
 
 import { v4 as uuidv4 } from 'uuid';
@@ -31,7 +30,7 @@ export const renderMessage = (text: boolean | string, audio: boolean | string, c
   }
 )
 
-export const clientMessage = (text: string, audio: AudioData | null, uid: string): ClientMessage => (
+export const clientMessage = (text: string, audio: string | null, uid: string): ClientMessage => (
   {
     audio,
     text,

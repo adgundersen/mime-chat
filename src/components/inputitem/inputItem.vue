@@ -11,6 +11,7 @@
     <!-- Recording animation on space bar -->
     <span v-if="recording" class="play"></span>
     <span v-if="recording" class="pause"></span>
+    <span id="audio"></span>
 
     <!-- Show text input on key-down -->
     <TextInput />
@@ -28,8 +29,8 @@ import draggify from "@/modules/draggify";
 
 import TextInput from "./textinput.vue";
 
-import useTextInputController from "./helpers/textcontrol";
-import useAudioInputController from "./helpers/audiocontrol";
+import useTextInputController from "./textcontrol";
+import useAudioInputController from "./audiocontrol";
 
 export default defineComponent({
   name: "InputItem",
