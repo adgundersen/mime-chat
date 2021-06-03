@@ -4,7 +4,7 @@ import WebSocket from 'ws';
 
 let socket: WebSocket;
 
-const socketUrl = process.env.PLATFORM_URL;
+const socketUrl = "ws://127.0.0.1:8760"
 
 // Run every time we want to connect to backend.
 export default function useWebSockets(
@@ -53,7 +53,7 @@ export default function useWebSockets(
 
     }
 
-    const onClose = (_event: WebSocket.CloseEvent) => {
+    const onClose = (event: WebSocket.CloseEvent) => {
         console.log("WS:Socket closed normally.")
     }
 
@@ -69,7 +69,6 @@ export default function useWebSockets(
         token: string;
         crimataId: string;
     }) => {
-        if (socketUrl)
         socket = new WebSocket(socketUrl)
 
         // Add listeners.

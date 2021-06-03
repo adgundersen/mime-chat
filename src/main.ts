@@ -4,6 +4,7 @@ import App from "./App.vue";
 
 import mitt from "mitt";
 import { createApp } from "vue";
+require('dotenv').config()
 
 
 // Handle events.

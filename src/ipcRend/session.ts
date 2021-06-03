@@ -19,3 +19,5 @@ export const postInitSession = (cid: string): void => (
 export const postMessage = (payload: ClientMessage): void => (
     post('client-message', payload)
 );
+
+
