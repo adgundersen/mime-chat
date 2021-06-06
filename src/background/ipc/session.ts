@@ -10,12 +10,12 @@ import { ClientMessage } from "@/types";
 // Instantiate socket session with crimata-platorm.
 const onSessionInit = (
     _event: IpcMainInvokeEvent,
-    cid: string
+    _payload: null
 ): void => {
 
     console.log('[IPC]: init-session');
 
-    initSession(cid);
+    initSession();
 
     initAudioIO();
 }
