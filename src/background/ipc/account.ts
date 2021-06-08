@@ -42,7 +42,7 @@ const onProfile = async (
             resolve(parsed.profile);
 
         } catch(e) {
-            reject(new Error('Failed to fetch profile.'));
+            reject(new Error('Unable to authenticate and fetch account profile.'));
         }
     })
 )

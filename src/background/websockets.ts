@@ -3,10 +3,16 @@
 
 import WebSocket from 'ws';
 import { getAuthPayload } from "./authPayload";
+import { ipcEmit } from './helpers';
 
 let socket: WebSocket;
 
 const socketUrl = "ws://127.0.0.1:8760"
+
+const _connectionCheckTimeout = 4000;
+const _reconnectTimeout = 1000;
+let _connectionCheckInterval: ReturnType<typeof setTimeout>;
+
 
 // Run every time we want to connect to backend.
 export default function useWebSockets(
@@ -45,6 +51,20 @@ export default function useWebSockets(
         console.log("WS:Connected to WS Server!");
         const jwt = getAuthPayload();
         socket.send(JSON.stringify(jwt));
+
+        // ping server
+        _connectionCheckInterval = setInterval(() => {
+
+            if (socket) socket.ping(null, true, (e: Error) => {
+                if (e) {
+                    ipcEmit('connection-alive', false);
+                    socket.close();
+                    setTimeout(createSocket, 1000);
+                }
+            });
+
+        }, _connectionCheckTimeout);
+
         if (openCallback) openCallback();
 
     }
@@ -59,7 +79,11 @@ export default function useWebSockets(
 
     const onClose = (event: WebSocket.CloseEvent) => {
         console.log("WS:Socket closed normally.", event.wasClean)
+
+        clearInterval(_connectionCheckInterval);
+
         if (!event.wasClean) {
+            ipcEmit('connection-alive', false);
             setTimeout(createSocket, 1000);
         }
     }
@@ -69,7 +93,10 @@ export default function useWebSockets(
         console.log("WS:WebSocket error: ", event.message);
     }
 
+
     const createSocket = (): WebSocket => {
+
+        if (_connectionCheckInterval) clearInterval(_connectionCheckInterval);
 
         socket = new WebSocket(socketUrl);
 
@@ -78,6 +105,9 @@ export default function useWebSockets(
         socket.addEventListener("message", onServerMessage);
         socket.addEventListener("close", onClose);
         socket.addEventListener("error", onError);
+        socket.addEventListener("pong", () => {
+            ipcEmit('connection-alive', true);
+        });
 
         return socket;
 
