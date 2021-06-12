@@ -9,8 +9,6 @@ interface Message {
 
 interface ViewMessage extends Message {
     child: string;
-    seen: boolean;
-    newMessage: boolean;
 }
 
 interface WindowState {
@@ -24,11 +22,6 @@ interface Profile {
     crimataId: string;
     alias: string;
     initials: string;
-}
-
-interface State {
-    profile: Profile | null;
-    messages
 }
 
 interface LoginPayload {

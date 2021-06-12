@@ -3,7 +3,7 @@
 
 import WebSocket from 'ws';
 
-export default function useWebSockets(receiveCallback: (s: string) => void, openCallback?: () => void) {
+export default function useWebSockets(onMessageCallback: (s: string) => void) {
 
     let socket: WebSocket | null = null;
 
@@ -19,36 +19,25 @@ export default function useWebSockets(receiveCallback: (s: string) => void, open
         });
     }
 
-    const onOpen = (_event: WebSocket.OpenEvent) => {
-        console.log("WS:Connected to WS Server!");
-        if (openCallback) openCallback();
-    }
+    const connect = (socketUrl: string, secret: string) => {
 
-    const onServerMessage = (event: WebSocket.MessageEvent) => {
-        console.log("WS:Message received: ", event.data);
-        receiveCallback(event.data.toString())
-    }
-
-    const onClose = (event: WebSocket.CloseEvent) => {
-        console.log("WS:Socket closed normally.")  
-    }
-
-    // Reconnect automatically on error.
-    const onError = (event: WebSocket.ErrorEvent) => {
-        console.log("WS:WebSocket error: ", event.message);
-        console.log("Attempting reconnect in 1s.")
-        setTimeout(createSocket, 1000);
-    }
-
-    const createSocket = (socketUrl: string) => {
-
+        /* create a new socket */
         socket = new WebSocket(socketUrl)
 
-        // Add listeners.
-        socket.addEventListener("open", onOpen);
-        socket.addEventListener("message", onServerMessage);
-        socket.addEventListener("close", onClose);
-        socket.addEventListener("error", onError);
+        /* add event listeners */
+
+        socket.on("open", () => {
+            if (socket)
+            socket.send(secret);
+        });
+
+        socket.on("message", (event: WebSocket.MessageEvent) => {
+            onMessageCallback(event.data.toString())
+        });
+
+        socket.on("close", () => {
+            return
+        });
 
     }
 
@@ -59,15 +48,10 @@ export default function useWebSockets(receiveCallback: (s: string) => void, open
         }
     }
 
-    const checkConnection = () => {
-        return true;
-    }
-
     return {
-        createSocket,
+        connect,
         send,
-        close,
-        checkConnection
+        close
     };
 
 }

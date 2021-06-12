@@ -11,6 +11,7 @@
       v-for="message in messages"
       :text="message.text"
       :context="message.context"
+      :child
       :key="message[0]"
     />
   </div>
@@ -28,7 +29,7 @@ import useMessages from "@/render/composables/messages";
 export default defineComponent({
   name: "Messenger",
 
-  props: ["state"],
+  props: ["profile", "messages"],
 
   components: {
     Message,
@@ -43,12 +44,19 @@ export default defineComponent({
 
     onMounted(() => {
 
-      /* populate the message view with existing messages */
-      updateMessageView(state.savedMessages, state.newMessages);
+      /* seed messages */
+      window.ipcRenderer.on("init-messages", (e_: any, payload: any) => {
+        seedMessages(payload.messages);
+      });
 
-      /* wait and listen for new messages to come in */
-      window.ipcRenderer.on("new-message", (_e: any, payload: any) => {
-        updateMessageView(payload.message);
+      /* add a new message */
+      window.ipcRenderer.on("add-message", (_e: any, payload: any) => {
+        addMessage(payload.message);
+      });
+
+      /* update an existing message */
+      window.ipcRenderer.on("update-message", (_e: any, payload: any) => {
+        updateMessage(payload.message);
       });
 
     });

@@ -3,7 +3,11 @@
 
 
 import useAudio from "@/audio";
-import { loadState, saveState, emitState } from "@/state";
+import Canvas from "@/composables/convas";
+import ipcEmit from "@/composables/emitter";
+
+/* data structure of messages that's tied to the UI */
+let msgrState: UIState | null = null;
 
 /* start and stop audio functionality */
 const { initAudio, closeAudio } = useAudio();
@@ -12,24 +16,32 @@ const { initAudio, closeAudio } = useAudio();
  * Controls for interfacing with the platform.
  * Takes an onMessage callback which we define below.
  */
-const { connect, send, close } = usePlatform((message: Message) => {
+const { connect, send, close } = useWebsockets((content: any) => {
 
-    /* add the message to the state */
-    addMessage(message);
+    /* if the platform fails to authenticate, we must back down */
+    if (content === "auth_error") {
+        deauthenticate();
+        return;
+    }
 
-    /* push the message to the browser */
-    if (win) emit("new-message", message);
+    /* on init, platform sends state, used to init canvas */
+    if (isInitMessage(content)) {
+        uiState.set(content);
+    }
+    
+    
+    else if (isAddMessage(content)) {
+        uiState.add(content);
+    }
+
+    else {
+        uiState.update(content);
+    }
 
 });
 
 /* send a message to the platform */ 
 export function sendMessage(message: Message) {
-
-    /* add the message to the state */
-    addMessage(message);
-
-    /* push the message to the browser */
-    if (win) emit("new-message", message);
 
     /* socket send */
     send(message);
@@ -37,28 +49,24 @@ export function sendMessage(message: Message) {
 }
 
 /* launch a new session (the main process for authenticated users) */
-export function launchSession(profile: Profile) {
-
-    /* load any previously saved state for that user */
-    loadState(profile);
+export function launchSession(platformKey: string, crimata_id: string) {
 
     /* connect to the platform */
-    connect(profile);
+    connect(PLATFORM_URL, platformKey);
 
     /* initialize the audio streams */
-    // initAudio();
+    initAudio();
 
-    /* finally we can push state to browser */
-    if (win) emitState();
+    /* push profile to window */
+    if (win)
+    ipcEmit("update-auth", crimata_id);
 
 }
 
 export function endSession() {
 
-    closeAudioStreams();
+    closeAudio();
 
-    closeSocket();
-
-    state.clear();
+    close();
 
 }

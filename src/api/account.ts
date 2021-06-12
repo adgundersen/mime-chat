@@ -4,20 +4,33 @@ import axios from "axios";
 
 const { post } = useHttp();
 
-export const submit = async (email: string, password: string) => (
-    await post('/account/login', { email, password })
-)
+export const usrPwdAuth = async (email: string, password: string) => {
 
-export const fetchAccount = async (email: string, token: string) => (
-    await axios({
+  try {
+    return await post('/account/login', { email, password })
+
+  } catch (e) {
+    return null;
+  }
+
+}
+
+export const tokenAuth = async (cid: string, token: string) => {
+
+  try {
+    return await axios({
       url: "http://127.0.0.1:3000/api/account/profile",
       headers: {
           Cookie: `jwt=${token}`
       },
       method: 'GET',
       data: {
-        email,
+        cid,
       }
     })
-)
 
+  } catch (e) {
+    return null;
+  }
+
+}

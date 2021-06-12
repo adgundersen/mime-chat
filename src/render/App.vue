@@ -6,8 +6,9 @@
 
     <!-- Main Components -->
     <Messenger
-      v-if="profile"
-      :profile="profile"
+      v-if="state.profile"
+      :profile="state.profile"
+      :messages="state.messages"
     />
     <Login v-else />
 
@@ -39,13 +40,13 @@ export default defineComponent({
 
   setup() {
 
-    const state: Ref;
+    const crimataId = ref(false);
 
     onMounted(async () => {
       console.log("[APP]:mounted.");
 
       /* listen for auth related messages */
-      window.addEventListener("update-state", (event: any) => {
+      window.addEventListener("update-auth", (event: any) => {
         state.value = event.data;
       });
 
@@ -56,7 +57,7 @@ export default defineComponent({
     });
 
     return {
-        profile
+        crimataId
     }
   }
 })
@@ -68,7 +69,6 @@ export default defineComponent({
 html, body {
   margin: 0;
   padding: 0;
-  // Background color set in window.ts
 }
 
 #app {

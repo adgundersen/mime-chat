@@ -9,36 +9,28 @@
  * 
  */
 
-import { fetchAccount, submit } from "@/api/account";
+import { tokenAuth, usrPwdAuth } from "@/api/account";
 import { launchSession, endSession } from "@/session";
 import useIpc from "@/ipc/index";
 import store from "@/composables/store";
-
-/* user profile, signals whether user is logged in */
-let auth: Profile | null = null;
 
 /* authenticate the user */
 export async function authenticate(email: string, password: string) {
 
     /* attempt normal login */
-    try {
-        auth = await submit(email, password);
-    } catch (e) {
-        console.log(e);
-    }
+    const platformKey, token, crimataId = await usrPwdAuth(email, password);
 
-    /* launch if profile */
-    if (auth) {
-        launchSession(auth);
-    }
+    /* launch if successful */
+    if (platformKey)
+    launchSession(platformKey, crimataId);
+
+    /* save the token */
+    store.set("token", token);
 
 }
 
 /* logout the user, end the session */
 export function deauthenticate() {
-
-    /* set profile back to null */
-    auth = null;
 
     /* terminate the session */
     endSession();
@@ -47,26 +39,24 @@ export function deauthenticate() {
 
 export default async function main() {
 
-    /* launch browser window */
-    // await createWindow();
-
-    /* attempt key-based authentication with business api */
-    const token = store.get('key', null);
-    const crimataId = store.get('crimataId', null);
-
-    try {
-        const res = await fetchAccount(crimataId, token);
-        auth = parseAuthRes(res);
-    } catch (e) {
-        console.log('[MAIN]', e);
-    }
-
-    /* connect to Crimata, or listen for manual login req */
-    if (auth) {
-        launchSession(auth);
-    }
-
     /* initiate controls for frontend to use when needed */
     useIpc();
+
+    /* launch browser window */
+    await createWindow();
+
+    /* attempt to get a login token from the store */
+    const token = store.get("token");
+
+    /* try to login with it, returns platform secret and new token on success */
+    if (token)
+    const newToken, profile = await tokenAuth(token);
+
+    /* if secret, we launch a session */
+    if (newToken)
+    launchSession(newToken, profile);
+
+    /* finally, save the most recent token */
+    store.set("token", newToken);
 
 }
