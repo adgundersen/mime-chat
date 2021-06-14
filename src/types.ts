@@ -1,3 +1,4 @@
+
 interface Message {
     text: boolean | string;
     context: boolean | string;
@@ -28,3 +29,25 @@ interface LoginPayload {
     email: string;
     password: string;
 }
+
+interface AuthState {
+    profile: Profile | null;
+    token: string  | null;
+}
+
+interface AccountCredentials {
+    email: string;
+    password: string;
+}
+
+interface IpcHandlerCallback<I, O> {
+    (payload: I | null): Promise<Error | O>;
+}
+
+interface IIpcHandler<I, O> {
+    handle(): void;
+    remove(): void;
+    readonly _handlerCallback: IpcHandlerCallback<I, O>;
+}
+
+

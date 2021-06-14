@@ -1,17 +1,14 @@
 
 import axios, { AxiosRequestConfig } from 'axios';
+import {config} from "@/config";
 
-const preFix = '/api';
-
-const baseURL = "http://127.0.0.1:3000" + preFix;
-
+const baseURL = config.BUSINESS_URL + config.BUSINESS_PREFIX;
 
 interface Request {
     endpoint: string;
     query?: Record<string, any>;
     config?: Record<string, any>;
 }
-
 
 const makeQuery = (reqQuery: Record<string, any>) => {
 

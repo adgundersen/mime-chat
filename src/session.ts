@@ -2,24 +2,34 @@
 
 
 
-import useAudio from "@/audio";
-import Canvas from "@/composables/convas";
+// import useAudio from "@/audio";
 import ipcEmit from "@/composables/emitter";
+import useWebsockets from "./composables/websockets";
+import {config} from "@/config";
 
 /* data structure of messages that's tied to the UI */
-let msgrState: UIState | null = null;
+const uiState: any | null = null;
 
 /* start and stop audio functionality */
-const { initAudio, closeAudio } = useAudio();
+// const { initAudio, closeAudio } = useAudio();
+
+let isInitMessage: any;
+
+let deauthenticate: any;
+let isAddMessage: any
 
 /**
  * Controls for interfacing with the platform.
  * Takes an onMessage callback which we define below.
  */
-const { connect, send, close } = useWebsockets((content: any) => {
+
+
+const onMessageCallback = (message: string) => {
+
+    const content  = JSON.parse(message);
 
     /* if the platform fails to authenticate, we must back down */
-    if (content === "auth_error") {
+    if (content === "CLOSE_AUTH_FAIL") {
         deauthenticate();
         return;
     }
@@ -28,8 +38,8 @@ const { connect, send, close } = useWebsockets((content: any) => {
     if (isInitMessage(content)) {
         uiState.set(content);
     }
-    
-    
+
+
     else if (isAddMessage(content)) {
         uiState.add(content);
     }
@@ -37,10 +47,15 @@ const { connect, send, close } = useWebsockets((content: any) => {
     else {
         uiState.update(content);
     }
+}
 
-});
+const onConnectionStatusCallback = (alive: boolean) => {
+    ipcEmit('connection-state', alive);
+}
 
-/* send a message to the platform */ 
+const { connect, send, close } = useWebsockets(onMessageCallback, onConnectionStatusCallback);
+
+/* send a message to the platform */
 export function sendMessage(message: Message) {
 
     /* socket send */
@@ -48,24 +63,22 @@ export function sendMessage(message: Message) {
 
 }
 
+
 /* launch a new session (the main process for authenticated users) */
-export function launchSession(platformKey: string, crimata_id: string) {
+export function launchSession(platformKey: string) {
 
     /* connect to the platform */
-    connect(PLATFORM_URL, platformKey);
+    connect(config.PLATFORM_URL, platformKey);
 
     /* initialize the audio streams */
-    initAudio();
-
-    /* push profile to window */
-    if (win)
-    ipcEmit("update-auth", crimata_id);
+    // initAudio();
 
 }
 
+
 export function endSession() {
 
-    closeAudio();
+    // closeAudio();
 
     close();
 

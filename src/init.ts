@@ -9,8 +9,6 @@ import { app, protocol } from "electron";
 import createWindow from "./window";
 import main from "./main";
 
-require('dotenv').config();
-
 console.log('Starting Crimata electron app.');
 
 // Scheme must be registered before the app is ready

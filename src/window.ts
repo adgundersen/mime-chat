@@ -1,10 +1,12 @@
 "use strict";
 
-import { BrowserWindow, ipcMain } from "electron";
+import { BrowserWindow, ipcMain, app } from "electron";
 import { createProtocol } from "vue-cli-plugin-electron-builder/lib";
-import { backgroundMitt } from './coposables/emitter';
-import { saveToJson } from "./coposables/json";
+import { backgroundMitt } from './composables/emitter';
+import { saveToJson } from "./composables/json";
 import * as path from "path";
+import fs from 'fs';
+import { config } from "@/config";
 const { autoUpdater } = require('electron-updater');
 
 interface IpcRendererPayload {
@@ -19,8 +21,8 @@ const loadWinState = (fileName: string): WindowState => {
     let state: WindowState;
 
     try {
-        state = JSON.parse(fs.readFileSync(configPath + fileName).toString());
-    } 
+        state = JSON.parse(fs.readFileSync(config.configPath + fileName).toString());
+    }
 
     catch (error) {
         state = {
@@ -32,8 +34,8 @@ const loadWinState = (fileName: string): WindowState => {
     }
 
     return state
-    
-} 
+
+}
 
 // Called when a NavBar button is pressed.
 const onNavBar = (_event: any, action: string): void => {
@@ -110,8 +112,8 @@ export default async function createWindow(): Promise<void> {
     win = new BrowserWindow({
       width: winState.width,
       height: winState.height,
-      x: winState.x,
-      y: winState.y,
+      x: winState.x as number,
+      y: winState.y as number,
       resizable: true,
       backgroundColor: '#EBEBEB',
       frame: false,

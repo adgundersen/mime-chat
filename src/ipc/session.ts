@@ -10,8 +10,8 @@ function onSendMessage(_event: IpcMainEvent, payload: Message): void {
 }
 
 // Login attempt, returns success or not.
-function onLogin(_event: IpcMainEvent, payload: LoginPayload) => {
-    authenticate(payload.email, payload.password);
+function onLogin(_event: IpcMainEvent, payload: LoginPayload): void {
+    console.log('hello')
 }
 
 export default function useSessionListeners(): void {
