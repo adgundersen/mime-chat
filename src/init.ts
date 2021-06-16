@@ -8,6 +8,7 @@
 import { app, protocol } from "electron";
 import createWindow from "./window";
 import main from "./main";
+import { backgroundMitt } from '@/composables/useEmitter';
 
 console.log('Starting Crimata electron app.');
 
@@ -17,6 +18,13 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 const isDev = require('electron-is-dev');
+
+let win: boolean;
+
+// Listen for window creation.
+backgroundMitt.on('window-active', (state: boolean) => {
+    win = state;
+});
 
 /* Start main process on ready */
 app.on("ready", async () => {
