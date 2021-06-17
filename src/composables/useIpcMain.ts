@@ -16,6 +16,8 @@ export class IpcHandler<InputType, ReturnType> implements IIpcHandler<InputType,
   }
 
   handle() {
+      console.log(`[IPC] INIT:${this.channel}`);
+      this.remove();
       ipcMain.handle(this.channel, this._onInvoke);
   }
 
@@ -23,11 +25,11 @@ export class IpcHandler<InputType, ReturnType> implements IIpcHandler<InputType,
       ipcMain.removeHandler(this.channel);
   }
 
-  private async _onInvoke(_e: IpcMainInvokeEvent, payload?: string | null): Promise<Error | ReturnType> {
+  private _onInvoke = (_e: IpcMainInvokeEvent, payload?: string | null): Promise<Error | ReturnType> => {
 
       return new Promise(async (resolve, reject) => {
 
-          console.log(`[IPC]:${this.channel}`);
+          console.log(`[IPC] Handle:${this.channel}`);
 
           try {
 
@@ -38,13 +40,16 @@ export class IpcHandler<InputType, ReturnType> implements IIpcHandler<InputType,
               resolve(res as unknown as ReturnType);
 
           } catch(e) {
-              console.log(`[IPC]:${this.channel}`, e);
+              console.log(`[IPC] Error:${this.channel}`);
               reject(e);
           }
       });
   }
 
 }
+
+
+
 
 
 

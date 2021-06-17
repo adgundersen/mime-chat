@@ -9,16 +9,16 @@ export const postAuth = async (token: string) => (
     await axios({
         url: config.BUSINESS_URL + config.BUSINESS_PREFIX + '/account/authenticate',
         headers: {
-            Cookie: `jwt=${token}`
+            Cookie: `crimataCookie=${token}`
         },
         method: 'POST',
     })
-).data;
+);
 
 
 export const postLogin = async (email: string, password: string) => (
     await post('/account/login', { email, password })
-).data;
+);
 
 
 export const postLogout =

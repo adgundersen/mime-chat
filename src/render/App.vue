@@ -1,13 +1,13 @@
 <template>
   <!-- Only render when profile has been set -->
-  <main id="app" v-if="typeof profile !== 'undefined'">
+  <main id="app" v-if="ready">
 
     <Header />
 
     <!-- Main Components -->
     <Messenger
-      v-if="state.profile"
-      :profile="state.profile"
+      v-if="profile"
+      :profile="profile"
       :messages="state.messages"
     />
     <Login v-else />
@@ -22,12 +22,13 @@
 <script lang="ts">
 
 import { defineComponent, onMounted, onUnmounted, Ref, ref } from "vue";
-import { invokeProfile } from "@/render/ipc";
+import { IpcRendererEvent } from "electron";
 
 import Splash from "@/render/components/splash.vue";
 import Messenger from "@/render/components/messenger.vue";
 import Login from "@/render/components/login.vue";
 import Header from "@/render/components/header.vue";
+import useProfile from "@/render/composables/useProfile";
 
 export default defineComponent({
 
@@ -40,24 +41,29 @@ export default defineComponent({
 
   setup() {
 
-    const crimataId = ref(false);
+    const ready = ref(false);
+
+    const { setProfile, clearProfile, profile } = useProfile();
 
     onMounted(async () => {
       console.log("[APP]:mounted.");
 
       /* listen for auth related messages */
-      window.addEventListener("update-auth", (event: any) => {
-        // state.value = event.data;
+      window.ipcRenderer.on("set-profile", (_event: IpcRendererEvent, payload: any) => {
+        payload.message ? setProfile(payload.message) : clearProfile();
+        ready.value = true;
+        console.log('progfile', profile.value)
       });
 
     });
 
     onUnmounted(() => {
-      window.ipcRenderer.removeAllListeners("update-state");
+      window.ipcRenderer.removeAllListeners("set-profile");
     });
 
     return {
-        crimataId
+        ready,
+        profile
     }
   }
 })

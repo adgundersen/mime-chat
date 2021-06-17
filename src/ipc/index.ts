@@ -1,7 +1,7 @@
 
 "use strict";
 
-import { IpcHandler } from "@/composables/ipcHandler";
+import {IpcHandler} from "@/composables/useIpcMain";
 import handlers from "./account";
 import useSessionListeners from "./session";
 // import useAudioListeners from "./audio";

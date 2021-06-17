@@ -6,7 +6,7 @@ const env = process.env;
 const PLATFORM_PORT = env.PLATFORM_PORT || 8760;
 const PLATFORM_IP = env.PLATFORM_IP || 'http://127.0.0.1';
 
-const BUSINESS_PORT = env.BUSINESS_PORT || 3010;
+const BUSINESS_PORT = env.BUSINESS_PORT || 3000;
 const BUSINESS_IP = env.BUSINESS_IP || 'http://127.0.0.1';
 
 export const config = {

@@ -9,18 +9,15 @@ const { post, invoke } = useIpc();
  *
  */
 
-export const invokeProfile = async (): Promise<Profile | Error> => (
-    await invoke('user-profile', null)
-);
 
 export const invokeLogin = async (
     payload: LoginPayload
 ): Promise<Profile | Error> => (
-    await invoke('user-login', JSON.stringify(payload))
+    await invoke('account-login', JSON.stringify(payload))
 );
 
 export const invokeLogout = async (): Promise<void> => (
-    await invoke("user-logout", null)
+    await invoke("account-logout", null)
 );
 
 /**

@@ -44,10 +44,10 @@ export const accountLogin: IpcHandlerCallback<AccountCredentials, Profile> = asy
          const parsed = parseAuthRes(res);
 
          // save jwt token and profile
-         setToken(parsed.token)
+         setToken(parsed.token);
 
          // launch session
-         launchSession(parsed.token)
+         launchSession(parsed.token);
 
          // return profile to renderer
          return parsed.profile;

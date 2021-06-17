@@ -2,12 +2,10 @@ import { ref } from "vue";
 
 const profile = ref();
 
-export const useProfile = () => {
+const useProfile = () => {
 
     const setProfile = (payload: Profile) => {
         profile.value = payload;
-        /* emit event to app.vue */
-        window.postMessage(profile, 'profile');
     }
 
     const clearProfile = () => {
@@ -21,3 +19,5 @@ export const useProfile = () => {
     }
 
 }
+
+export default  useProfile;
