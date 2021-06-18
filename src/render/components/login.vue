@@ -63,7 +63,7 @@ export default defineComponent({
 
       } catch(e) {
           console.log(e);
-      };
+      }
 
     }
 

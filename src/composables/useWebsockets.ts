@@ -39,7 +39,7 @@ export default function useWebSockets(
         /* add event listeners */
         socket.on("open", () => {
 
-            socket.send(secret);
+            socket.send(JSON.stringify({key: secret}));
 
             // ping server
             _connectionCheckInterval = setInterval(() => {
@@ -57,7 +57,8 @@ export default function useWebSockets(
         });
 
         socket.on("message", (event: WebSocket.MessageEvent) => {
-            messageCallback(event.data.toString())
+            console.log("message received", event.data);
+            messageCallback(event.toString())
         });
 
         socket.on("close", (event: WebSocket.CloseEvent) => {

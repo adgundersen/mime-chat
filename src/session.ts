@@ -13,10 +13,19 @@ const uiState: any | null = null;
 /* start and stop audio functionality */
 // const { initAudio, closeAudio } = useAudio();
 
-let isInitMessage: any;
+let isInitMessage = (message: any): boolean => {
+    console.log(message)
+    return true;
+};
 
-let deauthenticate: any;
-let isAddMessage: any
+let deauthenticate = (): void => {
+    console.log('deauthenticating')
+};
+
+let isAddMessage = (message: any): boolean => {
+    console.log(message)
+    return true;
+};
 
 /**
  * Controls for interfacing with the platform.
@@ -36,21 +45,23 @@ const onMessageCallback = (message: string) => {
 
     /* on init, platform sends state, used to init canvas */
     if (isInitMessage(content)) {
-        uiState.set(content);
+        // uiState.set(content);
     }
 
 
     else if (isAddMessage(content)) {
-        uiState.add(content);
+        // uiState.add(content);
     }
 
     else {
-        uiState.update(content);
+        // uiState.update(content);
     }
 }
 
 const onConnectionStatusCallback = (alive: boolean) => {
-    ipcEmit('connection-state', alive);
+
+    // console.log('[Session]: Connection Alive: ', alive);
+    // ipcEmit('connection-state', alive);
 }
 
 const { connect, send, close } = useWebsockets(onMessageCallback, onConnectionStatusCallback);

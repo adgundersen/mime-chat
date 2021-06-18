@@ -3,6 +3,10 @@
 
 import { ipcMain, IpcMainInvokeEvent, IpcMainEvent } from "electron";
 import { collect, flush } from "@/composbales/audio";
+import { IpcHandler } from "@/composables/useIpcMain";
+
+const AUDIO_CHUNK_CHANNEL = 'audio-chunk';
+const GET_AUDIO_CHANNEL = 'get-audio';
 
 // handle the new audio data
 const onAudioChunk = (
@@ -13,22 +17,15 @@ const onAudioChunk = (
     collect(payload);
 }
 
-// Returns recorded audio to frontend and sets record to false.
-const onGetAudio = async (
-    _event: IpcMainInvokeEvent,
-    _payload: null
-): Promise<Error | ArrayBuffer[]> => {
-    console.log('[IPC]: stop-recording');
-    return await flush()
-};
+const getAudioHandler = new IpcHandler({
+    channel: GET_AUDIO_CHANNEL,
+    handlerCallback: flush
+});
 
 
 export default function useAudioListeners(): void {
 
     ipcMain.removeAllListeners("audio-chunk");
     ipcMain.on("audio-chunk", onAudioChunk);
-
-    ipcMain.removeHandler("get-audio");
-    ipcMain.handle("get-audio", onGetAudio);
 
 }

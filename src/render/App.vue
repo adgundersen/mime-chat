@@ -1,15 +1,17 @@
 <template>
   <!-- Only render when profile has been set -->
-  <main id="app" v-if="ready">
+  <main id="app" v-if="authComplete">
 
     <Header />
 
-    <!-- Main Components -->
+    <!-- Main Components
     <Messenger
-      v-if="profile"
-      :profile="profile"
-      :messages="state.messages"
+    v-if="profile"
+    :profile="profile"
+    :messages="state.messages"
     />
+    -->
+    <div v-if="profile">{{profile}}</div>
     <Login v-else />
 
   </main>
@@ -41,7 +43,7 @@ export default defineComponent({
 
   setup() {
 
-    const ready = ref(false);
+    const authComplete = ref(false);
 
     const { setProfile, clearProfile, profile } = useProfile();
 
@@ -50,9 +52,9 @@ export default defineComponent({
 
       /* listen for auth related messages */
       window.ipcRenderer.on("set-profile", (_event: IpcRendererEvent, payload: any) => {
+        console.log('progfile', payload.message)
         payload.message ? setProfile(payload.message) : clearProfile();
-        ready.value = true;
-        console.log('progfile', profile.value)
+        authComplete.value = true;
       });
 
     });
@@ -62,7 +64,7 @@ export default defineComponent({
     });
 
     return {
-        ready,
+        authComplete,
         profile
     }
   }

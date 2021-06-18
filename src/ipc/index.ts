@@ -2,7 +2,7 @@
 "use strict";
 
 import {IpcHandler} from "@/composables/useIpcMain";
-import handlers from "./account";
+import accountHandlers from "./account";
 import useSessionListeners from "./session";
 // import useAudioListeners from "./audio";
 
@@ -12,8 +12,8 @@ interface IPCHandlers {
 
 const ipcHandlers: IPCHandlers = {};
 
-const _initHandlers = () => {
-    handlers.forEach((h) => {
+const _initHandlers = (handlers: Array<IpcHandler<any, any>>) => {
+    handlers.forEach((h: IpcHandler<any, any>) => {
         if (!(h.channel in ipcHandlers)) {
             ipcHandlers[h.channel] = h;
             h.handle();
@@ -23,7 +23,7 @@ const _initHandlers = () => {
 
 export default function useIpc(): void {
 
-    _initHandlers();
+    _initHandlers(accountHandlers);
 
     // useAccountListeners();
 

@@ -21,12 +21,3 @@ const handlers = [loginHandler, logoutHandler];
 
 export default handlers;
 
-// export default function useAccountListeners(): void {
-//
-//     ipcMain.removeHandler(LOGIN_HANDLER);
-//     ipcMain.handle(LOGIN_HANDLER, onLogin);
-//
-//     ipcMain.removeHandler(LOGOUT_HANDLER);
-//     ipcMain.handle(LOGOUT_HANDLER, onLogout);
-//
-// }
