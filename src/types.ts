@@ -1,76 +1,72 @@
-export interface RenderMessage {
-    content: {
-        text: boolean | string;
-        audio: boolean | string;
-    };
-    context: string;
-    modifier: string;
-    time: number;
-    uid: string;
-    isChild: string;
-    seen: boolean;
-    newMessage: boolean;
-}
 
-export interface ClientMessage {
-    text: string;
+interface Message {
+    text: boolean | string;
+    context: boolean | string;
     audio: boolean | string;
+    type: 1 | 2 | 3;
     uid: string;
 }
 
-export interface ClientRequest {
-    intent: string;
-    params: object;
-    epic: string | boolean;
-    confidence: number;
+interface ViewMessage extends Message {
+    child: string;
 }
 
-export interface SessionState {
-    key: string | boolean;
-    newMessages: RenderMessage[];
-}
-
-export interface WindowState {
+interface WindowState {
     width: number;
     height: number;
     x: number | null;
     y: number | null;
 }
 
-export interface AuthRequest {
-    key: boolean | string;
-    usr: boolean | string;
-    pwd: boolean | string;
-}
-
-export interface Profile {
+interface Profile {
     crimataId: string;
     alias: string;
     initials: string;
 }
 
-export interface AuthProtocol {
-    token: null | string;
-    profile: null | Profile;
-    password?: string;
-    email?: string;
+interface LoginPayload {
+    email: string;
+    password: string;
 }
 
-export interface LogoutRequest {
-    logout: boolean;
+interface AuthState {
+    profile: Profile | null;
+    token: string  | null;
 }
 
-export interface Annotation {
-    text: string;
-    context: string;
-    uid: string;
+interface AccountCredentials {
+    email: string;
+    password: string;
 }
 
-export interface StandardMessage {
-    content: {
-        text: boolean | string;
-        audio: boolean | string;
-    };
-    context: string;
-    modifier: string;
+/*
+ * Electron Ipc Main
+ */
+interface IpcHandlerCallback<I, O> {
+    (payload: I | null): Promise<Error | O>;
 }
+
+interface IpcListenerCallback<I> {
+    (payload: I | null): void;
+}
+
+interface IIpcHandler<I, O> {
+    handle(): void;
+    remove(): void;
+    readonly _handlerCallback: IpcHandlerCallback<I, O>;
+}
+
+interface IIpcListener<I> {
+    listen(): void;
+    remove(): void;
+    readonly _listenerCallback: IpcListenerCallback<I>;
+}
+
+interface IPCHandlers {
+    [handler: string]: IIpcHandler<any, any>;
+}
+
+interface IPCListeners {
+    [listener: string]: IIpcListener<any>;
+}
+

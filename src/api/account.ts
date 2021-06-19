@@ -1,36 +1,31 @@
 
-import { useHttp } from "@/modules/http";
+import useHttp from "@/composables/useHttp";
 import axios from "axios";
+import {config} from "@/config";
 
 const { post } = useHttp();
 
-export const submit =
-    async (email: string, password: string) => (
+export const postAuth = async (token: string) => (
+    await axios({
+        url: config.BUSINESS_URL + config.BUSINESS_PREFIX + '/account/authenticate',
+        headers: {
+            Cookie: `crimataCookie=${token}`
+        },
+        method: 'POST',
+    })
+);
 
-        await post('/account/login', {
-            email,
-            password
-        })
 
-)
+export const postLogin = async (email: string, password: string) => (
+    await post('/account/login', { email, password })
+);
 
 
-export const logout =
+export const postLogout =
     async (): Promise<null | Error> => (await post('/account/logout'));
 
 
 
-export const fetchProfile = async(email: string, token: string) => (
 
-    await axios({
-      url: "http://127.0.0.1:3000/api/account/profile",
-      headers: {
-          Cookie: `jwt=${token}`
-      },
-      method: 'GET',
-      data: {
-        email,
-      }
-    })
-)
+
 
