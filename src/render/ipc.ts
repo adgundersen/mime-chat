@@ -13,11 +13,11 @@ const { post, invoke } = useIpc();
 export const invokeLogin = async (
     payload: LoginPayload
 ): Promise<Profile | Error> => (
-    await invoke('account-login', JSON.stringify(payload))
+    await invoke('invoke-account-login', JSON.stringify(payload))
 );
 
 export const invokeLogout = async (): Promise<void> => (
-    await invoke("account-logout", null)
+    await invoke("invoke-account-logout", null)
 );
 
 /**
@@ -27,11 +27,11 @@ export const invokeLogout = async (): Promise<void> => (
  */
 
 export const postAudioChunk = (chunk: ArrayBuffer): void => (
-    post("audio-chunk", chunk)
+    post("post-audio-collect", chunk)
 );
 
 export const invokeReturnAudio = async (): Promise<ArrayBuffer[] | Error> => (
-    await invoke("get-audio", null)
+    await invoke("invoke-audio-flush", null)
 );
 
 /**
@@ -45,5 +45,5 @@ export const invokeSession = async (cid: string): Promise<Profile | Error> => (
 );
 
 export const postMessage = (payload: Message): void => (
-    post('client-message', payload)
+    post('post-session-send', payload)
 );

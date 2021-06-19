@@ -39,8 +39,15 @@ interface AccountCredentials {
     password: string;
 }
 
+/*
+ * Electron Ipc Main
+ */
 interface IpcHandlerCallback<I, O> {
     (payload: I | null): Promise<Error | O>;
+}
+
+interface IpcListenerCallback<I> {
+    (payload: I | null): void;
 }
 
 interface IIpcHandler<I, O> {
@@ -49,4 +56,17 @@ interface IIpcHandler<I, O> {
     readonly _handlerCallback: IpcHandlerCallback<I, O>;
 }
 
+interface IIpcListener<I> {
+    listen(): void;
+    remove(): void;
+    readonly _listenerCallback: IpcListenerCallback<I>;
+}
+
+interface IPCHandlers {
+    [handler: string]: IIpcHandler<any, any>;
+}
+
+interface IPCListeners {
+    [listener: string]: IIpcListener<any>;
+}
 

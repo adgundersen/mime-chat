@@ -9,7 +9,7 @@
  *
  */
 
-import useIpc from "@/ipc/index";
+import initIpcMain from "@/ipc/index";
 import  { accountAuth } from "./account";
 import { launchSession } from "./session";
 import { ipcEmit } from "./composables/useEmitter";
@@ -20,7 +20,7 @@ let authState: AuthState | null;
 export default async function main() {
 
     /* initiate controls for frontend to use when needed */
-    useIpc();
+    initIpcMain();
 
     /* launch browser window */
     await createWindow();

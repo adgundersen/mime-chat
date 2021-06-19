@@ -57,7 +57,7 @@ export default function useWebSockets(
         });
 
         socket.on("message", (event: WebSocket.MessageEvent) => {
-            console.log("message received", event.data);
+            console.log("message received", event);
             messageCallback(event.toString())
         });
 

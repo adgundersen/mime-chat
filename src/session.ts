@@ -13,16 +13,16 @@ const uiState: any | null = null;
 /* start and stop audio functionality */
 // const { initAudio, closeAudio } = useAudio();
 
-let isInitMessage = (message: any): boolean => {
+const isInitMessage = (message: any): boolean => {
     console.log(message)
     return true;
 };
 
-let deauthenticate = (): void => {
+const deauthenticate = (): void => {
     console.log('deauthenticating')
 };
 
-let isAddMessage = (message: any): boolean => {
+const isAddMessage = (message: any): boolean => {
     console.log(message)
     return true;
 };
@@ -67,7 +67,7 @@ const onConnectionStatusCallback = (alive: boolean) => {
 const { connect, send, close } = useWebsockets(onMessageCallback, onConnectionStatusCallback);
 
 /* send a message to the platform */
-export function sendMessage(message: Message) {
+export function sendMessage<Message>(message: Message): void {
 
     /* socket send */
     send(message);

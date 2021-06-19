@@ -1,5 +1,5 @@
 
-import { ipcMain, IpcMainInvokeEvent } from "electron";
+import { ipcMain, IpcMainInvokeEvent, IpcMainEvent } from "electron";
 
 export class IpcHandler<InputType, ReturnType> implements IIpcHandler<InputType, ReturnType> {
 
@@ -16,7 +16,7 @@ export class IpcHandler<InputType, ReturnType> implements IIpcHandler<InputType,
   }
 
   handle() {
-      console.log(`[IPC] INIT:${this.channel}`);
+      console.log(`[IPC] INIT: ${this.channel}`);
       this.remove();
       ipcMain.handle(this.channel, this._onInvoke);
   }
@@ -49,6 +49,39 @@ export class IpcHandler<InputType, ReturnType> implements IIpcHandler<InputType,
 }
 
 
+export class IpcListener<InputType> implements IIpcListener<InputType> {
+
+  readonly channel: string;
+
+  readonly _listenerCallback: IpcListenerCallback<InputType>;
+
+  constructor(options: {
+      channel: string;
+      listenerCallback: IpcListenerCallback<InputType>;
+  }) {
+    this.channel = options.channel;
+    this._listenerCallback = options.listenerCallback;
+  }
+
+  listen() {
+      console.log(`[IPC] Init: ${this.channel}`);
+      this.remove();
+      ipcMain.on(this.channel, this._onPost);
+  }
+
+  remove() {
+      ipcMain.removeAllListeners(this.channel);
+  }
+
+  private _onPost = (_e: IpcMainEvent, payload?: string | null): void => {
+
+      console.log(`[IPC] Post: ${this.channel}`);
+
+      const params = payload ? JSON.parse(payload) : null;
+      this._listenerCallback(params);
+  }
+
+}
 
 
 
