@@ -1,9 +1,9 @@
 // shared
 import { ref } from "vue";
 
-export let profile = ref();
+export const profile = ref();
 
-export let authComplete = ref(false);
+export const authComplete = ref(false);
 
 export const setProfile: IpcListenerCallback<Profile | null> = (payload) => {
     payload ? profile.value = payload : clearProfile();

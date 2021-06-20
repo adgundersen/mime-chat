@@ -6,10 +6,10 @@ class BackgroundMitt extends EventEmitter { }
 
 export const backgroundMitt = new BackgroundMitt();
 
-export const ipcEmit = (channel: string, payload: any) => {
+export const ipcEmit = <T>(channel: string, payload: T) => {
     backgroundMitt.emit('ipc-renderer', {
-        channel: channel,
-        message: payload
+        channel,
+        payload
     });
 };
 
