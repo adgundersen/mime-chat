@@ -4,14 +4,12 @@
 
     <Header />
 
-    <!-- Main Components
     <Messenger
-    v-if="profile"
-    :profile="profile"
-    :messages="state.messages"
+        v-if="profile"
     />
+
+    <!-- Main Components
     -->
-    <div v-if="profile">{{profile}}</div>
     <Login v-else />
 
   </main>
@@ -31,7 +29,7 @@ import Messenger from "@/render/components/messenger.vue";
 import Login from "@/render/components/login.vue";
 import Header from "@/render/components/header.vue";
 
-import useProfile from "@/render/composables/useProfile";
+import { profile, authComplete } from "@/render/composables/useProfile";
 import { postAppMount } from "@/render/ipc";
 
 export default defineComponent({
@@ -44,8 +42,6 @@ export default defineComponent({
   },
 
   setup() {
-
-    const { profile, authComplete } = useProfile();
 
     onMounted(() => postAppMount());
 

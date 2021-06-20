@@ -35,7 +35,7 @@
 <script lang="ts">
 
 import { defineComponent, ref } from "vue";
-import useProfile from '@/render/composables/useProfile';
+import { setProfile } from '@/render/composables/useProfile';
 import { invokeLogin } from "@/render/ipc";
 
 export default defineComponent({
@@ -45,8 +45,6 @@ export default defineComponent({
 
     const usr = ref("");
     const pwd = ref("");
-
-    const { setProfile } = useProfile();
 
     // Submit login credentials to the backend.
     const submitForm = async () => {

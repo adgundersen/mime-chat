@@ -1,33 +1,27 @@
+// shared
 import { ref } from "vue";
 
-const profile = ref();
+export let profile = ref();
 
-const authComplete = ref(false);
+export let authComplete = ref(false);
 
-const useProfile = () => {
+export const setProfile: IpcListenerCallback<Profile | null> = (payload) => {
+    payload ? profile.value = payload : clearProfile();
+    showRender();
+};
 
-    const setProfile: IpcListenerCallback<Profile | null> = (payload) => {
-        payload ? profile.value = payload : clearProfile();
-        showRender();
-    }
+export const clearProfile = () => {
+    profile.value = null;
+};
 
-    const clearProfile = () => {
-        profile.value = null;
-    }
+export const showRender = () => {
+    authComplete.value = true;
+};
 
-    const showRender = () => {
-        authComplete.value = true;
-    }
-
-
-    return {
-        setProfile,
-        clearProfile,
-        profile,
-        showRender,
-        authComplete,
-    }
-
-}
-
-export default  useProfile;
+export default {
+    setProfile,
+    clearProfile,
+    profile,
+    showRender,
+    authComplete,
+};
