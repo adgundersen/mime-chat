@@ -34,7 +34,6 @@ const isAddMessage = (message: any): boolean => {
 const onMessageCallback = (payload: string) => {
 
     const message  = JSON.parse(payload);
-    console.log(typeof message);
 
     /* if the platform fails to authenticate, we must back down */
     if (message === "CLOSE_AUTH_FAIL") {
