@@ -65,7 +65,7 @@ export const postNavBar = (payload: string): void => (
  *
  */
 
-export const postWindowBlur = (payload: { isFocused: boolean; }): void => (
+export const postWindowBlur = (payload: { isFocused: boolean }): void => (
     post('post-window-focus', payload)
 );
 
