@@ -60,9 +60,9 @@ const onMessageCallback = (payload: string) => {
 
 }
 
-const onConnectionStatusCallback = (alive: boolean) => {
-    console.log('[Session]: Connection Alive: ', alive);
-    // ipcEmit('connection-state', alive);
+const onConnectionStatusCallback = (isAlive: boolean | Error) => {
+    console.log('[Session]: Connection Alive: ', isAlive);
+    ipcEmit('set-connection-status', isAlive);
 }
 
 const { connect, send, close } = useWebsockets(
