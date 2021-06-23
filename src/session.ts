@@ -45,23 +45,23 @@ const onMessageCallback = (payload: string) => {
     return
 
     /* on init, platform sends state, used to init canvas */
-    if (isInitMessage(message)) {
-        ipcEmit("init-messages", message)
-    }
+    // if (isInitMessage(message)) {
+    //     ipcEmit("init-messages", message)
+    // }
 
 
-    else if (isAddMessage(message)) {
-        ipcEmit("add-messages", message)
-    }
+    // else if (isAddMessage(message)) {
+    //     ipcEmit("add-messages", message)
+    // }
 
-    else {
-        ipcEmit("update-messages", message)
-    }
+    // else {
+    //     ipcEmit("update-messages", message)
+    // }
 
 }
 
 const onConnectionStatusCallback = (alive: boolean) => {
-    // console.log('[Session]: Connection Alive: ', alive);
+    console.log('[Session]: Connection Alive: ', alive);
     // ipcEmit('connection-state', alive);
 }
 
