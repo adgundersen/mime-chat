@@ -24,8 +24,6 @@ export default async function main() {
     /* launch browser window */
     await createWindow();
 
-    console.log('[Session]: Connection Alive: ', "loading");
-
     try {
         authState = await accountAuth() as AuthState;
     } catch(e) {
