@@ -1,4 +1,4 @@
-import { ref } from "vue";
+import { ref, Ref } from "vue";
 import anime from "animejs";
 import { v4 as uuidv4 } from 'uuid';
 
@@ -86,17 +86,40 @@ export function animateAudioInput () {
 
 }
 
+// animate a message annotation.
+//! probably could be improved.
+export function annotateAnim (uid: string, val: string, contextRef: Ref) {
 
-export function newMessage ({
-    text=false,
-    audio=false,
-    context=false,
-    uid=uuidv4()
-}) {
-    return {
-        text: text,
-        audio: audio,
-        context: context,
-        uid: uid
-    };
+  anime({
+    targets: `#${uid} span`,
+    opacity: [1, 0],
+    duration: 500,
+    easing: 'easeOutExpo'
+  })
+
+  .finished.then(() => {
+    contextRef.value = val; 
+  })
+
+  .then(() => {
+    anime({
+      targets: `#${uid} span`,
+      opacity: [0, 1],
+      duration: 500,
+      easing: 'easeOutExpo'
+    })
+  })
+}
+
+// Given index and length of content, return message child status.
+export function calcChild (index: number, len: number) {
+  if (len === 1) {
+    return "none";
+  } else if (index === 0) {
+    return "first-child";
+  } else if (index === len - 1) {
+    return "last-child";
+  } else {
+    return "middle-child";
+  }
 }

@@ -4,6 +4,7 @@ import { endSession, launchSession } from "@/session";
 import { getToken,  setToken, setProfile, getProfile, clearStore } from "./store";
 import { parseAuthRes } from "./auth";
 import { ipcEmit } from "@/composables/useEmitter";
+import { messages } from "@/messages";
 
 export const accountAuth = async (): Promise<Error | AuthState> => {
 
@@ -89,7 +90,7 @@ export const updateAppState = (): void => {
 
     ipcEmit("set-profile", profile);
 
-    // ipcEmit('messages') etc
+    ipcEmit("init-messages", messages)
 
 }
 

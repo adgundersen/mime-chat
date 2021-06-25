@@ -1,6 +1,6 @@
 import { Ref, ref, watch, onMounted, onUnmounted } from "vue";
 import { postMessage } from "@/render/ipc";
-import { newMessage, animateTextInput } from "./helpers";
+import { animateTextInput } from "./helpers";
 
 
 export default function useTextInputController(elementX: Ref) {
@@ -36,11 +36,12 @@ export default function useTextInputController(elementX: Ref) {
         if (textInput) {
 
             // Send it to the backend for processing.
-            const message = newMessage({
-                text: false
-            });
+            const message: Raw = {
+                text: textInput.value,
+                audio: false
+            };
 
-            // postMessage(message);
+            postMessage(message);
 
             clearInput()
         }

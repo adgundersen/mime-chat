@@ -7,11 +7,12 @@
 
   <!-- List of message bubbles. -->
   <div id="messenger">
-    <Bubble
+    <Message
       v-for="message in messages"
-      :text="message.content.text"
+      :modifier="message.modifier"
+      :content="message.content"
       :context="message.context"
-      :key="message[0]"
+      :uid="message.uid"
     />
   </div>
 
@@ -22,7 +23,7 @@
 import { defineComponent, onMounted, onUnmounted } from "vue";
 import InputItem from "@/render/components/inputItem.vue";
 import Settings from "@/render/components/settings.vue";
-import Bubble from "@/render/components/bubble.vue";
+import Message from "@/render/components/message.vue";
 
 import { profile } from "@/render/shared/profile";
 import { messages } from "@/render/shared/messages";
@@ -33,7 +34,7 @@ export default defineComponent({
   components: {
     InputItem,
     Settings,
-    Bubble
+    Message
   },
 
   setup() {

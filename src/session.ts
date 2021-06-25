@@ -3,26 +3,27 @@
 
 
 // import useAudio from "@/audio";
-import { ipcEmit } from "@/composables/useEmitter";
+import { setMessages, newMessage, annotateMessage } from "./messages";
 import useWebsockets from "./composables/useWebsockets";
 import {config} from "@/config";
-
-/* data structure of messages that's tied to the UI */
-const uiState: any | null = null;
 
 /* start and stop audio functionality */
 // const { initAudio, closeAudio } = useAudio();
 
-const isInitMessage = (message: any): boolean => {
-    return true;
+const isInitMessage = (object: any): object is Message[] => {
+    return 'messages' in object;
+};
+
+const isNewMessage = (object: any): object is Message => {
+    return 'content' in object;
+};
+
+const isAnnotation = (object: any): object is Annotation => {
+    return 'messages' in object;
 };
 
 const deauthenticate = (): void => {
     console.log('deauthenticating')
-};
-
-const isAddMessage = (message: any): boolean => {
-    return true;
 };
 
 /**
@@ -30,33 +31,25 @@ const isAddMessage = (message: any): boolean => {
  * Takes an onMessage callback which we define below.
  */
 
-
 const onMessageCallback = (payload: string) => {
 
-    const message  = JSON.parse(payload);
+    const message = JSON.parse(payload);
 
-    /* if the platform fails to authenticate, we must back down */
     if (message === "CLOSE_AUTH_FAIL") {
         deauthenticate();
-        return;
     }
 
-    ipcEmit("add-message", message)
-    return
+    else if (isInitMessage(message)) {
+        setMessages(message);
+    }
 
-    /* on init, platform sends state, used to init canvas */
-    // if (isInitMessage(message)) {
-    //     ipcEmit("init-messages", message)
-    // }
+    else if (isNewMessage(message)) {
+        newMessage(message);
+    }
 
-
-    // else if (isAddMessage(message)) {
-    //     ipcEmit("add-messages", message)
-    // }
-
-    // else {
-    //     ipcEmit("update-messages", message)
-    // }
+    else if (isAnnotation(message)) {
+        annotateMessage(message);
+    }
 
 }
 
