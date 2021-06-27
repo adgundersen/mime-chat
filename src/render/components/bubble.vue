@@ -41,8 +41,8 @@
   margin-left: 15px;
   margin-right: 15px;
   margin-bottom: 4px;
-  animation-name: bubble-init-anim;
-  animation-duration: 0.5s;
+  // animation-name: bubble-init-anim;
+  // animation-duration: 0.5s;
 }
 
 @keyframes bubble-init-anim {
