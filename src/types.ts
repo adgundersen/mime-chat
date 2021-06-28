@@ -6,9 +6,16 @@ interface Message {
     uid: string;
 }
 
-interface Annotation {
+interface ContentData {
     content: string[];
+}
+
+interface ContextData {
     context: string;
+}
+
+interface Annotation {
+    data: ContentData | ContextData;
     uid: string;
 }
 

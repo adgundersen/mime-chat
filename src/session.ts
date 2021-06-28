@@ -19,7 +19,7 @@ const isNewMessage = (object: any): object is Message => {
 };
 
 const isAnnotation = (object: any): object is Annotation => {
-    return 'messages' in object;
+    return 'uid' in object;
 };
 
 const deauthenticate = (): void => {

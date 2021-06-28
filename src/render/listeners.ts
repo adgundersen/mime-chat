@@ -38,4 +38,3 @@ export const connectionStatusListener = new IpcRendererListener({
     channel: UPDATE_MESSAGE_CHANNEL,
     listenerCallback: setConnectionStatus
 });
-
