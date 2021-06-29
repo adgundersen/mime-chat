@@ -1,4 +1,9 @@
 
+interface Update {
+    name: string;
+    data: Message[] | Message | Annotation | string;
+}
+
 interface Message {
     modifier: string;
     content: string[];
@@ -6,16 +11,9 @@ interface Message {
     uid: string;
 }
 
-interface ContentData {
-    content: string[];
-}
-
-interface ContextData {
-    context: string;
-}
-
 interface Annotation {
-    data: ContentData | ContextData;
+    name: string;
+    data: string | string[];
     uid: string;
 }
 

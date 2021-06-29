@@ -1,40 +1,67 @@
 import { ipcEmit } from "@/composables/useEmitter";
 
-export let messages: Message[] = [];
+export default class Messages {
 
-export const setMessages = (init: {messages: Message[]}) => {
-    console.log("setMessages", init);
-    messages = init.messages;
-    ipcEmit("init-messages", messages);
-}
+    messages: Message[];
 
-export const newMessage = (message: Message) => {
-    console.log("newMessage", message);
-    messages.push(message);
-    ipcEmit("add-message", message);
-}
+    constructor(messages: Message[]) {
+        console.log(messages);
+        this.messages = messages;
+        this.emit();
+    }
 
-export const annotateMessage = (annotation: Annotation) => {
-    console.log("annotateMessage", annotation);
+    emit() {
+        ipcEmit("init-messages", this.messages);
+    }
 
-    for (let i in messages) {
+    update(update: Update) {
 
-        if (messages[i].uid == annotation.uid) {
+        if (update.name === "add") {
+            this.messages.push(update.data as Message);
+            ipcEmit("add-message", update.data);
+        } 
 
-            if (annotation.data.hasOwnProperty("content")) {
-                const data = annotation.data as ContentData;
-                messages[i].content = data.content;
+        else if (update.name === "annotate") {
+            this._annotate(update.data as Annotation);
+            ipcEmit("update-message", update.data);
+        }
+
+        else {
+            this._delete(update.data as string);
+            ipcEmit("delete-message", update.data);
+        }
+
+    }
+
+    _annotate(annotation: Annotation) {
+
+        for (let i in this.messages) {
+
+            if (this.messages[i].uid == annotation.uid) {
+
+                if (annotation.name == "content") {
+                    this.messages[i].content = annotation.data as string[];
+                }
+
+                if (annotation.name == "context") {
+                    this.messages[i].context = annotation.data as string;
+                }
+
+                ipcEmit("update-message", annotation);
+
             }
-
-            if (annotation.data.hasOwnProperty("context")) {
-                const data = annotation.data as ContextData;
-                messages[i].context = data.context;
-            }
-
-            ipcEmit("update-message", annotation);
-            break;
 
         }
-    }
-}
 
+    }
+
+    _delete(uid: string) {
+        for (var i = 0; i < this.messages.length; i++) {
+            if (this.messages[i].uid === uid) {
+                this.messages.splice(i, 1);
+                break;
+            }
+        }
+    }
+    
+}

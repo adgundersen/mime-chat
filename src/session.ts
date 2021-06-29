@@ -3,58 +3,51 @@
 
 
 // import useAudio from "@/audio";
-import { setMessages, newMessage, annotateMessage } from "./messages";
+import Messages from "./messages";
+import { getProfile } from "./store";
 import useWebsockets from "./composables/useWebsockets";
 import {config} from "@/config";
+import { ipcEmit } from "@/composables/useEmitter";
 
 /* start and stop audio functionality */
 // const { initAudio, closeAudio } = useAudio();
 
-const isInitMessage = (object: any): object is Message[] => {
-    return 'messages' in object;
-};
+let messages: Messages;
 
-const isNewMessage = (object: any): object is Message => {
-    return 'content' in object;
-};
-
-const isAnnotation = (object: any): object is Annotation => {
-    return 'uid' in object;
-};
-
-const deauthenticate = (): void => {
-    console.log('deauthenticating')
-};
-
-/**
- * Controls for interfacing with the platform.
- * Takes an onMessage callback which we define below.
- */
 
 const onMessageCallback = (payload: string) => {
 
     const message = JSON.parse(payload);
 
     if (message === "CLOSE_AUTH_FAIL") {
-        deauthenticate();
+        console.log("deauthenticating");
     }
 
-    else if (isInitMessage(message)) {
-        setMessages(message);
+    else if (message.header === "init") {
+        messages = new Messages(message.body);
     }
 
-    else if (isNewMessage(message)) {
-        newMessage(message);
-    }
-
-    else if (isAnnotation(message)) {
-        annotateMessage(message);
+    else {
+        if (messages) {
+            messages.update(message.body);
+        }
     }
 
 }
 
 const connectionStatusCallback = (status: string) => {
     ipcEmit('set-connection-status', status);
+}
+
+
+export const updateAppState = (): void => {
+    const profile = getProfile();
+
+    ipcEmit("set-profile", profile);
+
+    if (messages)
+    messages.emit();
+
 }
 
 const statusOptions = {
