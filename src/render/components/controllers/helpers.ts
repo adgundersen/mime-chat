@@ -1,6 +1,5 @@
 import { ref, Ref } from "vue";
 import anime from "animejs";
-import { v4 as uuidv4 } from 'uuid';
 
 
 export function animateTextInput () {
@@ -93,7 +92,7 @@ export function annotateAnim (uid: string, val: string, contextRef: Ref) {
   anime({
     targets: `#${uid} span`,
     opacity: [1, 0],
-    duration: 500,
+    duration: 250,
     easing: 'easeOutExpo'
   })
 
@@ -105,7 +104,7 @@ export function annotateAnim (uid: string, val: string, contextRef: Ref) {
     anime({
       targets: `#${uid} span`,
       opacity: [0, 1],
-      duration: 500,
+      duration: 250,
       easing: 'easeOutExpo'
     })
   })
