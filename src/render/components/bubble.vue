@@ -13,10 +13,6 @@
 
   props: ["modifier", "content", "child"],
 
-  setup() {
-
-  }
-
  })
 
 </script>
@@ -73,29 +69,5 @@
 .ai-none-child, .client-none-child {
   border-top-right-radius: 9px;
 }
-
-// .notify {
-//   position: absolute;
-//   width: 12px;
-//   height: 12px;
-//   border-radius: 50%;
-//   background-color: #58D9FF;
-//   top: -5px;
-//   left: -5px;
-//   border: 2px solid #EBEBEB;
-//   transform: scale(0);
-
-//   animation-name: notify-anim;
-//   animation-duration: 5s;
-// }
-
-// @keyframes notify-anim {
-//   0%, 90% {
-//     transform: scale(1);
-//   }
-//   100% {
-//     transform: scale(0);
-//   }
-// }
 
 </style>

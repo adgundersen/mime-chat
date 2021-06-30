@@ -56,17 +56,9 @@ export const deleteMessage: IpcListenerCallback<string> = (payload) => {
 
 }
 
-
-// setTimeout(() => {
-
-//     console.log("updating message");
-
-//     updateMessage({
-//         content: ["show contacts", "msg"],
-//         context: "show contacts",
-//         uid: "ee2819a3-1125-4881-9942-ca5b3d0ad502"
-//     });
-
-
-
-// }, 2000);
+export default {
+    messages,
+    setMessages,
+    addMessage,
+    updateMessage
+};
