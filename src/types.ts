@@ -1,14 +1,25 @@
 
+interface Update {
+    name: string;
+    data: Message[] | Message | Annotation | string;
+}
+
 interface Message {
-    text: boolean | string;
+    modifier: string;
+    content: string[];
     context: boolean | string;
-    audio: boolean | string;
-    type: 1 | 2 | 3;
     uid: string;
 }
 
-interface ViewMessage extends Message {
-    child: string;
+interface Annotation {
+    name: string;
+    data: string | string[];
+    uid: string;
+}
+
+interface Raw {
+    text: string | boolean;
+    audio: string | boolean;
 }
 
 interface WindowState {

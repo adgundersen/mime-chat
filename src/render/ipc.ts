@@ -41,7 +41,7 @@ export const invokeReturnAudio = async (): Promise<ArrayBuffer[] | Error> => (
  *
  */
 
-export const postMessage = (payload: Message): void => (
+export const postMessage = (payload: Raw): void => (
     post('post-session-send', payload)
 );
 
