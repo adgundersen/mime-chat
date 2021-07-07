@@ -11,3 +11,8 @@ declare module "anime-js" {
     export = anime;
   }
 }
+
+declare module "*.worklet.ts" {
+  const exportString: string;
+  export default exportString;
+}
