@@ -6,7 +6,7 @@ import useWebsockets from "./composables/useWebsockets";
 import { backgroundMitt, ipcEmit } from "@/composables/useEmitter";
 
 // UI state
-let uiState = new UIState()
+const uiState = new UIState()
 
 // let audio = new Audio();
 

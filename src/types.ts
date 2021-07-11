@@ -4,7 +4,7 @@
  */
 interface ClientProtocol {
     header: string;
-    body: Init | Update
+    body: Init | Update;
 }
 
 /**

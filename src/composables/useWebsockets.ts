@@ -13,10 +13,10 @@ export default function useWebSockets(
     messageCallback: (message: string) => void,
     connectionStatusCallback: (status: string) => void,
     statusOptions?: {
-       openMessage: string,
-       pongMessage: string,
-       closeMessage: string,
-       pingErrorMessage: string,
+       openMessage: string;
+       pongMessage: string;
+       closeMessage: string;
+       pingErrorMessage: string;
     },
 ) {
 
