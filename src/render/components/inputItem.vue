@@ -5,8 +5,9 @@
     :class="{ playing: recording }"
     :style="{ top: `${elementY}px`, left: `${elementX}px` }"
   >
-    <div>{{ initials }}</div>
 
+    <!-- show the profile photo in the center of the input item -->
+    <div>{{ profile.photo }}</div>
 
     <!-- Recording animation on space bar -->
     <span v-if="recording" class="play"></span>
@@ -28,7 +29,7 @@
 
 import { defineComponent } from "vue";
 import draggify from "@/render/composables/useDraggify";
-
+import { profile } from "@/render/shared/profile";
 
 import useTextInputController from
   "@/render/components/controllers/inputItem.control.text";
@@ -37,8 +38,6 @@ import useTextInputController from
 
 export default defineComponent({
   name: "InputItem",
-
-  props: ["initials"],
 
   setup() {
 
@@ -55,6 +54,7 @@ export default defineComponent({
     const recording = false;
 
     return {
+      profile,
       elementX,
       elementY,
       recording

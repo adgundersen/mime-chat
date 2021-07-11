@@ -11,10 +11,8 @@
 
 import initIpcMain from "@/ipc/index";
 import  { accountAuth } from "./account";
-import { launchSession, updateAppState } from "./session";
 import createWindow from "./window";
 
-let authState: AuthState | null;
 
 export default async function main() {
 
@@ -24,16 +22,7 @@ export default async function main() {
     /* launch browser window */
     await createWindow();
 
-    try {
-        authState = await accountAuth() as AuthState;
-    } catch(e) {
-        console.log('AUTH:', e);
-        authState = null;
-    } finally {
-        if (authState) {
-            launchSession(authState.token as string);
-        }
-        updateAppState();
-    }
+    /* try to authenticate with token */
+    await accountAuth();
 
 }

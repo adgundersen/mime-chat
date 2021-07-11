@@ -12,7 +12,7 @@ const { post, invoke } = useIpc();
 
 
 export const invokeLogin = async (
-    payload: LoginPayload
+    payload: AccountCredentials
 ): Promise<Profile | Error> => (
     await invoke('invoke-account-login', payload)
 );
@@ -41,7 +41,7 @@ export const invokeReturnAudio = async (): Promise<ArrayBuffer[] | Error> => (
  *
  */
 
-export const postMessage = (payload: Raw): void => (
+export const postMessage = (payload: Raw | PlatformRequest): void => (
     post('post-session-send', payload)
 );
 

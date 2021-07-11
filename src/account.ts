@@ -1,66 +1,79 @@
 
+import { app } from "electron";
+import { parseAuthRes } from "@/auth";
 import { postAuth, postLogin, postLogout } from "@/api/account";
-import { endSession, launchSession } from "@/session";
-import { getToken,  setToken, setProfile, clearStore } from "./store";
-import { parseAuthRes } from "./auth";
-import { ipcEmit } from "@/composables/useEmitter";
+import { updateAppUI, launchSession, endSession } from "@/session";
+import { getToken, setToken, clearToken } from "./store";
+import { backgroundMitt, ipcEmit } from "@/composables/useEmitter";
 
-export const accountAuth = async (): Promise<Error | AuthState> => {
+
+/* Either null or a crimataId */
+let account: string | null = null;
+
+
+export const accountAuth = async (): Promise<void> => {
 
     /* attempt to get a login token from the store */
     const token = getToken();
 
-    /* try to login with it, returns platform secret and new token on success */
-    if (token) {
-        try {
+    try {
 
+        if (token) {
+
+            // attempt to login with token
             const res = await postAuth(token);
-
             const parsed = parseAuthRes(res);
 
-            setToken(parsed.token)
-            setProfile(parsed.profile);
+            // save jwt token and profile
+            setToken(parsed.token);
+            account = parsed.crimataId
 
-            return {
-                profile: parsed.profile,
-                token: parsed.token
-            };
+            // launch session
+            launchSession(parsed.token);
 
-        } catch(e) {
-            console.log('[ACCOUNT]', e);
-            clearStore();
-            throw(new Error('Failed to authenticate.'));
+        } else throw(new Error('Failed to authenticate (no token).'));
 
-        }
-    } else {
-        throw(new Error('Unable to authenticate.'));
+    } catch (e) {
+        console.log(e);
+        clearToken();
+
+    } finally {
+
+        // push state changes to the frontend
+        updateAppState();
+
     }
+
 };
 
-export const accountLogin: IpcHandlerCallback<AccountCredentials, Profile> = async (payload) => {
-     const account = payload as AccountCredentials;
+export const accountLogin = async (payload: any): Promise<Error | void> => {
+
+     const creds = payload as AccountCredentials;
+
      try {
 
          // attempt login with email password
-         const res = await postLogin(account.email, account.password);
+         const res = await postLogin(creds.email, creds.password);
          const parsed = parseAuthRes(res);
 
          // save jwt token and profile
          setToken(parsed.token);
-         setProfile(parsed.profile);
+         account = parsed.crimataId;
 
          // launch session
          launchSession(parsed.token);
 
-         // return profile to renderer
-         return parsed.profile;
+         // push state changes to the frontend
+         updateAppState();
+
+         return;
 
      } catch(e) {
-         clearStore();
+         clearToken();
          throw e;
      }
-}
 
+}
 
 export const accountLogout = async (): Promise<Error | void> => {
 
@@ -68,8 +81,12 @@ export const accountLogout = async (): Promise<Error | void> => {
         // post logout to backend
         await postLogout();
 
-        // remove key and crimataId
-        clearStore();
+        // remove key and account
+        clearToken();
+        account = null;
+
+        // push account state to browser
+        ipcEmit("set-account", account);
 
         // kill crimata platform session
         endSession();
@@ -82,5 +99,25 @@ export const accountLogout = async (): Promise<Error | void> => {
     }
 
 }
+
+// logout when auth fails on platform end
+backgroundMitt.on("close-auth-fail", async (_payload: any) => {
+
+    await accountLogout();
+
+});
+
+// emits state of account, version, and UI
+export const updateAppState = () => {
+
+    ipcEmit("set-account", account);
+
+    ipcEmit("set-version", app.getVersion());
+
+    updateAppUI();
+
+}
+
+
 
 

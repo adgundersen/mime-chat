@@ -85,31 +85,6 @@ export function animateAudioInput () {
 
 }
 
-// animate a message annotation.
-//! probably could be improved.
-export function annotateAnim (uid: string, val: string, contextRef: Ref) {
-
-  anime({
-    targets: `#${uid} span`,
-    opacity: [1, 0],
-    duration: 250,
-    easing: 'easeOutExpo'
-  })
-
-  .finished.then(() => {
-    contextRef.value = val; 
-  })
-
-  .then(() => {
-    anime({
-      targets: `#${uid} span`,
-      opacity: [0, 1],
-      duration: 250,
-      easing: 'easeOutExpo'
-    })
-  })
-}
-
 // Given index and length of content, return message child status.
 export function calcChild (index: number, len: number) {
   if (len === 1) {

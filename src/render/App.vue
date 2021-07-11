@@ -1,15 +1,10 @@
 <template>
   <!-- Only render when profile has been set -->
-  <main id="app" v-if="authComplete">
+  <main id="app" v-if="ready">
 
     <Header />
 
-    <Messenger
-        v-if="profile"
-    />
-
-    <!-- Main Components
-    -->
+    <Messenger v-if="account"/>
     <Login v-else />
 
   </main>
@@ -21,15 +16,14 @@
 
 <script lang="ts">
 
-import { defineComponent, onMounted, onUnmounted } from "vue";
-import { IpcRendererEvent } from "electron";
+import { defineComponent, onMounted } from "vue";
 
 import Splash from "@/render/components/splash.vue";
 import Messenger from "@/render/components/messenger.vue";
 import Login from "@/render/components/login.vue";
 import Header from "@/render/components/header.vue";
 
-import { profile, authComplete } from "@/render/shared/profile";
+import { ready, account, setAccount, clearAccount } from "@/render/shared/account";
 import { postAppMount } from "@/render/ipc";
 
 export default defineComponent({
@@ -43,30 +37,15 @@ export default defineComponent({
 
   setup() {
 
-    const onFocus = () => {
-        console.log('window is focused');
-    }
-
-    const onBlur = () => {
-        console.log('window is blurred');
-    }
-
     onMounted(() => {
-        // subscribe to visibility change events
-        window.addEventListener('blur', onBlur);
-        window.addEventListener('focus', onFocus);
 
         postAppMount()
-    });
 
-    onUnmounted(() => {
-        window.removeEventListener("blur", onBlur);
-        window.removeEventListener("focus", onFocus);
     });
 
     return {
-        authComplete,
-        profile
+        account,
+        ready
     }
   }
 })

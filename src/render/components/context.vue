@@ -1,34 +1,26 @@
 <template>
+
   <span :class="`context ${modifier}-context`">
-    <div v-if="modifier==='ai'" class="avatar"></div>
-    {{ contextRef }}
+
+    <div v-if="context.img" class="avatar">      
+      <img v-if="context.img === 'crimata'" :src="require('@/render/assets/crimataAvatar.svg')">
+      <div v-else>{{ context.img }}</div>
+    </div>
+
+    {{ context.text == false ? " " : context.text }}
+
   </span>
+
 </template>
 
 <script lang='ts'>
 
- import { defineComponent, ref, watch } from 'vue';
- import { annotateAnim } from "@/render/components/controllers/helpers";
+ import { defineComponent } from 'vue';
 
  export default defineComponent({
   name: "Context",
 
   props: ["modifier", "context", "uid"],
-
-  setup(props) {
-
-    const contextRef = ref(" ");
-    contextRef.value = props.context;
-
-    watch(() => props.context, (val: string, _oldval: string) => {
-      annotateAnim(props.uid, val, contextRef);
-    });
-
-    return {
-      contextRef
-    };
-
-  }
 
  })
 
@@ -56,11 +48,14 @@
 }
 
 .avatar {
-  margin-right: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 30px;
   height: 30px;
   background-color: white;
   border-radius: 15px;
+  margin-right: 5px;
 }
 
 .playing {

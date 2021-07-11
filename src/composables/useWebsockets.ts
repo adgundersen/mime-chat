@@ -76,7 +76,6 @@ export default function useWebSockets(
                 setTimeout(() => {
                     connect(socketUrl, secret), _reconnectTimeout
                 });
-
             }
 
         });

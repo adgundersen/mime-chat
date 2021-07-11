@@ -1,26 +1,14 @@
 // shared
 import { ref, Ref } from "vue";
-import useScroll from "@/render/composables/useScroll";
-
-const { isScrolledToBottom, adjustScroll } = useScroll("messenger");
 
 export const messages: Ref<Array<Message>> = ref([]);
 
 export const setMessages: IpcListenerCallback<Array<Message>> = (payload) => {
-    messages.value = payload as Array<Message>;
-    setTimeout(() => {
-        adjustScroll();
-    }, 1000);
+    messages.value = payload;
 }
 
 export const addMessage: IpcListenerCallback<Message> = (payload) => {
-    const bottom = isScrolledToBottom();
     messages.value.push(payload as Message);
-    if (bottom) {
-        setTimeout(() => {
-            adjustScroll();
-        }, 10);
-    }
 }
 
 export const updateMessage: IpcListenerCallback<Annotation> = (payload) => {
@@ -31,11 +19,15 @@ export const updateMessage: IpcListenerCallback<Annotation> = (payload) => {
         if (messages.value[i].uid == annotation.uid) {
 
             if (annotation.name == "content") {
-                messages.value[i].content = annotation.data as string[];
+                messages.value[i].content = annotation.data as Content[];
             }
 
             if (annotation.name == "context") {
-                messages.value[i].context = annotation.data as string;
+                messages.value[i].context = annotation.data as Context;
+            }
+
+            if (annotation.name == "seen") {
+                messages.value[i].seen = annotation.data as boolean;
             }
 
         }
@@ -54,6 +46,10 @@ export const deleteMessage: IpcListenerCallback<string> = (payload) => {
         }
     }
 
+}
+
+export const resetMessages = () => {
+    messages.value = [];
 }
 
 export default {

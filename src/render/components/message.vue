@@ -4,13 +4,14 @@
     <Bubble
       v-for="(val, index) in content"
       :modifier="modifier"
-      :content="val"
+      :text="val.text"
       :child="calcChild(index, content.length)"
+      :seen="seen"
     />
 
-    <Context
+    <Context 
       :modifier="modifier"
-      :context="context" 
+      :context="context"
       :uid="uid"
     />
 
@@ -19,7 +20,7 @@
 
 <script lang='ts'>
 
- import { defineComponent } from 'vue';
+ import { defineComponent, onMounted } from 'vue';
  import Bubble from "@/render/components/bubble.vue";
  import Context from "@/render/components/context.vue";
  import { calcChild } from "@/render/components/controllers/helpers";
@@ -27,7 +28,7 @@
  export default defineComponent({
   name: "Message",
 
-  props: ["modifier", "content", "context", "uid"],
+  props: ["modifier", "content", "context", "seen", "uid"],
 
   components: {
     Bubble,
@@ -35,6 +36,15 @@
   },
 
   setup() {
+
+    onMounted(() => {
+
+      const messengerEl = document.getElementById("messenger");
+
+      if (messengerEl)
+      messengerEl.dispatchEvent(new CustomEvent('adjust-scroll'))
+
+    });
 
     return {
       calcChild
@@ -55,7 +65,7 @@
   padding-top: 9px;
   padding-bottom: 9px;
   animation-name: message-init-anim;
-  animation-duration: 0.25s; 
+  animation-duration: 0.25s;
 }
 
 @keyframes message-init-anim {
