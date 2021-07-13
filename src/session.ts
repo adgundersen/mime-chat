@@ -57,14 +57,14 @@ export function launchSession(platformKey: string) {
     /* connect to the platform */
     connect(config.PLATFORM_URL, platformKey);
 
-    //  initialize the audio streams 
+    //  initialize the audio streams
     // audio.record();
 
 }
 
 export function endSession() {
 
-    close();
+    close(1000, 'session-logout');
 
     uiState.reset();
 
