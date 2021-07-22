@@ -1,10 +1,11 @@
 {
   "name": "Crimata",
-  "version": "0.9.9",
+  "version": "1.0.0-beta.0",
   "private": true,
   "description": "Cross-platform messenger application built with electron, vue3, and TS.",
   "author": {
-    "name": "Enrique Hernandez"
+    "name": "Enrique Hernandez",
+    "name": "Andrew Gundersen"
   },
   "scripts": {
     "build": "vue-cli-service electron:build",
@@ -12,7 +13,7 @@
     "postinstall": "electron-builder install-app-deps",
     "postuninstall": "electron-builder install-app-deps"
   },
-  "main": "init.js",
+  "main": "background.js",
   "dependencies": {
     "@google-cloud/speech": "^4.2.0",
     "@types/animejs": "^3.1.2",
