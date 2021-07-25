@@ -1,9 +1,10 @@
 <template>
 
   <!-- Position fixed items -->
-  <InputItem :initials="profile.initials"/>
   <Settings />
+  <ConnectionStatus />
   <div id="recIcon" />
+  <InputItem />
 
   <!-- List of message bubbles. -->
   <div id="messenger">
@@ -12,6 +13,7 @@
       :modifier="message.modifier"
       :content="message.content"
       :context="message.context"
+      :seen="message.seen"
       :uid="message.uid"
     />
   </div>
@@ -20,24 +22,63 @@
 
 <script lang="ts">
 
-import { defineComponent } from "vue";
+import { defineComponent, onMounted, onUnmounted } from "vue";
 import InputItem from "@/render/components/inputItem.vue";
 import Settings from "@/render/components/settings.vue";
 import Message from "@/render/components/message.vue";
+import ConnectionStatus from "./connectionStatus.vue";
 
 import { profile } from "@/render/shared/profile";
 import { messages } from "@/render/shared/messages";
+import useScroll from "@/render/composables/useScroll";
+import { postMessage } from "@/render/ipc";
 
 export default defineComponent({
   name: "Messenger",
 
   components: {
+    ConnectionStatus,
     InputItem,
     Settings,
-    Message
+    Message,
   },
 
   setup() {
+
+    const onFocus = () => {
+        postMessage({
+          intent: "focus",
+          params: { "focus": true },
+          epic: false,
+          confidence: 1.0
+        } as PlatformRequest);
+    }
+
+    const onBlur = () => {
+        postMessage({
+          intent: "focus",
+          params: { "focus": false },
+          epic: false,
+          confidence: 1.0
+        } as PlatformRequest);
+    }
+
+    onMounted(() => {
+
+      useScroll("messenger");
+
+      window.addEventListener('blur', onBlur);
+      window.addEventListener('focus', onFocus);
+
+    });
+
+    onUnmounted(() => {
+
+        window.removeEventListener("blur", onBlur);
+        window.removeEventListener("focus", onFocus);
+
+    });
+
     return {
       messages,
       profile

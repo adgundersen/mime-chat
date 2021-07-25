@@ -13,10 +13,10 @@ export default function useWebSockets(
     messageCallback: (message: string) => void,
     connectionStatusCallback: (status: string) => void,
     statusOptions?: {
-       openMessage: string,
-       pongMessage: string,
-       closeMessage: string,
-       pingErrorMessage: string,
+       openMessage: string;
+       pongMessage: string;
+       closeMessage: string;
+       pingErrorMessage: string;
     },
 ) {
 
@@ -69,14 +69,13 @@ export default function useWebSockets(
             messageCallback(event.toString())
         });
 
-        socket.on("close", (event: WebSocket.CloseEvent) => {
+        socket.on("close", (code: number, reason: string) => {
             connectionStatusCallback(statusOptions ? statusOptions.closeMessage : "Connection Closed");
             clearInterval(_connectionCheckInterval);
-            if (!event.wasClean) {
+            if (code !== 1000 || reason !== 'session-logout') {
                 setTimeout(() => {
                     connect(socketUrl, secret), _reconnectTimeout
                 });
-
             }
 
         });
@@ -87,9 +86,9 @@ export default function useWebSockets(
 
     }
 
-    const close = () => {
+    const close = (code: number, reason: string) => {
         if (socket) {
-            socket.close();
+            socket.close(code, reason);
         }
     };
 

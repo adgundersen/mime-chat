@@ -1,14 +1,8 @@
 <template>
   <form id="login" @submit.prevent="submitForm">
 
-
-    <!-- login title -->
-    <div id="loginTitle">
-      <div>Login</div>
-    </div>
-
     <!-- username and password forms -->
-    <div id="loginBox">
+    <div id="form">
       <!-- username -->
       <div class="inputBox">
         <input class="input" type="text" v-model="usr" />
@@ -24,18 +18,15 @@
     </div>
 
     <!-- submit button; position: fixed -->
-    <button class="submitButton button" type="submit">Submit</button>
+    <button class="submit button" type="submit">Login</button>
 
   </form>
 
-    <!-- back to login button: position: fixed  -->
-<!--     <button class="createAccountButton button" @click.prevent="switchView">Create account</button> -->
 </template>
 
 <script lang="ts">
 
 import { defineComponent, ref } from "vue";
-import { setProfile } from '@/render/shared/profile';
 import { invokeLogin } from "@/render/ipc";
 
 export default defineComponent({
@@ -50,18 +41,23 @@ export default defineComponent({
     const submitForm = async () => {
 
       try {
-
-          const profile = await invokeLogin({
-              email: usr.value,
-              password: pwd.value
-          }) as Profile;
-
-          setProfile(profile)
-
-
+          await invokeLogin({email: usr.value, password: pwd.value});
       } catch(e) {
+          shake("form");
           console.log(e);
       }
+
+    }
+
+    const shake = (elementId: string) => {
+      const el = document.getElementById(elementId);
+
+      if (el) 
+      el.classList.remove("shake");
+      
+      setTimeout(() => {
+        if (el) el.classList.add("shake");
+      }, 250);
 
     }
 
@@ -87,16 +83,7 @@ export default defineComponent({
   justify-content: center;
 }
 
-#loginTitle {
-  font-family: "SF Pro Text";
-  min-width: 181px;
-  font-size: 24px;
-  font-weight: bold;
-  text-align: left;
-  padding-bottom: 10px;
-}
-
-#loginBox {
+#form {
   font-family: "SF Compact Display";
   display: flex;
   flex-direction: column;
@@ -132,7 +119,7 @@ export default defineComponent({
   margin-left: 15px;
 }
 
-.submitButton {
+.submit {
   font-family: "SF Compact Display";
   position: fixed;
   margin-top: 141px;
@@ -144,19 +131,8 @@ export default defineComponent({
   font-weight: bold;
 }
 
-.submitButton:active {
+.submit:active {
   background-color: #4296C3;
-}
-
-.createAccountButton {
-  position: absolute;
-  border: none;
-  background-color: #EBEBEB;
-  text-decoration: none;
-  color: #58C4FD;
-  font-weight: bold;
-  bottom: 20px;
-  right: 20px;
 }
 
 .button {
@@ -169,12 +145,29 @@ export default defineComponent({
   cursor: pointer;
 }
 
-.invalid {
-    margin-bottom: 30px;
-    font-family: "SF Compact Display";
-    font-weight: bold;
-    font-size: 14px;
-    color: #F53737;
+.shake {
+  animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+@keyframes shake {
+  10%, 90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  
+  20%, 80% {
+    transform: translate3d(2px, 0, 0);
+  }
+
+  30%, 50%, 70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  40%, 60% {
+    transform: translate3d(4px, 0, 0);
+  }
 }
 
 </style>
