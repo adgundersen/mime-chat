@@ -26,6 +26,7 @@ backgroundMitt.on('window-active', (state: boolean) => {
     win = state;
 });
 
+
 /* Start main process on ready */
 app.on("ready", async () => {
     await main();
