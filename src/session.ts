@@ -5,13 +5,7 @@ import { config } from "@/config";
 import useWebsockets from "./composables/useWebsockets";
 import { backgroundMitt, ipcEmit } from "@/composables/useEmitter";
 import { Notification } from 'electron';
-
-let win: boolean;
-
-// Listen for window creation.
-backgroundMitt.on('window-active', (state: boolean) => {
-    win = state;
-});
+import { getWindow } from './store';
 
 function showNotification (options: {
     title: string;
@@ -47,7 +41,7 @@ const onMessageCallback = (payload: string) => {
         uiState.update(body);
 
         // show notification if window is not active
-        if (!win) {
+        if (!getWindow()) {
             if (body.name === "add") {
                 const data = body.data as Message;
                 showNotification({

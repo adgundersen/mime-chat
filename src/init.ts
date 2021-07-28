@@ -9,6 +9,7 @@ import { app, protocol } from "electron";
 import createWindow from "./window";
 import main from "./main";
 import { backgroundMitt } from '@/composables/useEmitter';
+import {setWindow, getWindow } from './store';
 
 console.log('Starting Crimata electron app.');
 
@@ -19,11 +20,9 @@ protocol.registerSchemesAsPrivileged([
 
 const isDev = require('electron-is-dev');
 
-let win: boolean;
-
 // Listen for window creation.
 backgroundMitt.on('window-active', (state: boolean) => {
-    win = state;
+    setWindow(state)
 });
 
 /* Start main process on ready */
@@ -41,7 +40,7 @@ app.on("window-all-closed", () => {
 
 // When user clicks app icon (re-open)
 app.on("activate", () => {
-    if (!win) createWindow();
+    if (!getWindow()) createWindow();
 });
 
 // Exit cleanly on request from parent process in development mode.
