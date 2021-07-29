@@ -13,7 +13,6 @@ import initIpcMain from "@/ipc/index";
 import  { accountAuth } from "./account";
 import createWindow from "./window";
 
-
 export default async function main() {
 
     /* initiate controls for frontend to use when needed */
