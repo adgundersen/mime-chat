@@ -4,9 +4,6 @@ const schema = {
 	token: {
 		type: 'string',
 	},
-    window: {
-        type: 'boolean'
-    }
 };
 
 const store = new Store({
@@ -32,14 +29,19 @@ export const clearToken = (): void => {
 /*
  * Window state management
 * */
-export const setWindow = (state: boolean): void => {
-    store.set("window", state);
+export const setWindowOpen = (state: boolean): void => {
+    store.set("window.isOpen", state);
 }
 
-export const getWindow = (): boolean | undefined => {
-    return store.get("window");
+export const getWindowOpen = (): boolean | undefined => {
+    return store.get("window.isOpen");
 }
 
-export const clearWindow = (): void => {
-    store.delete("window");
+export const setWindowFocus = (state: boolean): void => {
+    store.set("window.isFocused", state);
 }
+
+export const getWindowFocus = (): boolean | undefined => {
+    return store.get("window.isFocused");
+}
+
