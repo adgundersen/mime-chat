@@ -60,10 +60,10 @@ function iconFactory(iconName: string): NativeImage {
         console.log('ERROR: Missing Icons: ', iconName);
     }
     // TODO: remove hard code, need icons for different states
-    let iconBuffer = fs.readFileSync(path.join(__static, TRAY_ICON_DIR,  'icon.png'));
+    const iconBuffer = fs.readFileSync(path.join(__static, TRAY_ICON_DIR,  'icon.png'));
     const icon = nativeImage.createFromBuffer(iconBuffer);
     return icon;
-};
+}
 
 function updateTray(status: string): void {
     // read icon state
@@ -76,7 +76,7 @@ function updateTray(status: string): void {
            changeIcon(ICONS.default);
        }
     }
-};
+}
 
 export function initTray(): void {
     if (!tray) {

@@ -1,7 +1,6 @@
 // All of the Node.js APIs are available in the preload process.
 // It has the same sandbox as a Chrome extension.
-import { ipcRenderer, Tray, nativeImage } from "electron";
-const path = require('path')
+import { ipcRenderer } from "electron";
 
 declare global {
   interface Window {
@@ -12,20 +11,6 @@ declare global {
 window.ipcRenderer = ipcRenderer;
 
 process.once("loaded", () => {
-
-  const read = path.join(__dirname, 'icon_16x16.png')
-  console.log(read)
-
-  const imgRead = nativeImage.createFromPath(read)
-
-  let tray = undefined;
-
-
-  // Automatic generation of menu
-  tray = new Tray(imgRead)
-
-  tray.destroy()
-  tray = new Tray(imgRead)
 
   window.addEventListener("message", event => {
 

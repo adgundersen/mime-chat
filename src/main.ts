@@ -16,15 +16,16 @@ import { initTray } from './tray';
 
 export default async function main() {
 
-    /* initiate controls for frontend to use when needed */
+    /* initiate render process event listeners & handlers */
     initIpcMain();
 
+    /* initiate tray icon in default state */
     initTray();
 
     /* launch browser window */
     await createWindow();
 
     /* try to authenticate with token */
-    await accountAuth();
+    accountAuth();
 
 }

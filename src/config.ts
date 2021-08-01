@@ -14,5 +14,4 @@ export const config = {
     BUSINESS_URL: `${BUSINESS_IP}:${BUSINESS_PORT}`,
     BUSINESS_PREFIX: '/api',
     configPath: app.getPath('userData'),
-    appPath: app.getPath('appData')
 }
