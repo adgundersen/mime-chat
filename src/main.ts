@@ -16,7 +16,9 @@ import createWindow from "./window";
 // Short cut functionality dependencies
 import { globalShortcut } from 'electron'
 const nodeAbi = require('node-abi')
-const ioHook = require('iohook');
+// const ioHook = require('iohook');
+// import ioHook from '../node_modules/iohook/builds/electron-v80-darwin-x64/build/Release/iohook.node'
+// import ioHook from 'iohook'
 
 // TODO: load from store
 const recordShortcut = 'CommandOrControl+S';
@@ -29,15 +31,15 @@ export default async function main() {
     console.log('electron abi', nodeAbi.getAbi('1.4.10', 'electron'))
 
     // listen for keyup event
-    ioHook.on('keyup', (event: any) => {
-      // emit pause recording
-      // send audio message
-      console.log('KEYUP')
-      console.log(event);
-    });
+    // ioHook.on('keyup', (event: any) => {
+    //   // emit pause recording
+    //   // send audio message
+    //   console.log('KEYUP')
+    //   console.log(event);
+    // });
 
     // start keyup hook; pass true for DEBUG mode.
-    ioHook.start(true);
+    // ioHook.start(true);
 
     globalShortcut.register(recordShortcut, () => {
         // emit begin recording
