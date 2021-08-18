@@ -14,7 +14,14 @@ import  { accountAuth } from "./account";
 import createWindow from "./window";
 import { initTray } from './tray';
 
+const nodeAbi = require('node-abi');
+
+
 export default async function main() {
+
+    console.log('node abi', nodeAbi.getAbi('14.17.0', 'node'));
+    console.log('electron abi', nodeAbi.getAbi('11.4.10', 'electron'));
+
 
     /* initiate render process event listeners & handlers */
     initIpcMain();
