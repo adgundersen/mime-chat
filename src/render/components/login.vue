@@ -122,7 +122,7 @@ export default defineComponent({
 .submit {
   font-family: "SF Compact Display";
   position: fixed;
-  margin-top: 141px;
+  margin-top: 260px;
   background-color: #58C4FD;
   color: white;
   padding: 10px 30px;

@@ -58,7 +58,7 @@ interface Annotation {
  */
 interface Raw {
     text: string | boolean;
-    audio: string | boolean;
+    audio: Int16Array | boolean;
 }
 
 /**

@@ -5,11 +5,11 @@
 
 "use strict";
 
-import { app, protocol } from "electron";
+import { app, protocol, globalShortcut } from "electron";
 import createWindow from "./window";
 import main from "./main";
 import { backgroundMitt } from '@/composables/useEmitter';
-import {setWindowOpen, getWindowOpen } from './store';
+import { setWindowOpen, getWindowOpen } from './store';
 
 console.log('Starting Crimata electron app.');
 
@@ -28,6 +28,10 @@ backgroundMitt.on('window-active', (state: boolean) => {
 /* Start main process on ready */
 app.on("ready", async () => {
     await main();
+});
+
+app.on("will-quit", () => {
+    globalShortcut.unregisterAll();
 });
 
 // Must keep to ensure app doesn't quit on close.

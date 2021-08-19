@@ -4,8 +4,8 @@
 import fs from 'fs'
 import path from 'path'
 import { Tray } from 'electron';
-const nativeImage = require('electron').nativeImage
-import {NativeImage} from 'electron'
+const nativeImage = require('electron').nativeImage;
+import { NativeImage } from 'electron'
 import { backgroundMitt } from "@/composables/useEmitter";
 import { getIconState, setIconState } from "@/store";
 import { CONNECTION_STATUS } from '@/session';
