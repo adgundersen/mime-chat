@@ -13,6 +13,7 @@ import { setAccount } from "./shared/account";
 import { setProfile } from "./shared/profile"; 
 import { setVersion } from "./shared/version";
 import { setConnectionStatus } from "./shared/connectionStatus";
+import { setRecording } from "./shared/audio";
 
 const SET_ACCOUNT_CHANNEL = "set-account";
 const SET_PROFILE_CHANNEL = "set-profile";
@@ -23,6 +24,7 @@ const ADD_MESSAGE_CHANNEL = "add-message";
 const UPDATE_MESSAGE_CHANNEL = "update-message";
 const DELETE_MESSAGE_CHANNEL = "delete-message";
 const CONNECTION_STATUS_CHANNEL = "set-connection-status";
+const RECORDING_STATUS_CHANNEL = "recording-status";
 
 export const setAccountListener = new IpcRendererListener({
     channel: SET_ACCOUNT_CHANNEL,
@@ -63,4 +65,14 @@ export const deleteMessagesListener = new IpcRendererListener({
 export const connectionStatusListener = new IpcRendererListener({
     channel: CONNECTION_STATUS_CHANNEL,
     listenerCallback: setConnectionStatus
+});
+
+export const recordingStatusListener = new IpcRendererListener({
+    channel: RECORDING_STATUS_CHANNEL,
+    listenerCallback: setRecording
+});
+
+export const animatePlaybackListener = new IpcRendererListener({
+    channel: PLAYBACK_LISTENER,
+    listenerCallback: animatePlayback
 });

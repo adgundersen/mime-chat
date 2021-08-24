@@ -10,6 +10,7 @@ import createWindow from "./window";
 import main from "./main";
 import { backgroundMitt } from '@/composables/useEmitter';
 import { setWindowOpen, getWindowOpen } from './store';
+import { terminateAudio } from './audio';
 
 console.log('Starting Crimata electron app.');
 
@@ -31,6 +32,7 @@ app.on("ready", async () => {
 });
 
 app.on("will-quit", () => {
+    terminateAudio();
     globalShortcut.unregisterAll();
 });
 

@@ -19,21 +19,19 @@
       type="text"
     />
 
-    <!-- Show suggestions menu on click -->
-    <!-- <Menu /> -->
-
   </div>
 </template>
 
 <script lang="ts">
 
-import { defineComponent } from "vue";
+import { defineComponent, watch } from "vue";
 import draggify from "@/render/composables/useDraggify";
 import { profile } from "@/render/shared/profile";
+import { recording } from "@/render/shared/audio";
+import { animateAudioInput } from "@/render/components/controllers/helpers";
 
 import useTextInputController from
   "@/render/components/controllers/inputItem.control.text";
-// import useAudioInputController from
   "@/render/components/controllers/inputItem.control.audio";
 
 export default defineComponent({
@@ -50,8 +48,12 @@ export default defineComponent({
 
     // Controllers for text and audio.
     const { typing } = useTextInputController(elementX)
-    // const { recording } = useAudioInputController(typing)
-    const recording = false;
+
+    // Control rec icon (red dot upper right of UI)
+    const { show, hide } = animateAudioInput();
+    watch(recording, (val, _oldval) => {
+      recording ? show() : hide();
+    });
 
     return {
       profile,

@@ -36,7 +36,7 @@ interface Message {
 
 interface Content {
     text: string;
-    audio: string | boolean;
+    audio: Int16Array | false;
 }
 
 interface Context {

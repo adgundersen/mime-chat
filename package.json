@@ -28,7 +28,6 @@
     "electron-is-dev": "^2.0.0",
     "electron-store": "^8.0.0",
     "electron-updater": "^4.3.8",
-    "iohook": "^0.9.3",
     "mitt": "^2.1.0",
     "update-electron-app": "^2.0.1",
     "vue": "^3.0.0-0",

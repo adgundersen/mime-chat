@@ -85,6 +85,14 @@ export function animateAudioInput () {
 
 }
 
+/* TODO: animation function that takes in a message ID, and data about the
+ * playedback audio. We target the element with the UID and animate it according
+ * to the data. - still very hypothetical...
+ */
+export function animatePlayback (uid: string, meta: number) {
+    console.log("animating playback!")
+}
+
 // Given index and length of content, return message child status.
 export function calcChild (index: number, len: number) {
   if (len === 1) {

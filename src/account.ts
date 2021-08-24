@@ -114,8 +114,6 @@ export const updateAppState = () => {
 
     ipcEmit("set-version", app.getVersion());
 
-    updateAppUI();
-
 }
 
 

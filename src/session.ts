@@ -1,117 +1,112 @@
+import { Notification } from 'electron';
 
-// import useAudio from "@/audio";
 import UIState from "@/uiState";
 import { config } from "@/config";
-import useWebsockets from "./composables/useWebsockets";
+import { updateTray } from "@/tray";
+import { getWindowFocus, getWindowOpen } from '@/store';
+import useWebsockets from "@/composables/useWebsockets";
 import { backgroundMitt, ipcEmit } from "@/composables/useEmitter";
-import { Notification } from 'electron';
-import { getWindowFocus, getWindowOpen } from './store';
-import { initAudio, terminateAudio, playback } from "./audio";
+import { initAudio, terminateAudio, playback, getStreamState } from "@/audio";
 
-export const CONNECTION_STATUS = {
-    connected: 'Connected',
-    nominal: 'Nominal',
-    reconnecting: 'Reconnecting',
-    lost: 'Connection Lost',
-};
+const contentQueue: Update[] = [];
 
 const uiState = new UIState();
 
-const onMessageCallback = (payload: string) => {
+const onMessageCallback = async (payload: string) => 
+{
+    const message = JSON.parse(payload) as ClientProtocol;
 
-    if (payload === "CLOSE_AUTH_FAIL") {
-        backgroundMitt.emit("close-auth-fail");
+    if (message.header == "init") {
+        uiState.set(message.body as Init);
         return;
     }
 
-    const message = JSON.parse(payload) as ClientProtocol;
-
-    if (message.header === "init") 
+    if (content) 
     {
-        uiState.set(message.body as Init);
+        contentQueue.push(message.body)
     } 
     else
     {
-        const body = message.body as Update;
-        uiState.update(body);
-
-        if (body.name === "add") 
-        {
-            const data = body.data as Message;
-
-            // Show a notification if new content and window is not focused.
-            if (!getWindowFocus())
-            {
-                new Notification({
-                    title: 'New Message',
-                    subtitle: data.context.text as string,
-                    body: data.content[0].text,
-                })
-                .show();
-            }
-
-            // Playback audio if message has audio.
-            // TODO: Should we worry about playback and record at the same time?
-            // if (data.content.audio)
-            // {
-            //     playback(data.content.audio);
-            // }
-        }
+        uiState.update(message.body as Update);
     }
 }
 
+const statusOptions = { openMessage: 'Connected',
+                        pongMessage: 'Nominal',
+                        closeMessage: 'Reconnecting',
+                        pingErrorMessage: 'Connection Lost' };
 
-const connectionStatusCallback = (status: string) => {
-    // backgroundMitt.emit("update-icon-status", status);
+const connectionStatusCallback = (status: string) => 
+{
+    /* Simplify connectionStatus for tray state */
+    let connectionStatusSimple = false;
+    if (status == statusOptions.pingErrorMessage || statusOptions.closeMessage)
+    {
+        connectionStatusSimple = true;
+    }
+
+    updateTray("disconnect", connectionStatusSimple);
+
     ipcEmit('set-connection-status', status);
 }
 
-const statusOptions = {
-   openMessage: CONNECTION_STATUS.connected,
-   pongMessage: CONNECTION_STATUS.nominal,
-   closeMessage: CONNECTION_STATUS.reconnecting,
-   pingErrorMessage: CONNECTION_STATUS.lost,
-}
+const { connect, send, close } = useWebsockets(onMessageCallback, 
+    connectionStatusCallback, statusOptions);
 
-const { connect, send, close } = useWebsockets(
-    onMessageCallback,
-    connectionStatusCallback,
-    statusOptions
-);
-
-export const updateAppUI = (): void => {
-    uiState.emit();
-}
-
-// Listen for audio recordings and send them to backend.
-backgroundMitt.on("audio", (audio: Int16Array) => {
-    sendMessage({
-        text: false,
-        audio: audio
-    } as Raw);
-});
-
-export function sendMessage(message: Raw | Request): void {
+export function sendMessage(message: Raw | Request): void 
+{
     send(message);
 }
 
-/* launch a new session (the main process for authenticated users) */
-export function launchSession(platformKey: string) {
+let processContentId: ReturnType<typeof setTimeout>;
 
+/* launch a new session (the main process for authenticated users) */
+export function launchSession(platformKey: string) 
+{
     /* connect to the platform */
     connect(config.PLATFORM_URL, platformKey);
 
     initAudio();
 
+    processContentId = setInterval(() => 
+    {
+        if (getStreamState()) 
+        {
+            if (contentQueue.length > 0)
+            {
+                const update = contentQueue.shift() as Update;
+
+                /* Update the UI */
+                uiState.update(update);
+
+                /* Spawn notification if window not in focus */
+                if (!getWindowFocus())
+                {
+                    new Notification({
+                        title: "New Message",
+                        subtitle: data.context.text,
+                        body: data.content[0].text
+                    }).show();
+                }
+
+                /* Play audio if audio */
+                if (update.data.content[-1].audio)
+                {
+                    playback(message.audio, message.uid);
+                }
+            }
+        }
+    }, 100);
 }
 
-export function endSession() {
-
+export function endSession() 
+{
     terminateAudio();
 
     close(1000, 'session-logout');
 
-    uiState.reset();
+    clearInterval(processContentId)
 
+    uiState.reset();
 }
 

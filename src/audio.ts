@@ -1,5 +1,8 @@
-const nodeAudio = require('@crimata/nodeaudio');
 import { globalShortcut } from "electron";
+const nodeAudio = require('@crimata/nodeaudio');
+
+import { updateTray } from "@/tray";
+import { sendMessage } from "@/session";
 import { backgroundMitt, ipcEmit } from '@/composables/useEmitter';
 
 let inputDevice: number;
@@ -7,68 +10,100 @@ let outputDevice: number;
 
 let setStreamsId: ReturnType<typeof setTimeout>;
 
+let playbackEl;
+let writeToOBuffer = false;
 let recording = false;
 const chunks: Int16Array[] = [];
 
-// backgroundMitt.on("data", (int16Arr: Int16Array) => {
-//     if (recording) {
-//         chunks.push(int16Arr);
-//         ipcEmit("recording", int16Arr); // for recording animation
-//     }
-// });
+backgroundMitt.on("data", (int16Arr: Int16Array) => {
+    if (recording) {
+        chunks.push(int16Arr);
+        ipcEmit("recording", int16Arr);
+    }
+});
 
-// const setStreams = () => {
+backgroundMitt.on("playback", (uid: string, aplitude: number) => {
+    ipcEmit("animate-playback", { uid: uid, aplitude: aplitude });
+});
 
-//     const defaultInput = nodeAudio.GetDefaultInputDevice();
-//     const defaultOutput = nodeAudio.GetDefaultOutputDevice();
+backgroundMitt.on("write", (status: boolean) => {
+    writeToOBuffer = status;
+});
 
-//     if (inputDevice !== defaultInput) {
-//         inputDevice = defaultInput;
-//         nodeAudio.CloseInputStream(inputDevice);
-//         nodeAudio.OpenInputStream(inputDevice);
-//     }
+const setStreams = () => {
 
-//     if (outputDevice !== defaultOutput) {
-//         outputDevice = defaultOutput;
-//         nodeAudio.CloseOutputStream(outputDevice);
-//         nodeAudio.OpenOutputStream(outputDevice);
-//     }
-// }
+    const defaultInput = nodeAudio.core.GetDefaultInputDevice();
+    const defaultOutput = nodeAudio.core.GetDefaultOutputDevice();
 
-// const startRecording = () => {
-//     recording = true;
-// }
-
-// const stopRecording = () => {
-//     recording = false;
-//     const audio: Int16Array = nodeAudio.MergeChunks(chunks);
-//     backgroundMitt.emit("audio", audio); // emit audio event
-//     chunks.length = 0;
-// }
-
-export const initAudio = () => {
-    // nodeAudio.Initialize(backgroundMitt.emit.bind(backgroundMitt));
-    // setStreamsId = setInterval(setStreams, 2000); // sense device 
-
-    const ret = globalShortcut.register('CommandOrControl+R', () => {
-        console.log('Toggle record...');
-    });
-
-    if (!ret) {
-        console.log('registration failed');
+    if (inputDevice !== defaultInput) {
+        inputDevice = defaultInput;
+        nodeAudio.core.CloseInputStream(inputDevice);
+        nodeAudio.core.OpenInputStream(inputDevice);
     }
 
-    // Check whether a shortcut is registered.
-    console.log(globalShortcut.isRegistered('CommandOrControl+R'));
+    if (outputDevice !== defaultOutput) {
+        outputDevice = defaultOutput;
+        nodeAudio.core.CloseOutputStream(outputDevice);
+        nodeAudio.core.OpenOutputStream(outputDevice);
+    }
+}
+
+const startRecording = () => {
+
+    /* If playback is happening, we kill it */
+    if (playback) nodeAudio.core.ClearOutputBuffer();
+
+    recording = true;
+    updateTray("recording", recording);
+}
+
+const stopRecording = () => {
+    recording = false;
+    updateTray("recording", recording);
+
+    /* Send the data to the platform right away */
+    sendMessage({
+        text: false,
+        audio: nodeAudio.utils.mergeChunks(chunks)
+    } as Raw);
+    
+    chunks.length = 0;
+}
+
+export const initAudio = () => {
+    nodeAudio.core.Initialize(backgroundMitt.emit.bind(backgroundMitt));
+    setStreamsId = setInterval(setStreams, 2000); // sense device 
+
+    /* Toggle recording switch with global shortcut */
+    globalShortcut.register('CommandOrControl+R', () => {
+        if (recording) {
+            stopRecording();
+        } else {
+            startRecording();
+        };
+    });
 
 }
 
-// export const playback = (audio: Int16Array) => {
-//     console.log("Playing audio");
-//     // nodeAudio.WriteToOutputStream(audio);
-// }
+export const playback = (audio: Int16Array, source: string) => {
 
-// export const terminateAudio = () => {
-//     console.log("Terminating audio");
-//     // clearInterval(setStreamsId);
-// }
+    /* If existing playback is happening, we kill it */
+    if (playback) nodeAudio.core.ClearOutputBuffer();
+
+    const playbackEl = uid;
+
+    nodeAudio.core.WriteToOutputStream(audio.buffer);
+}
+
+export const terminateAudio = () => {
+    clearInterval(setStreamsId);
+    nodeAudio.core.Terminate();
+}
+
+export const getStreamState = () => {
+    let busy = false;
+    if (playback || recording) {
+        busy = true;
+    }
+    return busy;
+}

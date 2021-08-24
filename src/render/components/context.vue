@@ -2,8 +2,8 @@
 
   <span :class="`context ${modifier}-context`">
 
-    <div v-if="context.img" class="avatar">      
-      <img v-if="context.img === 'crimata'" :src="require('@/render/assets/crimataAvatar.svg')">
+    <div v-if="context.img" class="avatar" @click="clickMethod">      
+      <img v-click="" v-if="context.img === 'crimata'" :src="require('@/render/assets/crimataAvatar.svg')">
       <div v-else>{{ context.img }}</div>
     </div>
 

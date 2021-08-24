@@ -10,7 +10,6 @@ const { post, invoke } = useIpc();
  *
  */
 
-
 export const invokeLogin = async (
     payload: AccountCredentials
 ): Promise<Profile | Error> => (
@@ -27,12 +26,8 @@ export const invokeLogout = async (): Promise<void> => (
  *
  */
 
-export const postAudioChunk = (chunk: ArrayBuffer): void => (
-    post("post-audio-collect", chunk)
-);
-
-export const invokeReturnAudio = async (): Promise<ArrayBuffer[] | Error> => (
-    await invoke("invoke-audio-flush", null)
+export const postPlayback = (payload: string): void => (
+    post('post-playback', payload)
 );
 
 /**
