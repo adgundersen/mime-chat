@@ -21,7 +21,7 @@ interface Init {
 interface Update {
     name: string;
     data: Profile | Message[] | Message | Annotation | string;
-    notifiy: NotifyOptions | false;
+    notify: NotifyOptions | false;
 }
 
 interface NotifyOptions {
