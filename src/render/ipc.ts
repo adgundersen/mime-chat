@@ -26,9 +26,9 @@ export const invokeLogout = async (): Promise<void> => (
  *
  */
 
-export const postPlayback = (payload: string): void => (
-    post('post-playback', payload)
-);
+// export const postPlayback = (audio: Int16Array, uid: string): void => (
+//     post('post-playback', payload)
+// );
 
 /**
  *
@@ -60,7 +60,7 @@ export const postNavBar = (payload: string): void => (
  *
  */
 
-export const postWindowFocus = (payload: { isFocused: boolean }): void => (
+export const postWindowFocus = (payload: boolean): void => (
     post('post-window-focus', payload)
 );
 

@@ -1,5 +1,5 @@
 import { initTray } from '@/tray';
-import createWindow from "@/window";
+import { CreateWindow } from "@/window";
 import initIpcMain from "@/ipc/index";
 import  { accountAuth } from "@/account";
 
@@ -12,7 +12,7 @@ export default async function main() {
     initTray();
 
     /* launch browser window */
-    await createWindow();
+    await CreateWindow();
 
     /* try to authenticate with token */
     accountAuth();

@@ -6,11 +6,11 @@
 "use strict";
 
 import { app, protocol, globalShortcut } from "electron";
-import createWindow from "./window";
-import main from "./main";
+
+import main from "@/main";
+import { CreateWindow, winState } from "@/window";
+import { TerminateAudio } from '@/audio';
 import { backgroundMitt } from '@/composables/useEmitter';
-import { setWindowOpen, getWindowOpen } from './store';
-import { terminateAudio } from './audio';
 
 console.log('Starting Crimata electron app.');
 
@@ -21,37 +21,33 @@ protocol.registerSchemesAsPrivileged([
 
 const isDev = require('electron-is-dev');
 
-// Listen for window creation.
-backgroundMitt.on('window-active', (state: boolean) => {
-    setWindowOpen(state)
-});
-
 /* Start main process on ready */
-app.on("ready", async () => {
+app.on("ready", async () => 
+{
     await main();
-});
+}
+);
 
-app.on("will-quit", () => {
-    terminateAudio();
+app.on("will-quit", () => 
+{
+    TerminateAudio();
     globalShortcut.unregisterAll();
-});
-
-// Must keep to ensure app doesn't quit on close.
-app.on("before-quit", async () => {
-});
-
-// Must keep to ensure app doesn't quit on close.
-app.on("window-all-closed", () => {
-});
+}
+);
 
 // When user clicks app icon (re-open)
-app.on("activate", () => {
-    if (!getWindowOpen()) createWindow();
-});
+app.on("activate", () => 
+{
+    if (!winState.open) CreateWindow();
+}
+);
 
 // Exit cleanly on request from parent process in development mode.
-if (isDev) {
-    process.on("SIGTERM", () => {
+if (isDev) 
+{
+    process.on("SIGTERM", () => 
+    {
         app.quit();
-    });
+    }
+    );
 }

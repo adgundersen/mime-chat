@@ -46,7 +46,7 @@ export default defineComponent({
   setup() {
 
     const onFocus = () => {
-        postWindowFocus({ isFocused: true });
+        postWindowFocus(true);
         postMessage({
           intent: "focus",
           params: { "focus": true },
@@ -56,7 +56,7 @@ export default defineComponent({
     }
 
     const onBlur = () => {
-        postWindowFocus({ isFocused: false });
+        postWindowFocus(false);
         postMessage({
           intent: "focus",
           params: { "focus": false },

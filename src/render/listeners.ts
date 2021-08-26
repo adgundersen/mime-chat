@@ -7,7 +7,8 @@ import {
     setMessages, 
     addMessage, 
     updateMessage, 
-    deleteMessage 
+    deleteMessage,
+    animatePlayback 
 } from "./shared/messages";
 import { setAccount } from "./shared/account";
 import { setProfile } from "./shared/profile"; 
@@ -23,8 +24,11 @@ const INIT_MESSAGES_CHANNEL = "init-messages";
 const ADD_MESSAGE_CHANNEL = "add-message";
 const UPDATE_MESSAGE_CHANNEL = "update-message";
 const DELETE_MESSAGE_CHANNEL = "delete-message";
+
 const CONNECTION_STATUS_CHANNEL = "set-connection-status";
-const RECORDING_STATUS_CHANNEL = "recording-status";
+
+const RECORDING_CHANNEL = "recording";
+const PLAYBACK_CHANNEL = "playback";
 
 export const setAccountListener = new IpcRendererListener({
     channel: SET_ACCOUNT_CHANNEL,
@@ -46,7 +50,6 @@ export const initMessagesListener = new IpcRendererListener({
     listenerCallback: setMessages
 });
 
-
 export const addMessagesListener = new IpcRendererListener({
     channel: ADD_MESSAGE_CHANNEL,
     listenerCallback: addMessage
@@ -67,12 +70,12 @@ export const connectionStatusListener = new IpcRendererListener({
     listenerCallback: setConnectionStatus
 });
 
-export const recordingStatusListener = new IpcRendererListener({
-    channel: RECORDING_STATUS_CHANNEL,
+export const recordingListener = new IpcRendererListener({
+    channel: RECORDING_CHANNEL,
     listenerCallback: setRecording
 });
 
-export const animatePlaybackListener = new IpcRendererListener({
-    channel: PLAYBACK_LISTENER,
+export const playbackListener = new IpcRendererListener({
+    channel: PLAYBACK_CHANNEL,
     listenerCallback: animatePlayback
 });

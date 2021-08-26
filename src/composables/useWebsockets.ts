@@ -8,17 +8,15 @@ const _connectionCheckTimeout = 4000;
 const _reconnectTimeout = 1000;
 let _connectionCheckInterval: ReturnType<typeof setTimeout>;
 
+/* ws-status key:
+ * 0 - onMessage (connected)
+ * 1 - pongMessage (nominal)
+ * 2 - closeMessage (reconnecting)
+ * 3 - pingErrorMessage (connection lost)
+ */
 
-export default function useWebSockets(
-    messageCallback: (message: string) => void,
-    connectionStatusCallback: (status: string) => void,
-    statusOptions?: {
-       openMessage: string;
-       pongMessage: string;
-       closeMessage: string;
-       pingErrorMessage: string;
-    },
-) {
+export default function useWebSockets(emit: (eventName: string | symbol, [...args]: any) => boolean)
+{
 
     let socket: WebSocket;
 
@@ -47,7 +45,7 @@ export default function useWebSockets(
 
             socket.send(JSON.stringify({key: secret}));
 
-            connectionStatusCallback(statusOptions ? statusOptions.openMessage : "Connection Opened");
+            emit("ws-status", 0);
 
             // ping server
             _connectionCheckInterval = setInterval(() => {
@@ -55,7 +53,7 @@ export default function useWebSockets(
                 socket.ping(null, true, (e: Error) => {
                     if (e) {
                         socket.close();
-                        connectionStatusCallback(statusOptions ? statusOptions.pingErrorMessage : "Connection Lost");
+                        emit("ws-status", 3);
                         setTimeout(() => connect(socketUrl, secret), _reconnectTimeout);
                     }
                 });
@@ -66,11 +64,11 @@ export default function useWebSockets(
 
         socket.on("message", (event: WebSocket.MessageEvent) => {
             console.log("message received", event);
-            messageCallback(event.toString())
+            emit("ws-message", event.toString());
         });
 
         socket.on("close", (code: number, reason: string) => {
-            connectionStatusCallback(statusOptions ? statusOptions.closeMessage : "Connection Closed");
+            emit("ws-status", 2);
             clearInterval(_connectionCheckInterval);
             if (code !== 1000 || reason !== 'session-logout') {
                 setTimeout(() => {
@@ -80,7 +78,7 @@ export default function useWebSockets(
 
         });
 
-        socket.on("pong", () => connectionStatusCallback(statusOptions ? statusOptions.pongMessage : "Pong"));
+        socket.on("pong", () => emit("ws-status", 1));
 
         socket.on('error', () => {});
 

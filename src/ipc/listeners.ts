@@ -1,7 +1,6 @@
+import { sendMessage } from '@/io';
 import { playback } from "@/audio";
-import { onNavBar } from "@/window";
-import { sendMessage } from '@/session';
-import { setWindowFocus } from '@/store';
+import { winState, onNavBar } from "@/window";
 import { updateAppState } from "@/account";
 import { IpcListener } from "@/composables/useIpcMain"
 
@@ -26,12 +25,12 @@ export const navBarListener = new IpcListener({
     listenerCallback: onNavBar
 });
 
-export const windowFocusListener = new IpcListener<FocusPayload>({
+export const windowFocusListener = new IpcListener<boolean>({
     channel: POST_WINDOW_FOCUS,
-    listenerCallback: ({ isFocused }) => setWindowFocus(isFocused)
+    listenerCallback: (state) => winState.focus = state
 });
 
-export const playbackListener = new IpcListener({
-    channel: PLAYBACK_CHANNEL,
-    listenerCallback: playback
-});
+// export const playbackListener = new IpcListener({
+//     channel: PLAYBACK_CHANNEL,
+//     listenerCallback: playback
+// });

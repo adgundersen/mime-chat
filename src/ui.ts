@@ -7,7 +7,7 @@ class Profile implements Profile
     photo = "";
 }
 
-export default class UIState 
+export default class UI
 {
     profile: Profile;
     messages: Message[];

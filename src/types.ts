@@ -21,6 +21,13 @@ interface Init {
 interface Update {
     name: string;
     data: Profile | Message[] | Message | Annotation | string;
+    notifiy: NotifyOptions | false;
+}
+
+interface NotifyOptions {
+    title: string;
+    subtitle: string;
+    body: string;
 }
 
 /**
@@ -72,6 +79,11 @@ interface PlatformRequest {
 }
 
 interface WindowState {
+    open: boolean;
+    focus: boolean;
+}
+
+interface WindowPosition {
     width: number;
     height: number;
     x: number | null;
@@ -87,6 +99,10 @@ interface Profile {
 interface AccountCredentials {
     email: string;
     password: string;
+}
+
+interface FocusPayload {
+    isFocused: boolean;
 }
 
 /*
@@ -123,9 +139,5 @@ interface IPCListeners {
 interface IpcRendererEvent<T> {
   channel: string;
   payload: T | null;
-}
-
-interface FocusPayload {
-    isFocused: boolean;
 }
 

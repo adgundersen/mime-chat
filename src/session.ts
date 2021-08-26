@@ -1,112 +1,97 @@
 import { Notification } from 'electron';
 
-import UIState from "@/uiState";
-import { config } from "@/config";
-import { updateTray } from "@/tray";
-import { getWindowFocus, getWindowOpen } from '@/store';
-import useWebsockets from "@/composables/useWebsockets";
+import UIState from "@/ui";
+import { winState } from "@/window";
+import { ConnectToPlatform, DisconnectFromPlatform } from "@/io";
 import { backgroundMitt, ipcEmit } from "@/composables/useEmitter";
-import { initAudio, terminateAudio, playback, getStreamState } from "@/audio";
+import { InitAudio, TerminateAudio, playback, streamState } from "@/audio";
+
+let processContentId: ReturnType<typeof setInterval>;
 
 const contentQueue: Update[] = [];
 
 const uiState = new UIState();
 
-const onMessageCallback = async (payload: string) => 
+backgroundMitt.on("ws-message", (payload: string) => 
 {
     const message = JSON.parse(payload) as ClientProtocol;
 
-    if (message.header == "init") {
-        uiState.set(message.body as Init);
-        return;
-    }
-
-    if (content) 
+    if (message.header == "init") 
     {
-        contentQueue.push(message.body)
-    } 
+        uiState.set(message.body as Init);
+    }
     else
     {
-        uiState.update(message.body as Update);
+        const update = message.body as Update;
+
+        if (update.notify)
+        {
+            contentQueue.push(update);
+        }
+        else
+        {
+            uiState.update(update);
+        }
     }
 }
-
-const statusOptions = { openMessage: 'Connected',
-                        pongMessage: 'Nominal',
-                        closeMessage: 'Reconnecting',
-                        pingErrorMessage: 'Connection Lost' };
-
-const connectionStatusCallback = (status: string) => 
-{
-    /* Simplify connectionStatus for tray state */
-    let connectionStatusSimple = false;
-    if (status == statusOptions.pingErrorMessage || statusOptions.closeMessage)
-    {
-        connectionStatusSimple = true;
-    }
-
-    updateTray("disconnect", connectionStatusSimple);
-
-    ipcEmit('set-connection-status', status);
-}
-
-const { connect, send, close } = useWebsockets(onMessageCallback, 
-    connectionStatusCallback, statusOptions);
-
-export function sendMessage(message: Raw | Request): void 
-{
-    send(message);
-}
-
-let processContentId: ReturnType<typeof setTimeout>;
+);
 
 /* launch a new session (the main process for authenticated users) */
-export function launchSession(platformKey: string) 
+function LaunchSession(platformKey: string) 
 {
     /* connect to the platform */
-    connect(config.PLATFORM_URL, platformKey);
+    ConnectToPlatform(platformKey);
 
-    initAudio();
+    InitAudio();
 
+    /* Process new content every 100ms */
     processContentId = setInterval(() => 
     {
-        if (getStreamState()) 
+        if (!streamState.rec || !streamState.pb)
         {
             if (contentQueue.length > 0)
             {
                 const update = contentQueue.shift() as Update;
 
-                /* Update the UI */
                 uiState.update(update);
 
-                /* Spawn notification if window not in focus */
-                if (!getWindowFocus())
+                if (!winState.focus)
                 {
-                    new Notification({
-                        title: "New Message",
-                        subtitle: data.context.text,
-                        body: data.content[0].text
-                    }).show();
+                    new Notification(update.notify as NotifyOptions).show();
                 }
 
-                /* Play audio if audio */
-                if (update.data.content[-1].audio)
+                let uid: string;
+                let content: Content[];
+
+                if (update.name == "add")
                 {
-                    playback(message.audio, message.uid);
+                    const message = update.data as Message;
+                    content = message.content;
+                    uid = message.uid;
                 }
+                else
+                {
+                    const annotation = update.data as Annotation;
+                    content = annotation.data as Content[];
+                    uid = annotation.uid;
+                }
+
+                const audio = content[-1].audio;
+                if (audio) playback(audio, uid);
             }
         }
     }, 100);
 }
 
-export function endSession() 
+function EndSession()
 {
-    terminateAudio();
+    TerminateAudio();
 
-    close(1000, 'session-logout');
+    DisconnectFromPlatform(1000, 'session-logout');
 
     clearInterval(processContentId)
 
     uiState.reset();
 }
 
+export { LaunchSession, EndSession };

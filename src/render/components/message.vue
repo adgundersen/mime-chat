@@ -28,14 +28,20 @@
  export default defineComponent({
   name: "Message",
 
-  props: ["modifier", "content", "context", "seen", "uid"],
+  props: ["modifier", "content", "context", "seen", "uid", "playback"],
 
   components: {
     Bubble,
     Context
   },
 
-  setup() {
+  setup(props) {
+
+    watch(props.playback, (val, _oldval) =>
+    {
+      boxShadow = val/200;
+    }
+    );
 
     onMounted(() => {
 
