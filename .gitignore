@@ -1,5 +1,5 @@
 .DS_Store
-node_modules
+/node_modules
 /dist
 /crate/target/*
 /.log
@@ -17,9 +17,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Yarn cache
-/.yarn
-
 # Editor directories and files
 .idea
 .vscode
@@ -31,10 +28,3 @@ pnpm-debug.log*
 
 #Electron-builder output
 /dist_electron
-
-#Electron-builder config
-electron-builder.yml
-
-#Window and session states
-session.json
-window.json

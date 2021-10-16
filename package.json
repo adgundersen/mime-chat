@@ -1,103 +1,24 @@
 {
   "name": "Crimata",
   "productName": "crimata-messenger",
-  "version": "1.0.0-beta.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Cross-platform messenger application built with electron, vue3, and TS.",
+  "description": "Cross-platform messenger app (Electron, Vue3, and TS)",
   "author": {
     "name": "Andrew Gundersen"
   },
+  "main": "src/main.js",
   "scripts": {
-    "build": "vue-cli-service electron:build",
-    "dev": "vue-cli-service electron:serve"
+    "start": "electron ."
   },
-  "main": "background.js",
   "dependencies": {
     "@crimata/nodeaudio": "^0.0.0",
-    "@types/animejs": "^3.1.2",
-    "@types/bindings": "^1.3.0",
-    "@types/dom-mediacapture-record": "^1.0.7",
-    "@types/node": "^14.14.25",
-    "@types/uuid": "^8.3.0",
-    "@types/ws": "^7.2.7",
-    "animejs": "^3.2.0",
     "axios": "^0.21.1",
-    "core-js": "^3.6.5",
-    "electron-is-dev": "^2.0.0",
+    "base64-arraybuffer": "^1.0.1",
     "electron-store": "^8.0.0",
-    "electron-updater": "^4.3.8",
-    "fft.js": "^4.0.4",
-    "mitt": "^2.1.0",
-    "node-gyp": "^8.2.0",
-    "update-electron-app": "^2.0.1",
-    "vue": "^3.0.0-0",
-    "vue-router": "^4.0.0-0",
-    "vuex": "^4.0.0-0",
     "ws": "^7.3.1"
   },
   "devDependencies": {
-    "@types/axios": "^0.14.0",
-    "@types/electron-devtools-installer": "^2.2.0",
-    "@types/jest": "^24.0.19",
-    "@typescript-eslint/eslint-plugin": "^2.33.0",
-    "@typescript-eslint/parser": "^2.33.0",
-    "@vue/cli-plugin-babel": "~4.5.0",
-    "@vue/cli-plugin-eslint": "~4.5.0",
-    "@vue/cli-plugin-router": "~4.5.0",
-    "@vue/cli-plugin-typescript": "~4.5.0",
-    "@vue/cli-plugin-unit-jest": "~4.5.0",
-    "@vue/cli-plugin-vuex": "~4.5.0",
-    "@vue/cli-service": "~4.5.0",
-    "@vue/compiler-sfc": "^3.0.0-0",
-    "@vue/eslint-config-typescript": "^5.0.2",
-    "@vue/test-utils": "^2.0.0-0",
-    "@wasm-tool/wasm-pack-plugin": "^1.3.1",
-    "electron": "11.4.10",
-    "electron-devtools-installer": "^3.1.0",
-    "electron-log": "^4.3.4",
-    "eslint": "^6.7.2",
-    "eslint-plugin-vue": "^7.0.0-0",
-    "lint-staged": "^9.5.0",
-    "node-sass": "^4.12.0",
-    "optimize-wasm-webpack-plugin": "^1.0.12",
-    "sass-loader": "^8.0.2",
-    "spectron": "11.0.0",
-    "typescript": "~3.9.3",
-    "vue-cli-plugin-electron-builder": "~2.0.0-rc.6",
-    "vue-jest": "^5.0.0-0",
-    "webpack-node-externals": "^3.0.0"
-  },
-  "gitHooks": {
-    "pre-commit": "lint-staged"
-  },
-  "lint-staged": {
-    "*.{js,jsx,vue,ts,tsx}": [
-      "vue-cli-service lint",
-      "git add"
-    ]
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://gitlab.com/crimata/electron.git",
-    "release": "latest"
-  },
-  "vue": {
-    "lintOnSave": false,
-    "pluginOptions": {
-      "electronBuilder": {
-        "mainProcessFile": "./src/init.ts",
-        "rendererProcessFile": "./src/render/main.ts",
-        "preload": "./src/render/preload.ts",
-        "builderOptions": {
-          "appId": "com.crimata.ElectronUpdaterApp",
-          "artifactName": "${productName}-${version}.${ext}",
-          "publish": {
-            "provider": "generic",
-            "url": "https://gitlab.com/api/v4/projects/25637892/jobs/artifacts/main/raw/dist_electron?job=build"
-          }
-        }
-      }
-    }
-  },
-  "packageManager": "yarn@1.22.11"
+    "electron": "^13.2.3"
+  }
 }
