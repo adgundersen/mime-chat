@@ -12,16 +12,6 @@ const Message =
 
     setup(props)
     {
-        Vue.onMounted(() => {
-
-            const messengerEl = document.getElementById("messenger");
-
-            if (messengerEl) {
-                messengerEl.dispatchEvent(new CustomEvent('adjust-scroll'));
-            }
-
-        });
-
         return { calcChild };
     },
 

@@ -5,6 +5,10 @@ const { postLogin } = require("./api");
 const { ipcEmit } = require("./utils/emitter");
 const { launchSession, endSession } = require("./session");
 
+// store.set("account", "smith12@gmail.com");
+store.set("account", "gundersena@crimata.com");
+// store.delete("account");
+
 async function login(_e, email, password) 
 {
     const res = await postLogin(email, password);

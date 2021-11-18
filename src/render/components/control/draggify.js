@@ -95,7 +95,6 @@ function draggify(elementId, margin) {
     const onMouseUp = (e) => {
       e.preventDefault();
 
-      console.log("onMouseUp");
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
 

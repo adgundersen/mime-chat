@@ -13,12 +13,15 @@ let processContentId;
 
 backgroundMitt.on("ws-message", (message) => 
 {
-    console.log(message)
     if (message.hasOwnProperty("ui"))
     {
-        console.log("INITING UI")
         ui = message.ui;
         ipcEmit("ui-init", ui);
+    }
+    else if (message.hasOwnProperty("person"))
+    {
+        ui.person = message.person;
+        ipcEmit("ui-update", message);
     }
     else
     {
@@ -33,20 +36,20 @@ function handleMessage()
         const message = updateQueue.shift();
         if (message)
         {
-            let index = ui.findIndex(m => m.id === message.id);
+            let index = ui.messages.findIndex(m => m.id === message.id);
 
             if (index >= 0)
             {
-                ui[index] = message;
+                ui.messages[index] = message;
             }
             else
             {
-                ui.push(message)
+                ui.messages.push(message)
             }
 
             if (message.modifier === "ai" && !store.get("focus"))
             {
-                new Notification({title: message.context, body: message.content}).show();
+                new Notification({title: message.context, body: message.content[message.content.length - 1]}).show();
             }
 
             if (message.audio) playback(message.audio, message.id);

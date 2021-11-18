@@ -9,7 +9,6 @@ const WS =
 
             window.mainApi.on("ws-status", (val) => {
                 status.value = val;
-                console.log(status.value);
             });
 
         }); 

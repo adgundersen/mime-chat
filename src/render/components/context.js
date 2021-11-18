@@ -21,7 +21,7 @@ const Context =
         <span :class="'context ' + modifier + '-context'">
 
             <div 
-                v-if="avatar != 'False'"
+                v-show="avatar"
                 class="context-avatar"
                 :class="{ audio: playback }"
             >      

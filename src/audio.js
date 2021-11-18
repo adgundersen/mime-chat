@@ -85,8 +85,13 @@ function playback(base64String, id)
 function terminateAudio()
 {
     globalShortcut.unregisterAll();
-    clearInterval(setStreamsId);
-    nodeAudio.core.Terminate();
+
+    /* Only terminate PA if initialized */
+    if (setStreamsId)
+    {
+        clearInterval(setStreamsId);
+        nodeAudio.core.Terminate();
+    }
 }
 
 function setRecordingStatus(status)

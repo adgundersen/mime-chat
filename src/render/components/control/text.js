@@ -47,7 +47,7 @@ function useText(elementId, left, typing)
             if (e.key === "Enter" && el.value)
             {
                 window.mainApi.send("message", { 
-                    text: el.value, audio: false });
+                    text: el.value, audio: null });
                 show.value = false;
             }
         });
@@ -56,7 +56,7 @@ function useText(elementId, left, typing)
 
     Vue.watch(left, calcSide);
 
-    Vue.watch(show, (c, p_) => {
+    Vue.watch(show, (c, _p) => {
         if (c) { 
             el.focus();
         } else { 
