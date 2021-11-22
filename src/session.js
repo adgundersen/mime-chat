@@ -52,9 +52,9 @@ function handleMessage()
                 new Notification({title: message.context, body: message.content[message.content.length - 1]}).show();
             }
 
-            if (message.audio) playback(message.audio, message.id);
-
             ipcEmit("ui-update", message);
+
+            if (message.audio) playback(message.audio, message.id);
         }
     }
 }

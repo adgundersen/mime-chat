@@ -12,6 +12,8 @@ let outputDevice;
 let setWriteId;
 let setStreamsId;
 
+let autoStopId; /* keep track of recording time */
+
 let playbackId; /* UID of the message being played */
 
 const streamState = { rec: false, pb: false };
@@ -24,7 +26,7 @@ backgroundMitt.on("data", (int16Arr) => {
 
 backgroundMitt.on("write", (int16Arr) => {
     clearTimeout(setWriteId);
-    setWriteId = setTimeout(() => setPlaybackStatus(false), 500);
+    setWriteId = setTimeout(setPlaybackStatus.prototype.bind(null, false), 500);
 });
 
 function setStreams() 
@@ -47,8 +49,21 @@ function setStreams()
     }
 }
 
+function startRecording()
+{
+    setRecordingStatus(true);
+
+    /* 15s recording time limit */
+    autoStopId = setTimeout(stopRecording, 15000);
+}
+
 function stopRecording()
 {
+    if (autoStopId)
+    {
+        clearTimeout(autoStopId);
+    }
+
     setRecordingStatus(false);
 
     sendMessage({
@@ -65,7 +80,7 @@ function initAudio()
     setStreamsId = setInterval(setStreams, 2000);
 
     const res = globalShortcut.register('CommandOrControl+Return', () => {
-        streamState.rec ? stopRecording() : setRecordingStatus(true);
+        streamState.rec ? stopRecording() : startRecording();
     });
 
     if (!res) throw new Error("Failed to register recording shortcut");
@@ -103,6 +118,8 @@ function setRecordingStatus(status)
 
 function setPlaybackStatus(status)
 {
+    console.log("Setting playback status: ", status);
+
     streamState.pb = status;
     ipcEmit("playback", playbackId, status);
     updateTray("playback", status);

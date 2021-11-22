@@ -1,14 +1,10 @@
-const EventEmitter = require('events');
+const EventEmitter = require("events");
 
-class BackgroundMitt extends EventEmitter { }
-const backgroundMitt = new BackgroundMitt();
+const backgroundMitt = new EventEmitter();
 
-const ipcEmit = (channel, payload) => 
+const ipcEmit = (channel, ...args) => 
 {
-    backgroundMitt.emit('ipc-renderer', {
-        channel,
-        payload
-    });
+    backgroundMitt.emit("ipc-renderer", channel, ...args);
 };
 
 module.exports.backgroundMitt = backgroundMitt;
