@@ -65,7 +65,10 @@ function createWin()
         backgroundMitt.removeAllListeners("ipc-renderer");
 
         backgroundMitt.on("ipc-renderer", (channel, ...args) => {
-            win.webContents.send(channel, ...args);    
+            if (win) 
+            {
+                win.webContents.send(channel, ...args);    
+            }
         });
 
         win.webContents.send("set-account", store.get("account"));
