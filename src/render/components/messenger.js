@@ -76,3 +76,14 @@ const Messenger = {
 }
 
 export default Messenger;
+
+// {
+//     modifier: "ai",
+//     content: [
+//         "This is test 2\r\n"
+//     ],
+//     context: "Email from adgundersen@gmail.com",
+//     avatar: "./assets/mailAvatar.svg",
+//     audio: null,
+//     id: 0
+// }

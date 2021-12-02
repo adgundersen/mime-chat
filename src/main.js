@@ -1,4 +1,4 @@
-const { app, protocol, ipcMain } = require("electron");
+const { app, protocol, ipcMain, nativeTheme } = require("electron");
 
 const store = require("./utils/store");
 
@@ -7,6 +7,9 @@ const { postLogin } = require("./api");
 const { createWin } = require("./window");
 const { initAccount } = require("./account"); 
 const { terminateAudio } = require("./audio");
+
+// Assert a light theme
+nativeTheme.themeSource = "light";
 
 app.on("ready", () =>
 {

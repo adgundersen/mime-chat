@@ -39,7 +39,7 @@ function createWin()
         x:               pos.x,
         y:               pos.y,
         resizable:       true,
-        backgroundColor: '#EBEBEB',
+        backgroundColor: "#EBEBEB",
         frame:           false,
         minWidth:        350,
         minHeight:       500,
@@ -76,5 +76,6 @@ function createWin()
 }
 
 ipcMain.on("nav-bar", onNavBar);
+ipcMain.on("create-win", createWin);
 
 exports.createWin = createWin;
