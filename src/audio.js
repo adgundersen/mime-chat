@@ -1,9 +1,9 @@
 const nodeAudio = require("@crimata/nodeaudio");
-const { encode, decode } = require("base64-arraybuffer");
 const { globalShortcut, ipcMain } = require("electron");
 
 const { sendMessage } = require("./io");
 const { updateTray } = require("./tray");
+const { encode, decode } = require("./codec");
 const { backgroundMitt, ipcEmit } = require("./utils/emitter");
 
 let inputDevice;
@@ -67,8 +67,9 @@ function stopRecording()
     setRecordingStatus(false);
 
     sendMessage({
-        text: false,
-        audio: encode(nodeAudio.utils.mergeChunks(chunks).buffer)
+        category: "audio/L16",
+        text: null,
+        blob: encode(nodeAudio.utils.mergeChunks(chunks).buffer)
     });
     
     chunks.length = 0;
@@ -129,3 +130,8 @@ exports.initAudio = initAudio;
 exports.terminateAudio = terminateAudio;
 exports.playback = playback;
 exports.streamState = streamState;
+
+
+// setWriteId = setTimeout(() => {
+//     setPlaybackStatus(false);
+// }, 500);

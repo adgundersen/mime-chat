@@ -7,78 +7,91 @@ const { initAudio, terminateAudio, playback, streamState } = require("./audio");
 
 let ui; /* wait to receive ui from the platform */
 
-const updateQueue = [];
+const messageQueue = [];
 
 let processContentId;
 
-backgroundMitt.on("ws-message", (message) => 
-{
-    if (message.hasOwnProperty("ui"))
-    {
-        ui = message.ui;
-        ipcEmit("ui-init", ui);
-    }
-    else if (message.hasOwnProperty("person"))
-    {
-        ui.person = message.person;
-        ipcEmit("ui-update", message);
-    }
-    else
-    {
-        updateQueue.push(message);
-    }
-});
+/* Possible messages:
+ *    - New UI (set ui)
+ *    - New message (add message to ui.messages)
+ *    - New content (add content to existing message)
+ *    - Update person
+ */
+backgroundMitt.on("message", (message) => messageQueue.push(message));
 
-function handleMessage()
+function handleMessageQueue()
 {
-    if (!streamState.pb && !streamState.rec) /* if user is not "busy" */
+    if (!streamState.pb && !streamState.rec)
     {
-        const message = updateQueue.shift();
-        if (message)
+        const update = messageQueue.shift();
+
+        if (update)
         {
-            let index = ui.messages.findIndex(m => m.id === message.id);
+            console.log("Handling UI Update:", update);
 
-            if (index >= 0)
+            if (update.person)
             {
-                ui.messages[index] = message;
+                ui = update;
+            }
+            else if (update.name)
+            {
+                ui.person = update;
+            }
+            else if (update.content)
+            {
+                ui.messages.push(update); 
             }
             else
             {
-                ui.messages.push(message)
+                ui.messages[ui.messages.length - 1].content.push(update); 
             }
 
-            if (message.modifier === "ai" && !store.get("focus"))
-            {
-                new Notification({title: message.context, body: message.content[message.content.length - 1]}).show();
-            }
+            ipcEmit("message", update);
 
-            ipcEmit("ui-update", message);
-
-            if (message.audio) playback(message.audio, message.id);
+            // notify();
         }
     }
+}
+
+
+function notify()
+{
+    const message = ui.messages[ui.messages.length - 1];
+
+    const content = message.content[message.content.length -1];
+
+    new Notification(
+    {
+        title: message.context, 
+        body: content.text
+    }
+    ).show();
+
+    if (content.category == "audio/L16") playback(content.blob, message.id);
 }
 
 function launchSession(account)
 {
     connectToPlatform(account);
-    initAudio();
-    processContentId = setInterval(handleMessage, 100);
+    // initAudio();
+    processContentId = setInterval(handleMessageQueue, 100);
 }
 
 function endSession()
 {
     clearInterval(processContentId);
-    terminateAudio();
+    // terminateAudio();
     disconnectFromPlatform();
     ui = null;
 }
 
 ipcMain.on("messenger", () => {
     if (ui) {
-        ipcEmit("ui-init", ui);
+        ipcEmit("message", ui);
     }
 });
 
 exports.launchSession = launchSession;
 exports.endSession = endSession;
+
+// ui.messages[ui.messages.findIndex(m => m.id === message.id)].content.push(message);

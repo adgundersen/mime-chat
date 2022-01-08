@@ -1,7 +1,6 @@
 import Splash from "./splash.js";
 import Messenger from "./messenger.js";
 import Login from "./login.js";
-import Header from "./header.js";
 
 const account = Vue.ref(null);
 
@@ -10,8 +9,7 @@ const App =
     components: {
         Splash,
         Messenger,
-        Login,
-        Header
+        Login
     },
 
     setup()
@@ -22,7 +20,7 @@ const App =
     template: `
         <main id="app" v-if="account !== null">
 
-            <Header />
+            <button id="header-titlebar" />
 
             <Messenger v-if="account"/>
             <Login v-else />

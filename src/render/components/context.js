@@ -1,7 +1,7 @@
 
 const Context = 
 {
-    props: ["modifier", "context", "avatar", "audio", "id"],
+    props: ["modifier", "context", "avatar", "id"],
 
     setup(props) {
         const playback = Vue.ref(false);
@@ -9,7 +9,6 @@ const Context =
         Vue.onMounted(() => {
             window.mainApi.on("playback", (id, status) => {
                 if (id === props.id) {
-                    console.log(id, status);
                     playback.value = status;
                 }
             });
@@ -25,10 +24,10 @@ const Context =
                 v-show="avatar"
                 class="context-avatar"
                 :class="{ audio: playback }"
-            >      
+            >    
 
-                <img :src="avatar">
-                
+                <img :src="'data:image/png;base64,' + avatar" />
+
             </div>
 
             {{ context }}

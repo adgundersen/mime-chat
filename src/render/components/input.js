@@ -53,5 +53,3 @@ function getInitials(name)
 }
 
 export default Input;
-
-

@@ -8,7 +8,7 @@ const Message =
         Context
     },
 
-    props: ["modifier", "content", "context", "avatar", "audio", "id"],
+    props: ["modifier", "content", "context", "avatar", "id"],
 
     setup(props)
     {
@@ -19,9 +19,11 @@ const Message =
         <div :id="id" :class="'message ' + modifier + '-message'">
 
             <Bubble
-                v-for="(text, index) in content"
+                v-for="(c, index) in content"
+                :category="c.category"
+                :text="c.text"
+                :blob="c.blob"
                 :modifier="modifier"
-                :text="text"
                 :child="calcChild(index, content.length)"
             />
 
@@ -29,7 +31,6 @@ const Message =
                 :modifier="modifier"
                 :context="context"
                 :avatar="avatar"
-                :audio="audio"
                 :id="id"
             />
 
