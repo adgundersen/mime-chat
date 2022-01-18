@@ -4,15 +4,23 @@ const Settings =
     setup() {
         const active = Vue.ref(false);
 
-        window.addEventListener("keydown", (e) => {
-            console.log("toggle settings");
-        })
+        function hideSettings(e) {
+            if (e.key == "Escape") {
+                active.value = false;
+                window.removeEventListener("keydown", hideSettings);
+            }
+        }
+
+        function showSettings() {
+            active.value = true;
+            window.addEventListener("keydown", hideSettings);
+        }
 
         const logout = async () => {
             await window.mainApi.send("logout");
         }
 
-      return { active, logout };
+      return { showSettings, active, logout };
     },
 
     template: `
@@ -22,7 +30,11 @@ const Settings =
                 Logout
             </button>
 
-        </div>`
+        </div>
+
+        <button v-else class="settings-icon" @click="showSettings">
+            <img src="./assets/settingsIcon.svg">
+        </button>`
 }
 
 export default Settings;

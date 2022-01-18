@@ -20,15 +20,10 @@ const Context =
     template: `
         <span :class="'context ' + modifier + '-context'">
 
-            <div 
-                v-show="avatar"
-                class="context-avatar"
+            <img v-show="avatar" class="context-avatar" 
                 :class="{ audio: playback }"
-            >    
-
-                <img :src="'data:image/png;base64,' + avatar" />
-
-            </div>
+                :src="'data:image/png;base64,' + avatar" 
+            />
 
             {{ context }}
 

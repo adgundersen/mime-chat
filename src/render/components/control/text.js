@@ -35,7 +35,7 @@ function useText(elementId, left, typing)
 
         window.addEventListener("keydown", (e) => {
 
-            if (!show.value && !metaKeys.includes(e.key))
+            if (!show.value && !metaKeys.includes(e.key) && !e.ctrlKey)
             {
                 show.value = true;
             }
@@ -47,7 +47,7 @@ function useText(elementId, left, typing)
             if (e.key === "Enter" && el.value)
             {
                 window.mainApi.send("message", { 
-                    category: "text/plain", 
+                    category: "text", 
                     text: el.value,
                     blob: null
                 });

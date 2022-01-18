@@ -4,7 +4,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 const validFromMainChannels = [
     "set-account", 
-    "message", 
+    "update", 
     "ws-status",
     "record",
     "playback"
@@ -16,7 +16,8 @@ const validToMain = [
     "login",
     "logout",
     "encode",
-    "decode"
+    "decode",
+    "nav-bar"
 ]
 
 ipcRenderer.setMaxListeners(250);

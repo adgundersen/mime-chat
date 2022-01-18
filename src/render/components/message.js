@@ -22,6 +22,7 @@ const Message =
                 v-for="(c, index) in content"
                 :category="c.category"
                 :text="c.text"
+                :html="c.html"
                 :blob="c.blob"
                 :modifier="modifier"
                 :child="calcChild(index, content.length)"

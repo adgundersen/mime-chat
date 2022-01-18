@@ -67,7 +67,7 @@ function stopRecording()
     setRecordingStatus(false);
 
     sendMessage({
-        category: "audio/L16",
+        category: "audio",
         text: null,
         blob: encode(nodeAudio.utils.mergeChunks(chunks).buffer)
     });

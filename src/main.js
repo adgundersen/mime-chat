@@ -8,6 +8,8 @@ const { createWin } = require("./window");
 const { initAccount } = require("./account"); 
 const { terminateAudio } = require("./audio");
 
+app.commandLine.appendSwitch("enable-transparent-visuals");
+
 // Assert a light theme
 nativeTheme.themeSource = "light";
 
@@ -20,7 +22,7 @@ app.on("ready", () =>
     initAccount();
 });
 
-// app.on("will-quit", terminateAudio);
+app.on("will-quit", terminateAudio);
 
 // When user clicks app icon (re-open)
 app.on("activate", createWin);
