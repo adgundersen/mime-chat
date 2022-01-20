@@ -4,7 +4,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 const validFromMainChannels = [
     "set-account", 
-    "update", 
+    "message", 
     "ws-status",
     "record",
     "playback"

@@ -9,7 +9,7 @@ const Bubble =
         }
 
         Vue.onMounted(() => {
-            document.dispatchEvent(new CustomEvent("scroll"));
+            document.getElementById("messenger").dispatchEvent(new CustomEvent('adjust-scroll'));
         });
 
         return { getUrl };

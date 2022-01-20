@@ -7,11 +7,13 @@ const initScroll = (elementId) => {
 }
 
 const isBottom = () => {
-  return el.scrollHeight - el.clientHeight <= el.scrollTop + 1;
+  if (el) {
+    return el.scrollHeight - el.clientHeight <= el.scrollTop + 1;
+  }
 }
 
 const adjustScroll = () => {
-  if (isBottom()) {
+  if (el) {
     el.scrollTo({
       top: el.scrollHeight - el.clientHeight,
       behavior: 'smooth'
