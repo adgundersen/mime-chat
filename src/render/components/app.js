@@ -38,6 +38,3 @@ window.mainApi.on("set-account", (account_) => {
 
 export default App;
 export { account };
-
-// Is called when window is about to close or reload
-window.onbeforeunload = () => console.log("beforeUnload");

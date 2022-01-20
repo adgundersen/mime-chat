@@ -35,14 +35,14 @@ function handleUpdateQueue()
 function launchSession(account)
 {
     connectToPlatform(account);
-    initAudio();
-    processContentId = setInterval(handleMessageQueue, 100);
+    // initAudio();
+    processContentId = setInterval(handleUpdateQueue, 100);
 }
 
 function endSession()
 {
     clearInterval(processContentId);
-    terminateAudio();
+    // terminateAudio();
     disconnectFromPlatform();
 }
 
