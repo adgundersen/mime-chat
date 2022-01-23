@@ -18,6 +18,8 @@ const Bubble =
     template: `
         <div :class="'bubble ' + modifier + '-bubble ' + modifier +'-'+ child">
 
+            <small class="bubble-notify" v-if="modifier=='ai'"></small>
+
             <p v-if="category=='text'">{{ text }}</p>
 
             <p v-else-if="category=='audio'">{{ text }}</p>

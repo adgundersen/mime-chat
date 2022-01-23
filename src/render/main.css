@@ -410,6 +410,18 @@ html, body {
   margin-bottom: 6px;
 }
 
+.message-session {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "SF Compact Display";
+  font-size: 12px;
+  font-weight: bold;
+  color: #9B9B9B;
+  margin-bottom: 18px;
+}
+
 .client-message {
   align-items: flex-end;
 }
@@ -425,6 +437,29 @@ html, body {
   font-size: 14px;
   border-radius: 18px;
   margin-bottom: 4px;
+}
+
+.bubble-notify {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #58D9FF;
+  top: -5px;
+  left: -5px;
+  border: 2px solid #EBEBEB;
+  transform: scale(0);
+  animation-name: bubble-notify-anim;
+  animation-duration: 5s;
+}
+
+@keyframes bubble-notify-anim {
+  0%, 90% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
 }
 
 .ai-bubble {

@@ -8,7 +8,7 @@ const Message =
         Context
     },
 
-    props: ["modifier", "content", "context", "avatar", "id"],
+    props: ["modifier", "content", "context", "avatar", "id", "seen"],
 
     setup(props)
     {
@@ -17,6 +17,10 @@ const Message =
 
     template: `
         <div :id="id" :class="'message ' + modifier + '-message'">
+
+            <div class="message-session" v-if="context=='Crimata AI'">
+                New Session
+            </div>
 
             <Bubble
                 v-for="(c, index) in content"
