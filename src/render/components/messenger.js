@@ -37,9 +37,17 @@ const Messenger = {
                 {
                     messages.value.push(update);
                 }
-                else
+                else if (typeof update == Array)
                 {
-                    messages.value[messages.value.length - 1].content.push(update);
+                    messages.value.push(...update);
+                }
+                else if (update.category)
+                {
+                    search(update.message).content.push(update);
+                }
+                else if (update.context)
+                {
+                    search(update.message).context = update.context;
                 }
 
             });
@@ -51,6 +59,8 @@ const Messenger = {
         Vue.onUnmounted(() => {
             messages.value = [];
         });
+
+        const search = (id) => messages.value.find(m => m.id == id);
 
         return { person, messages, onDrop };
     },

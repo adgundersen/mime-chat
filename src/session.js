@@ -26,6 +26,8 @@ function handleMessageQueue()
     {
         const update = messageQueue.shift();
 
+        console.log(update);
+
         if (update)
         {
             if (update.person)
@@ -40,19 +42,29 @@ function handleMessageQueue()
             {
                 ui.messages.push(update);
             }
+            else if (typeof update == Array)
+            {
+                ui.messages.push(...update);
+            }
             else if (update.category)
             {
-                ui.messages[ui.messages.length - 1].content.push(update);
+                search(update.message).content.push(update);
             }
-            else
+            else if (update.title)
             {
                 new Notification(update).show(); return;
+            }
+            else if (update.context)
+            {
+                search(update.message).context = update.context;
             }
 
             ipcEmit("message", update);
         }
     }
 }
+
+const search = (id) => ui.messages.find(m => m.id == id);
 
 function launchSession(account)
 {
