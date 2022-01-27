@@ -33,13 +33,9 @@ const Messenger = {
                 {
                     person.value = update;
                 }
-                else if (update.content)
+                else if (update.modifier)
                 {
                     messages.value.push(update);
-                }
-                else if (typeof update == Array)
-                {
-                    messages.value.push(...update);
                 }
                 else if (update.category)
                 {

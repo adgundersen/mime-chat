@@ -46,11 +46,17 @@ function useText(elementId, left, typing)
 
             if (e.key === "Enter" && el.value)
             {
+                if (el.value.length >= 250) {
+                    alert("250 character limit")
+                    return;
+                }
+
                 window.mainApi.send("message", { 
                     category: "text", 
                     text: el.value,
                     blob: null
                 });
+
                 show.value = false;
             }
         });

@@ -18,10 +18,6 @@ const Message =
     template: `
         <div :id="id" :class="'message ' + modifier + '-message'">
 
-            <div class="message-session" v-if="context=='Crimata AI'">
-                New Session
-            </div>
-
             <Bubble
                 v-for="(c, index) in content"
                 :category="c.category"

@@ -42,6 +42,7 @@ function createWin()
         frame:           false,
         minWidth:        350,
         minHeight:       500,
+        backgroundColor: "#EBEBEB",
         webPreferences:  { preload: path.join(__dirname, "/render/preload.js") }
     })
 

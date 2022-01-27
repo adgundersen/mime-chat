@@ -26,7 +26,9 @@ backgroundMitt.on("data", (int16Arr) => {
 
 backgroundMitt.on("write", (int16Arr) => {
     clearTimeout(setWriteId);
-    setWriteId = setTimeout(setPlaybackStatus.prototype.bind(null, false), 500);
+    setWriteId = setTimeout(() => {
+        setPlaybackStatus(false);
+    }, 500);
 });
 
 function setStreams() 
@@ -130,8 +132,3 @@ exports.initAudio = initAudio;
 exports.terminateAudio = terminateAudio;
 exports.playback = playback;
 exports.streamState = streamState;
-
-
-// setWriteId = setTimeout(() => {
-//     setPlaybackStatus(false);
-// }, 500);

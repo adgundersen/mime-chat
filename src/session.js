@@ -26,8 +26,6 @@ function handleMessageQueue()
     {
         const update = messageQueue.shift();
 
-        console.log(update);
-
         if (update)
         {
             if (update.person)
@@ -38,13 +36,9 @@ function handleMessageQueue()
             {
                 ui.person = update;
             }
-            else if (update.content)
+            else if (update.modifier)
             {
                 ui.messages.push(update);
-            }
-            else if (typeof update == Array)
-            {
-                ui.messages.push(...update);
             }
             else if (update.category)
             {
