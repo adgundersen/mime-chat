@@ -14,7 +14,7 @@ function connectToPlatform(account)
 {
     if (pingId) clearInterval(pingId);
 
-    connection = new WebSocket(`${config.PLATFORM_URL}/${account}`)
+    connection = new WebSocket(`${config.PLATFORM}/${account}`)
 
     .on("open", () => pingId = setInterval(() => connection.ping(null, true), 1000))
 
@@ -24,11 +24,22 @@ function connectToPlatform(account)
 
     .on("message", (payload) => backgroundMitt.emit("message", JSON.parse(payload)))
 
-    .on("close", (code, reason) => {
+    .on("close", (_code, reason) => {
+
         setConnectionStatus(1);
-        if (reason !== "logout") {
-            reconnectId = setTimeout(() => connectToPlatform(account), 500);
+
+        if (reason)
+        {
+            if (reason == "unauthorized")
+            {
+                backgroundMitt.emit("logout", reason);
+            }
+
+            return;
         }
+
+        reconnectId = setTimeout(() => connectToPlatform(account), 500);
+
     });
 }
 
@@ -42,7 +53,7 @@ function sendMessage(message)
 function disconnectFromPlatform()
 {
    clearTimeout(reconnectId);
-   connection.close(1000, "logout");
+   if (connection.open) connection.close(1000, "logout");
 }
 
 function setConnectionStatus(status)

@@ -32,8 +32,9 @@ const App =
         <Splash v-else />`
 }
 
-window.mainApi.on("set-account", (account_) => {
-    account.value = account_;
+window.mainApi.on("set-account", (value, reason) => {
+    if (reason) alert(reason);
+    account.value = value;
 });
 
 export default App;

@@ -5,6 +5,7 @@ const { backgroundMitt, ipcEmit } = require("./utils/emitter");
 const { connectToPlatform, disconnectFromPlatform } = require("./io");
 const { initAudio, terminateAudio, playback, streamState } = require("./audio");
 
+const util = require('util');
 let ui;
 
 const messageQueue = [];
@@ -25,6 +26,8 @@ function handleMessageQueue()
     if (!streamState.pb && !streamState.rec)
     {
         const update = messageQueue.shift();
+
+        console.log(util.inspect(update, false, null, true /* enable colors */));
 
         if (update)
         {

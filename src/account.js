@@ -2,21 +2,22 @@ const { ipcMain } = require("electron");
 
 const store = require("./utils/store");
 const { postLogin } = require("./api");
-const { ipcEmit } = require("./utils/emitter");
 const { launchSession, endSession } = require("./session");
+const { backgroundMitt, ipcEmit } = require("./utils/emitter");
 
-store.set("account", "smith12@gmail.com");
-store.set("account", "adgundersen@gmail.com");
+store.set("account", "0000");
 
 async function login(_e, email, password) 
 {
     const res = await postLogin(email, password);
     if (res) 
     {
-        const account = res.crimataId;
+        const account = res.token;
         store.set("account", account);
         ipcEmit("set-account", account);
+
         launchSession(account);
+
         return true;
     } 
     else
@@ -25,10 +26,10 @@ async function login(_e, email, password)
     }
 };
 
-function logout()
+function logout(reason)
 {
     store.delete("account");
-    ipcEmit("set-account", false);
+    ipcEmit("set-account", false, reason);
     endSession();
 };
 
@@ -40,5 +41,7 @@ function initAccount()
     const account = store.get("account");
     if (account) launchSession(account);
 }
+
+backgroundMitt.on("logout", (reason) => logout(reason));
 
 exports.initAccount = initAccount;
