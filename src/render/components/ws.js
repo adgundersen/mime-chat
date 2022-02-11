@@ -13,13 +13,13 @@ const WS =
 
         }); 
 
-        return { status }
+        return { status, window }
     },
 
     template: `
         <div id="ws">
 
-            <img id="ws-logo" src="./assets/connectLogo.svg"
+            <img id="ws-logo" :src="window.path + 'assets/connectLogo.svg'"
                 :class="{ move: status }"
             >
 

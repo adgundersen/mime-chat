@@ -20,14 +20,14 @@ const App =
     },
 
     template: `
-        <main id="app" v-if="account !== null">
+        <div id="app" v-if="account !== null">
 
             <Header />
 
             <Messenger v-if="account"/>
             <Login v-else />
 
-        </main>
+        </div>
 
         <Splash v-else />`
 }

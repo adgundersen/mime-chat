@@ -11,7 +11,7 @@ const Input =
 
         const recording = Vue.ref(false);
 
-        const { elementX, elementY } =  draggify("input", 15);
+        const { elementX, elementY } =  draggify("input", "app", 15);
 
         const { leftSide, show } = useText("input-text", elementX);
 

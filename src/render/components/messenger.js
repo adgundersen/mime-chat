@@ -71,14 +71,12 @@ const Messenger = {
             @dragover.prevent
             @dragenter.prevent
         >
-            <Message
-                v-for="message in messages"
-                :modifier="message.modifier"
-                :content="message.content"
-                :context="message.context"
-                :avatar="message.avatar"
-                :id="message.id"
+
+            <Message 
+                v-for="message in messages" 
+                v-bind="message" 
             />
+            
         </div> `
 }
 

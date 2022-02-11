@@ -20,7 +20,7 @@ const Settings =
             await window.mainApi.send("logout");
         }
 
-      return { showSettings, active, logout };
+        return { showSettings, active, logout, window };
     },
 
     template: `
@@ -33,7 +33,7 @@ const Settings =
         </div>
 
         <button v-else class="settings-icon" @click="showSettings">
-            <img src="./assets/settingsIcon.svg">
+            <img :src="window.path + 'assets/settingsIcon.svg'">
         </button>`
 }
 

@@ -18,8 +18,9 @@ const Message =
     template: `
         <div :id="id" :class="'message ' + modifier + '-message'">
 
-            <Bubble
+            <Bubble 
                 v-for="(c, index) in content"
+                :id="'bubble-' + id + '-' + index"
                 :category="c.category"
                 :text="c.text"
                 :html="c.html"
