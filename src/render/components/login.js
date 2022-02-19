@@ -14,7 +14,7 @@ const Login =
     template: `
         <div id="login">
 
-            <!-- <SmartForm 
+            <SmartForm 
                 :fields="[{
                     name: 'email',
                     value: null,
@@ -32,7 +32,7 @@ const Login =
                 }]"
                 :channel="'auth'"
                 :modifier="'Login or re-enter password to register.'"
-            /> -->
+            />
 
         </div>`
 }

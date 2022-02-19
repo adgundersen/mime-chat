@@ -1,3 +1,4 @@
+
 @font-face {
   font-family: "Default";
   src: url("assets/fonts/SF-Pro-Text-Regular.otf");
@@ -6,6 +7,11 @@
 @font-face {
   font-family: "Compact";
   src: url("assets/fonts/SF-Compact-Display-Bold.otf");
+}
+
+@font-face {
+  font-family: "Rounded";
+  src: url("assets/fonts/SF-Compact-Rounded-Bold.otf");
 }
 
 html, body {
@@ -233,6 +239,7 @@ html, body {
   padding: 10px;
   outline: none;
   border: none;
+  font-size: 14px;
   pointer-events: none;
   background-color: white;
   z-index: -1;
@@ -372,7 +379,7 @@ html, body {
 
 .bubble {
   position: relative;
-  max-width: 66vw;
+  max-width: 66%;
   font-size: 14px;
   border-radius: 18px;
   margin-bottom: 4px;
@@ -451,15 +458,15 @@ html, body {
 .bubble > img {
   border-radius: inherit;
   display: block;
-  max-width: inherit;
+  max-width: 100%;
 }
 
 .bubble a {
-  display:inline-block;
+  display: inline-block;
+  font-family: "Rounded";
   text-decoration: none;
   border-radius: inherit;
   background-color: #D9D9D9;
-  font-weight: bold;
   padding: 10px;
   color: #727272;
 }
@@ -564,6 +571,7 @@ html, body {
   font-size: 14px;
   border-radius: 10px;
   background-color: #d1d1d1;
+  outline: none;
 }
 
 .smart-form-logs {

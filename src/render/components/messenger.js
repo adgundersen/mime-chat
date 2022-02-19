@@ -31,7 +31,7 @@ const Messenger = {
                 }
                 else if (update.name)
                 {
-                    person.value = update;
+                    person.value = update.name;
                 }
                 else if (update.modifier)
                 {

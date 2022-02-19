@@ -13,7 +13,7 @@ const Input =
 
         const { elementX, elementY } =  draggify("input", "app", 15);
 
-        const { leftSide, show } = useText("input-text", elementX);
+        const { leftSide, show } = useText("input-text", "app", elementX);
 
         window.mainApi.on("record", (status) => recording.value = status);
 

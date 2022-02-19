@@ -29,18 +29,23 @@ const SmartForm =
 
         const submit = debounce(async (data) => {
 
-            const err = await fetch(props.channel, data);
+            let object = {};
+            data.forEach(function(value, key){
+                object[key] = value;
+            });
+
+            const err = await window.mainApi.invoke("login", object)
 
             if (err) {
-                logsEl.style.color == "red";
                 logsEl.innerText = err;
+                logsEl.style.color = "red";
                 return;
             }
 
             logsEl.style.color = "green";
             logsEl.innerText = props.modifier;
 
-        }, 2000);
+        }, 1000);
 
         Vue.onMounted(() => {
 

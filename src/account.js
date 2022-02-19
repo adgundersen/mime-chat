@@ -1,32 +1,25 @@
 const { ipcMain } = require("electron");
 
+const { post } = require("./api");
 const store = require("./utils/store");
-const { postLogin } = require("./api");
 const { launchSession, endSession } = require("./session");
 const { backgroundMitt, ipcEmit } = require("./utils/emitter");
 
-store.set("account", "0000");
-
-async function login(_e, email, password) 
+async function login(_e, creds) 
 {
-    const res = await postLogin(email, password);
-    if (res) 
-    {
-        const account = res.token;
-        store.set("account", account);
-        ipcEmit("set-account", account);
+    const { error, data } = await post("/auth", creds);
 
-        launchSession(account);
-
-        return true;
-    } 
-    else
+    if (error)
     {
-        return false;
+        return data;
     }
+
+    store.set("account", data);
+    ipcEmit("set-account", data);
+    launchSession(data);
 };
 
-function logout(reason)
+function logout(_e, reason)
 {
     store.delete("account");
     ipcEmit("set-account", false, reason);
@@ -42,6 +35,6 @@ function initAccount()
     if (account) launchSession(account);
 }
 
-backgroundMitt.on("logout", (reason) => logout(reason));
+backgroundMitt.on("logout", (reason) => logout(null, reason));
 
 exports.initAccount = initAccount;

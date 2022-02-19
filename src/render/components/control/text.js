@@ -17,21 +17,23 @@ const metaKeys = [
     "Escape"
 ];
 
-function useText(elementId, left, typing)
+function useText(elementId, parentId, left)
 {
     let el;
+    let parent;
 
     const show = Vue.ref(false);
     const leftSide = Vue.ref(false);
 
     const calcSide = () => {
-        window.innerWidth - left.value < inputLength ? leftSide.value = true : leftSide.value = false;
+        parent.clientWidth - left.value < inputLength ? leftSide.value = true : leftSide.value = false;
     }
 
     /* handle user typing */
     Vue.onMounted(() => {
 
         el = document.getElementById(elementId);
+        parent = document.getElementById(parentId);
 
         window.addEventListener("keydown", (e) => {
 
@@ -61,6 +63,8 @@ function useText(elementId, left, typing)
             }
         });
 
+        calcSide();
+
     });
 
     Vue.watch(left, calcSide);
@@ -73,8 +77,6 @@ function useText(elementId, left, typing)
             el.blur();
         }
     });
-
-    calcSide();
 
     return { leftSide, show };
 }
