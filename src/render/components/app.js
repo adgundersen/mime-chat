@@ -33,6 +33,7 @@ const App =
 }
 
 window.mainApi.on("set-account", (value, reason) => {
+    console.log(value, reason);
     if (reason) alert(reason);
     account.value = value;
 });

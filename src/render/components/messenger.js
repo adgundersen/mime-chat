@@ -52,10 +52,6 @@ const Messenger = {
             window.mainApi.send("messenger");
         });
 
-        Vue.onUnmounted(() => {
-            messages.value = [];
-        });
-
         const search = (id) => messages.value.find(m => m.id == id);
 
         return { person, messages, onDrop };

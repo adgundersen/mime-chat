@@ -26,12 +26,12 @@ const Login =
                     placeholder: 'Password'
                 },
                 {
-                    name: 'repassword',
+                    name: 'name',
                     value: null,
-                    placeholder: 'Re-Password'
+                    placeholder: 'Name'
                 }]"
                 :channel="'auth'"
-                :modifier="'Login or re-enter password to register.'"
+                :modifier="'Login or enter name to register.'"
             />
 
         </div>`

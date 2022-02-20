@@ -45,7 +45,7 @@ const SmartForm =
             logsEl.style.color = "green";
             logsEl.innerText = props.modifier;
 
-        }, 1000);
+        }, 2000);
 
         Vue.onMounted(() => {
 

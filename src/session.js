@@ -27,8 +27,6 @@ function handleMessageQueue()
     {
         const update = messageQueue.shift();
 
-        console.log(util.inspect(update, false, null, true /* enable colors */));
-
         if (update)
         {
             if (update.person)
@@ -75,6 +73,7 @@ function endSession()
     clearInterval(processContentId);
     // terminateAudio();
     disconnectFromPlatform();
+    ui = null;
 }
 
 ipcMain.on("messenger", () => {
