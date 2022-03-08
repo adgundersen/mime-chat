@@ -5,7 +5,7 @@ const { Tray } = require("electron");
 const { backgroundMitt } = require("./utils/emitter");
 
 let tray;
-const TRAY_PATH = "./src/assets/tray/";
+const TRAY_PATH = path.join(__dirname, "assets/tray");
 
 /* Current state of recording, playback, and ws connection */
 const state = {
@@ -19,25 +19,24 @@ const state = {
  * @param {"recording" | "playback" | "disconnect"} attribute
  * @param {boolean} newState
  */
-function updateTray(attribute, newState) {
-
+function updateTray(attribute, newState) 
+{
     state[attribute] = newState;
 
     // convert boolean to number
     const bi = (b) => b ? 1 : 0;
 
     // Make sure we have the icon we're looking for.
-    tray.setImage(
-        TRAY_PATH +
+    tray.setImage(path.join(
+        TRAY_PATH, 
         `${bi(state.recording)}${bi(state.playback)}${bi(state.disconnect)}` + 
         ".png"
-    );
-
+    ));
 }
 
-function initTray() 
+function initTray()
 {
-    tray = new Tray(TRAY_PATH + "000" + ".png");
+    tray = new Tray(path.join(TRAY_PATH, "000.png"));
 }
 
 exports.initTray = initTray;

@@ -33,17 +33,6 @@ function initAccount()
 
     const account = store.get("account");
     if (account) launchSession(account);
-
-    for (let i = 0; i < 10; i++)
-    {
-        setTimeout(() => {
-            console.log("Testing Main to Render IPC");
-            ipcEmit("test");
-        }, 1000 * i)
-    }
-
-    ipcMain.on("test", () => console.log("Received from Render!"));
-
 }
 
 backgroundMitt.on("logout", (reason) => logout(null, reason));

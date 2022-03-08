@@ -7,8 +7,7 @@ const validFromMainChannels = [
     "account", 
     "message",
     "record",
-    "ws",
-    "test"
+    "ws"
 ];
 
 const validToMain = [
@@ -17,11 +16,8 @@ const validToMain = [
     "logout",
     "encode",
     "auth",
-    "nav",
-    "test"
+    "nav"
 ]
-
-console.log("Running Preload!");
 
 ipcRenderer.setMaxListeners(250);
 
