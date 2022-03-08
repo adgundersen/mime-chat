@@ -2,9 +2,11 @@ const { app } = require("electron");
 
 const DOMAIN = "crimata.com";
 
+const prod = !process.defaultApp;
+
 module.exports = {
 
-PLATFORM: app.isPackaged ? `http://app.${DOMAIN}` : `http://localhost:8760`,
-API: app.isPackaged ? `https://${DOMAIN}/api` : `http://localhost:8761`
+PLATFORM: prod ? `http://app.${DOMAIN}` : `http://localhost:8760`,
+API: prod ? `https://${DOMAIN}/api` : `http://localhost:8761`
 
 }
