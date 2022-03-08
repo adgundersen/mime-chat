@@ -27,3 +27,6 @@ yarn lint
 
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).
+
+## Sign and Notarize
+Running notarize.js will sign and notarize the app. Further information is in that file.

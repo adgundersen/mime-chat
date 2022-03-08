@@ -3,22 +3,25 @@ const { contextBridge, ipcRenderer } = require("electron");
 /** The main <-> render interface */
 
 const validFromMainChannels = [
-    "set-account", 
-    "message", 
-    "ws-status",
+    "playback",
+    "account", 
+    "message",
     "record",
-    "playback"
+    "ws",
+    "test"
 ];
 
 const validToMain = [
     "messenger",
     "message",
-    "login",
     "logout",
     "encode",
-    "decode",
-    "nav-bar"
+    "auth",
+    "nav",
+    "test"
 ]
+
+console.log("Running Preload!");
 
 ipcRenderer.setMaxListeners(250);
 

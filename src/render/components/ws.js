@@ -7,7 +7,7 @@ const WS =
 
         Vue.onMounted(() => {
 
-            window.mainApi.on("ws-status", (val) => {
+            window.mainApi.on("ws", (val) => {
                 status.value = val;
             });
 

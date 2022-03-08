@@ -59,7 +59,7 @@ function disconnectFromPlatform()
 function setConnectionStatus(status)
 {
     updateTray("disconnect", status);
-    ipcEmit("ws-status", status);
+    ipcEmit("ws", status);
 }
 
 ipcMain.on("message", (_e, message) => sendMessage(message));

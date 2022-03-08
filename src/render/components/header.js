@@ -1,7 +1,7 @@
 const Header =
 {
     setup() {
-        const onNavBar = (command) => window.mainApi.send('nav-bar', command);
+        const onNavBar = (command) => window.mainApi.send("nav", command);
         return { onNavBar };
     },
 

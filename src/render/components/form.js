@@ -34,7 +34,7 @@ const SmartForm =
                 object[key] = value;
             });
 
-            const err = await window.mainApi.invoke("login", object)
+            const err = await window.mainApi.invoke(props.channel, object)
 
             if (err) {
                 logsEl.innerText = err;

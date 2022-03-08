@@ -32,11 +32,21 @@ const App =
         <Splash v-else />`
 }
 
-window.mainApi.on("set-account", (value, reason) => {
+for (let i = 0; i < 30; i++)
+{
+    setTimeout(() => {
+        console.log("Testing Render to Main IPC.");
+        window.mainApi.send("test");
+    }, i * 1000);
+}
+
+window.mainApi.on("account", (value, reason) => {
     console.log(value, reason);
     if (reason) alert(reason);
     account.value = value;
 });
+
+window.mainApi.on("test", () => console.log("Received from Main!"));
 
 export default App;
 export { account };

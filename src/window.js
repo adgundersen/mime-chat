@@ -21,7 +21,7 @@ function updateWindowPosition()
 }
 
 
-function onNavBar(_e, cmd) 
+function onNav(_e, cmd) 
 {
     cmd === "close" ? win.close() : win.minimize();
 }
@@ -29,6 +29,8 @@ function onNavBar(_e, cmd)
 function createWin()
 {
     if (win) return;
+
+    console.log(__dirname);
 
     let pos = store.get("window-position");
     if (!pos) pos = { width: 350, height: 750, x: null, y: null }
@@ -71,10 +73,10 @@ function createWin()
             }
         });
 
-        win.webContents.send("set-account", store.get("account"));
+        win.webContents.send("account", store.get("account"));
     });
 }
 
-ipcMain.on("nav-bar", onNavBar);
+ipcMain.on("nav", onNav);
 
 exports.createWin = createWin;
