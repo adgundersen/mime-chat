@@ -3,6 +3,7 @@ const sign = require("electron-osx-sign").signAsync;
 const notarize = require("electron-notarize").notarize;
 
 const app = "Electron.app";
+const dir = `${app}/Contents/Resources/app`;
 
 const runShellCommand = (cmd) => (new Promise((resolve, reject) => {
     exec(cmd, (error, stdout, stderr) => {
@@ -30,7 +31,11 @@ const notarizeConfig = {
 
     try 
     {
-        console.log("Cleaning App...");
+        console.log("Building...");
+        await runShellCommand(`rm -rf ${dir} && mkdir ${dir} && cp -r {package.json,src,node_modules} ${dir}
+        `);
+
+        console.log("Cleaning...");
         await runShellCommand(`xattr -cr ${app}`);
 
         console.log("Signing...");

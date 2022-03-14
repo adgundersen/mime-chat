@@ -48,6 +48,8 @@ Debug electron-osx-sign:
 
 ### Some things to note:
 
+If new package.json, build manually. Only copies src code into /Resources/app.
+
 #### Gatekeeper Assess
 Electron-osx-sign seems to have a bug where the sign will fail if "gatekeeper-assess" is true (default).
 
