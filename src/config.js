@@ -3,6 +3,7 @@ const { app } = require("electron");
 const DOMAIN = "crimata.com";
 
 const prod = !process.defaultApp;
+// const prod = true;
 
 module.exports = {
     PLATFORM: prod ? `https://app.${DOMAIN}` : `http://localhost:8760`,

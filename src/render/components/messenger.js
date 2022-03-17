@@ -45,6 +45,13 @@ const Messenger = {
                 {
                     search(update.message).context = update.context;
                 }
+                else if (update.text)
+                {
+                    search(update.message).content.at(-1).text = update.text;
+                    setTimeout(() => {
+                        document.getElementById("messenger").dispatchEvent(new CustomEvent('adjust-scroll'))
+                    }, 100);
+                }
 
             });
 

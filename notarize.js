@@ -2,7 +2,7 @@ const exec = require('child_process').exec;
 const sign = require("electron-osx-sign").signAsync;
 const notarize = require("electron-notarize").notarize;
 
-const app = "Electron.app";
+const app = "Crimata.app";
 const dir = `${app}/Contents/Resources/app`;
 
 const runShellCommand = (cmd) => (new Promise((resolve, reject) => {
@@ -23,7 +23,7 @@ const signConfig = {
 const notarizeConfig = {
     appPath: app,
     appleId: "gundersena@crimata.com",
-    appBundleId: "com.github.Electron",
+    appBundleId: "com.crimata.CrimataMessenger",
     appleIdPassword: process.env["AC_PASSWORD"]
 };
 
