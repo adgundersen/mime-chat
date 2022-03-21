@@ -53,10 +53,6 @@ function handleMessageQueue()
             {
                 search(update.message).context = update.context;
             }
-            else if (update.text) /* Update the text of last message */
-            {
-                search(update.message).content.at(-1).text = update.text;
-            }
 
             ipcEmit("message", update);
         }
