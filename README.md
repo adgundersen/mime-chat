@@ -48,7 +48,7 @@ Debug electron-osx-sign:
 
 ### Some things to note:
 
-If new package.json, build manually. Only copies src code into /Resources/app.
+Notarize only when distributing outside the Mac App Store.
 
 #### Gatekeeper Assess
 Electron-osx-sign seems to have a bug where the sign will fail if "gatekeeper-assess" is true (default).
@@ -57,7 +57,7 @@ Electron-osx-sign seems to have a bug where the sign will fail if "gatekeeper-as
 Not to be confused with Info.plist, this file specifies entitlements the app can have in hardened runtime (e.g. Can I use the microphone?).  Only including the ones Electron reccommends seems to work (including audio of course and omitting allow-unsigned-executable-memory).
 
 #### The Benifit of Electron OSX Sign
-Without this package, we would have to manually go in and figure out how to sign each level of the app.  While it didn't work out of the box (gatekeeper-assess) it's proven to be good otherwise.  However, there is a bug where it puts multiple runtime flags on each command - not catastrophic though. 
+Without this package, we would have to manually go in and figure out how to sign each level of the app.  While it didn't work out of the box (gatekeeper-assess) it seems to be good otherwise.  However, there is a bug where it puts multiple runtime flags on each command - not catastrophic though. 
 
 #### Apple Password
 This must be an app specific password, not your normal Apple ID password.
