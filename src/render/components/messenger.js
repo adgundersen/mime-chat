@@ -37,13 +37,9 @@ const Messenger = {
                 {
                     messages.value.push(update);
                 }
-                else if (update.category)
+                else
                 {
-                    search(update.message).content.push(update);
-                }
-                else if (update.context)
-                {
-                    search(update.message).context = update.context;
+                    messages.at(-1).content.push(update);
                 }
                 
             });

@@ -43,23 +43,18 @@ function handleMessageQueue()
             }
             else if (update.category)
             {
-                search(update.message).content.push(update);
+                ui.messages.at(-1).content.push(update)
             }
             else if (update.title)
             {
                 new Notification(update).show(); return;
             }
-            else if (update.context)
-            {
-                search(update.message).context = update.context;
-            }
+            else playback(...update); return;
 
             ipcEmit("message", update);
         }
     }
 }
-
-const search = (id) => ui.messages.find(m => m.id == id);
 
 function launchSession(account)
 {
