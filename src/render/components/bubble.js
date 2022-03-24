@@ -20,6 +20,8 @@ const Bubble =
 
         });
 
+        if (!props.text) props.text = "..."; 
+
         return { getUrl };
     },
 

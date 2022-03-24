@@ -6,7 +6,9 @@ const { connectToPlatform, disconnectFromPlatform } = require("./io");
 const { initAudio, terminateAudio, playback, streamState } = require("./audio");
 
 const util = require('util');
+
 let ui;
+let current;
 
 const messageQueue = [];
 
@@ -28,10 +30,12 @@ function handleMessageQueue()
         const update = messageQueue.shift();
 
         if (update)
-        {
+        {          
+            console.log(update);
+
             if (update.person)
             {
-                ui = update;
+                ui = update; current = update.messages.at(-1);
             }
             else if (update.name)
             {
@@ -39,17 +43,36 @@ function handleMessageQueue()
             }
             else if (update.modifier)
             {
-                ui.messages.push(update);
+                ui.messages.push(update); current = update;
             }
             else if (update.category)
             {
-                ui.messages.at(-1).content.push(update)
+                current.content.push(update);
             }
-            else if (update.title)
+            else if (update.context)
             {
-                new Notification(update).show(); return;
+                current.context = update.context;
             }
-            else playback(...update); return;
+            else if (update.text)
+            {
+                current.content.at(-1).text = update.text;
+            }
+            else
+            {
+                const content = current.content.at(-1);
+
+                new Notification({
+                    title: current.context, 
+                    body: content.text
+                }).show();
+
+                if (content.category == "audio")
+                {
+                    playback(current.id, content.blob);
+                }
+
+                return;
+            }
 
             ipcEmit("message", update);
         }

@@ -1,5 +1,5 @@
 import onDrop from "./control/drop.js";
-import initScroll from "./control/scroll.js";
+import scroll from "./control/scroll.js";
 
 import WS from "./ws.js";
 import Input from "./input.js";
@@ -20,6 +20,8 @@ const Messenger = {
         const person = Vue.ref("");
         const messages = Vue.ref([]);
 
+        let current = Vue.ref();
+
         Vue.onMounted(() => {
 
             window.mainApi.on("message", (update) => {
@@ -28,6 +30,7 @@ const Messenger = {
                 {
                     person.value = update.person;
                     messages.value = update.messages;
+                    current.value = messages.value.at(-1);
                 }
                 else if (update.name)
                 {
@@ -35,20 +38,28 @@ const Messenger = {
                 }
                 else if (update.modifier)
                 {
-                    messages.value.push(update);
+                    messages.value.push(update); 
+                    current.value = update;
+                }
+                else if (update.category)
+                {
+                    current.value.content.push(update);
+                }
+                else if (update.context)
+                {
+                    current.value.context = update.context;
                 }
                 else
                 {
-                    messages.at(-1).content.push(update);
+                    current.value.content.at(-1).text = update.text;
                 }
+
+                setTimeout(scroll, 10);
                 
             });
 
-            initScroll("messenger");
             window.mainApi.send("messenger");
         });
-
-        const search = (id) => messages.value.find(m => m.id == id);
 
         return { person, messages, onDrop };
     },
@@ -69,7 +80,7 @@ const Messenger = {
                 v-bind="message" 
             />
             
-        </div> `
+        </div>`
 }
 
 export default Messenger;
