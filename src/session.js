@@ -66,9 +66,10 @@ function handleMessageQueue()
                     body: content.text
                 }).show();
 
-                if (content.category == "audio")
+                /* Ideally, we want a more native solution than this */
+                if (current.modifier == "ai" && content.category == "audio")
                 {
-                    playback(current.id, content.blob);
+                    playback(content.blob, current.id);
                 }
 
                 return;

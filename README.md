@@ -34,10 +34,6 @@ Prerequisites:
 *  Apple Developer Account ($99)
 *  Valid Apple Developer ID Application Certificate on keychain
 
-Clear debris from app before signing:
-
-    xattr -cr Electron.app
-
 Sign and Notarize:
 
     node notarize.js

@@ -24,7 +24,7 @@ const Settings =
     },
 
     template: `
-        <div v-if="active" id="settings" >
+        <div v-if="active" id="settings">
 
             <button class="settings-logout-button button" @click="logout">
                 Logout
