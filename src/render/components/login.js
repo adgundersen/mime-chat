@@ -1,4 +1,5 @@
 import SmartForm from "./form.js";
+import { isEmail, isPassword, isName } from "./control/valid.js";
 
 const Login =
 {
@@ -8,7 +9,7 @@ const Login =
 
     setup()
     {
-        return;
+        return { isEmail, isPassword, isName };
     },
 
     template: `
@@ -19,16 +20,19 @@ const Login =
                     name: 'email',
                     value: null,
                     placeholder: 'Email',
+                    valid: isEmail
                 },
                 {
                     name: 'password',
                     value: null,
-                    placeholder: 'Password'
+                    placeholder: 'Password',
+                    valid: isPassword
                 },
                 {
                     name: 'name',
                     value: null,
-                    placeholder: 'Name'
+                    placeholder: 'Name',
+                    valid: isName
                 }]"
                 :channel="'auth'"
                 :modifier="'Login or enter name to register.'"

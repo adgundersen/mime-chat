@@ -1,83 +1,86 @@
+
+// Basic debounce implentation
 const debounce = (fn, delay) => {
-
     let timeoutId;
-
-    const wrapper = (...args) => {
-
-        if (timeoutId) {
-            clearTimeout(timeoutId);
-        }
-
+    return (...args) => {
+        if (timeoutId) clearTimeout(timeoutId);
         timeoutId = setTimeout(() => {
             fn(...args);
         }, delay);
-
     }
-
-    return wrapper;
 }
 
-
-
-const SmartForm =
+/**
+ * Dynamic form component with auto submission and validation.
+ * 
+ * props
+ *     .fields => List of field objects
+ *     .channel => e.g. "/login"
+ *     .modifier => Form description
+ */
+const SmartForm = 
 {
     props: ["fields", "channel", "modifier"],
 
     setup(props)
     {
-        let logsEl;
+        // Error log below form
+        const log = Vue.ref(props.modifier);
 
-        const submit = debounce(async (data) => {
+        /**
+         * Valid and submit form data to channel.
+         */
+        const submit = async () => {
 
-            let object = {};
-            data.forEach(function(value, key){
-                object[key] = value;
-            });
-
-            const err = await window.mainApi.invoke(props.channel, object)
-
-            if (err) {
-                logsEl.innerText = err;
-                logsEl.style.color = "red";
-                return;
+            // Validate each field
+            for (let field of props.fields) {
+                const error = field.valid(field.value);
+                if (error) return error;
             }
 
-            logsEl.style.color = "green";
-            logsEl.innerText = props.modifier;
+            // Reduce fields into the form
+            const form = props.fields.reduce((v, n) => {
+                v[n.name] = n.value;
+                return v;
+            }, {});
+
+            console.log("Submitting =>", form);
+            return await window.mainApi.invoke(props.channel, form);
+        }
+
+        /**
+         * Wrapper for submit that is debounced and updates UI elements
+         */
+        const preSub = debounce(async () => {
+
+            const error = await submit();
+
+            log.value = error ? error : props.modifier
 
         }, 2000);
 
-        Vue.onMounted(() => {
-
-            const el = document.getElementById("smart-form");
-
-            logsEl = el.querySelector(".smart-form-logs");
-
-            logsEl.innerText = props.modifier;
-
-            el.addEventListener("input", () => { 
-                submit(new FormData(el)) 
-            });
-
-        });
+        return { preSub, log };
     },
 
     template: `
-        <form id="smart-form" class="smart-form">
+        <form id="smart-form" class="smart-form" v-on:input="preSub">
 
             <div v-for="field in fields" style="display:flex">
 
-                <input type="text" class="text-field"
+                <input type="text" class="text-field" 
+                    v-model="field.value"
                     :name="field.name"
-                    :value="field.value"
                     :placeholder="field.placeholder"
                 />
 
             </div>
 
-            <div class="smart-form-logs"></div>
+            <div class="smart-form-logs">{{ log }}</div>
 
         </form>`
 }
 
 export default SmartForm;
+
+
+
