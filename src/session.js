@@ -3,7 +3,7 @@ const { Notification, ipcMain } = require("electron");
 const store = require("./utils/store");
 const { backgroundMitt, ipcEmit } = require("./utils/emitter");
 const { connectToPlatform, disconnectFromPlatform } = require("./io");
-const { initAudio, terminateAudio, playback, streamState } = require("./audio");
+// const { initAudio, terminateAudio, playback, streamState } = require("./audio");
 
 const util = require('util');
 
@@ -25,8 +25,8 @@ backgroundMitt.on("message", (message) => messageQueue.push(message));
 
 function handleMessageQueue()
 {
-    if (!streamState.pb && !streamState.rec)
-    {
+    // if (!streamState.pb && !streamState.rec)
+    // {
         const update = messageQueue.shift();
 
         if (update)
@@ -67,30 +67,30 @@ function handleMessageQueue()
                 }).show();
 
                 /* Ideally, we want a more native solution than this */
-                if (current.modifier == "ai" && content.category == "audio")
-                {
-                    playback(content.blob, current.id);
-                }
+                // if (current.modifier == "ai" && content.category == "audio")
+                // {
+                //     playback(content.blob, current.id);
+                // }
 
                 return;
             }
 
             ipcEmit("message", update);
         }
-    }
+    // }
 }
 
 function launchSession(account)
 {
     connectToPlatform(account);
-    initAudio();
+    // initAudio();
     processContentId = setInterval(handleMessageQueue, 100);
 }
 
 function endSession()
 {
     clearInterval(processContentId);
-    terminateAudio();
+    // terminateAudio();
     disconnectFromPlatform();
     ui = null;
 }
