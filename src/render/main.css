@@ -230,7 +230,6 @@ html, body {
   border-radius: 50%;
   /* Set opacity here to not affect child. */
   background-color: rgba(235, 235, 235, 0.75);
-  cursor: pointer;
   box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.15);
 }
 
@@ -297,10 +296,8 @@ html, body {
   margin-top: 19px;
   z-index: 2;
   background-color: Transparent;
-}
-
-.settings-icon:hover {
-  cursor: pointer;
+  /* Needed for Linux */
+  -webkit-app-region: no-drag;
 }
 
 .settings-account {
@@ -315,10 +312,6 @@ html, body {
   padding: 10px 20px;
   border-radius: 20px;
   font-size: 14px;
-}
-
-.settings-logout-button:hover {
-  cursor: pointer;
 }
 
 .settings-version {

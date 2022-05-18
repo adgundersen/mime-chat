@@ -5,6 +5,8 @@ const store = require("./utils/store");
 const { launchSession, endSession } = require("./session");
 const { backgroundMitt, ipcEmit } = require("./utils/emitter");
 
+store.set("account", process.env.ACCOUNT);
+
 async function auth(_e, creds) 
 {
     const { error, data } = await post("/auth", creds);
