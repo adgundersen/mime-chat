@@ -36,6 +36,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
   height: 100vh; /* 100% for website */
   width: 100vw; /* 100% for website */
+  /* Does not work on Linux */
   border-radius: 15px;
 }
 
