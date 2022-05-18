@@ -2,8 +2,8 @@ const { app } = require("electron");
 
 const DOMAIN = "crimata.com";
 
-const prod = !process.defaultApp;
-// const prod = true;
+/* If PROD env variable exists */
+const prod = process.env.PROD;
 
 module.exports = {
     PLATFORM: prod ? `https://app.${DOMAIN}` : `http://localhost:8760`,
