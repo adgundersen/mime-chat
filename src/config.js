@@ -6,6 +6,6 @@ const DOMAIN = "crimata.com";
 const prod = process.env.PROD;
 
 module.exports = {
-    PLATFORM: prod ? `https://app.${DOMAIN}` : `http://localhost:8760`,
-    API: prod ? `https://${DOMAIN}/api` : `http://localhost:8761`
+    PLATFORM: prod ? `https://app.${DOMAIN}` : `http://localhost:5000`,
+    API: prod ? `https://${DOMAIN}/api` : `http://localhost:5001`
 }

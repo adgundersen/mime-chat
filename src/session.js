@@ -29,6 +29,8 @@ function handleMessageQueue()
     // {
         const update = messageQueue.shift();
 
+        console.log(update);
+
         if (update)
         {          
             if (update.person)
